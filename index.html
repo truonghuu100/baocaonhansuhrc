@@ -79,12 +79,13 @@
     }
 
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-badge {
-      width: 40px; height: 40px; border-radius: 10px;
-      background: linear-gradient(135deg, #0082D6, #0056A6);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 16px; letter-spacing: 0.5px;
-      border: 1px solid rgba(255,255,255,0.25);
+    .brand-logo {
+      display: block;
+      width: auto;
+      height: 40px;
+      max-width: 160px;
+      object-fit: contain;
+      flex: 0 0 auto;
     }
     .brand-text h1 { font-size: 13.5px; font-weight: 700; text-transform: uppercase; line-height: 1.25; letter-spacing: 0.2px; }
     .brand-text span { font-size: 11.5px; color: #93C5FD; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -419,7 +420,7 @@
   <header class="navbar">
     <div class="nav-container">
       <div class="brand">
-        <div class="brand-badge">HP</div>
+        <img class="brand-logo" src="https://raw.githubusercontent.com/truonghuu100/baocaonhansuhrc/main/logo-hp-gang-thep.png" alt="Logo Hòa Phát Gang Thép" />
         <div class="brand-text">
           <h1>CÔNG TY CỔ PHẦN THÉP HÒA PHÁT DUNG QUẤT</h1>
           <span>PHÒNG NHÂN SỰ</span>
