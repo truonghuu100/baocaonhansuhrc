@@ -742,10 +742,8 @@
         </div>
 
         <div class="card">
-          <div class="card-title">So sánh thu nhập từ tiền lương HPDQ với thị trường Quảng Ngãi (2026)</div>
-          <div class="card-subtitle">So sánh theo cùng trình độ: HPDQ mốc khởi điểm 13,00 triệu (1,35 lần thị trường); mốc 1–2 năm tuổi nghề 16,16 triệu (1,68 lần)</div>
-          <div class="chart-box" style="height:215px;"><canvas id="chartSalaryMarket"></canvas></div>
-          <div class="table-wrap" style="margin-top:12px;">
+          <div class="card-title">So sánh theo trình độ chuyên môn kỹ thuật (thu nhập HPDQ quy về cùng mốc tuổi nghề)</div>
+          <div class="table-wrap salary-word-table" style="margin-top:12px; overflow-x:auto;">
             <table>
               <thead>
                 <tr>
@@ -767,6 +765,7 @@
               <tfoot><tr><td>Chung</td><td class="num">219</td><td class="num">3,16</td><td class="num">9,64</td><td class="num">1,35</td><td class="num">1,68</td></tr></tfoot>
             </table>
           </div>
+          <div class="card-subtitle" style="margin-top:10px;">Ghi chú: Thu nhập HPDQ được quy về cùng mốc tuổi nghề để loại trừ chênh lệch do thâm niên.</div>
         </div>
       </div>
 
@@ -1288,35 +1287,6 @@
     });
 
     // 4. Salary Market Comparison by Education (labels on top of bars)
-    new Chart(document.getElementById('chartSalaryMarket'), {
-      type: 'bar',
-      data: {
-        labels: ['LĐPT', 'SC/CNKT', 'TC', 'CĐ', 'ĐH', 'Chung'],
-        datasets: [
-          { label: 'HPDQ mốc khởi điểm / thị trường (lần)', data: [1.59, 1.19, 1.29, 1.27, 0.99, 1.35], backgroundColor: '#0056A6', borderRadius: 4 },
-          { label: 'HPDQ mốc 1–2 năm tuổi nghề / thị trường (lần)', data: [1.97, 1.49, 1.61, 1.58, 1.23, 1.68], backgroundColor: '#0D9488', borderRadius: 4 }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        scales: {
-          y: { beginAtZero: true, max: 2.2, title: { display: true, text: 'Lần so với thị trường' }, grid: { color: '#E2E8F0' } },
-          x: { grid: { display: false } }
-        },
-        plugins: {
-          legend: { position: 'top', labels: { usePointStyle: true } },
-          tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw.toString().replace('.', ',')} lần` } },
-          datalabels: {
-            anchor: 'end',
-            align: 'top',
-            offset: 1,
-            color: '#0F172A',
-            font: { weight: '700', size: 9.5 },
-            formatter: v => v.toFixed(2).replace('.', ',') + 'x'
-          }
-        }
-      }
-    });
 
     // 5. Turnover Reasons Doughnut (count labels on slices)
     new Chart(document.getElementById('chartTurnoverReasons'), {
