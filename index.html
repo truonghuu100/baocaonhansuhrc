@@ -750,11 +750,11 @@
               <thead>
                 <tr>
                   <th>Trình độ</th>
-                  <th class="num">Số người</th>
+                  <th class="num">Số người đang làm việc</th>
                   <th class="num">Thâm niên BQ (năm)</th>
-                  <th class="num">Thị trường Quảng Ngãi (tr đ/tháng)</th>
-                  <th class="num">HPDQ mốc khởi điểm 13,00 tr / thị trường (lần)</th>
-                  <th class="num">HPDQ mốc 1–2 năm 16,16 tr / thị trường (lần)</th>
+                  <th class="num">Thu nhập BQ lao động làm công hưởng lương tại Quảng Ngãi (ước tính 2026, triệu đồng)</th>
+                  <th class="num">HPDQ mốc khởi điểm (13,00 triệu đồng) / thị trường (lần)</th>
+                  <th class="num">HPDQ mốc 1–2 năm tuổi nghề (16,16 triệu đồng) / thị trường (lần)</th>
                 </tr>
               </thead>
               <tbody>
@@ -1293,27 +1293,26 @@
       data: {
         labels: ['LĐPT', 'SC/CNKT', 'TC', 'CĐ', 'ĐH', 'Chung'],
         datasets: [
-          { label: 'HPDQ – Mốc khởi điểm (13,00 tr đ)', data: [13.00, 13.00, 13.00, 13.00, 13.00, 13.00], backgroundColor: '#0056A6', borderRadius: 4 },
-          { label: 'HPDQ – Mốc 1–2 năm tuổi nghề (16,16 tr đ)', data: [16.16, 16.16, 16.16, 16.16, 16.16, 16.16], backgroundColor: '#0D9488', borderRadius: 4 },
-          { label: 'Quảng Ngãi 2026 (tr đ)', data: [8.19, 10.88, 10.04, 10.22, 13.09, 9.64], backgroundColor: '#CBD5E1', borderRadius: 4 }
+          { label: 'HPDQ mốc khởi điểm / thị trường (lần)', data: [1.59, 1.19, 1.29, 1.27, 0.99, 1.35], backgroundColor: '#0056A6', borderRadius: 4 },
+          { label: 'HPDQ mốc 1–2 năm tuổi nghề / thị trường (lần)', data: [1.97, 1.49, 1.61, 1.58, 1.23, 1.68], backgroundColor: '#0D9488', borderRadius: 4 }
         ]
       },
       options: {
         responsive: true, maintainAspectRatio: false,
         scales: {
-          y: { beginAtZero: true, max: 20, title: { display: true, text: 'Triệu đồng / tháng' }, grid: { color: '#E2E8F0' } },
+          y: { beginAtZero: true, max: 2.2, title: { display: true, text: 'Lần so với thị trường' }, grid: { color: '#E2E8F0' } },
           x: { grid: { display: false } }
         },
         plugins: {
           legend: { position: 'top', labels: { usePointStyle: true } },
-          tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw.toString().replace('.', ',')} triệu đ` } },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw.toString().replace('.', ',')} lần` } },
           datalabels: {
             anchor: 'end',
             align: 'top',
             offset: 1,
             color: '#0F172A',
             font: { weight: '700', size: 9.5 },
-            formatter: v => v.toFixed(2).replace('.', ',')
+            formatter: v => v.toFixed(2).replace('.', ',') + 'x'
           }
         }
       }
