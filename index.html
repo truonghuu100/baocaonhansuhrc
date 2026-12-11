@@ -742,29 +742,9 @@
         </div>
 
         <div class="card">
-          <div class="card-title">So sánh theo trình độ chuyên môn kỹ thuật (thu nhập HPDQ quy về cùng mốc tuổi nghề)</div>
-          <div class="table-wrap salary-word-table" style="margin-top:12px; overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Trình độ</th>
-                  <th class="num">Số người đang làm việc</th>
-                  <th class="num">Thâm niên BQ (năm)</th>
-                  <th class="num">Thu nhập BQ lao động làm công hưởng lương tại Quảng Ngãi (ước tính 2026, triệu đồng)</th>
-                  <th class="num">HPDQ mốc khởi điểm (13,00 triệu đồng) / thị trường (lần)</th>
-                  <th class="num">HPDQ mốc 1–2 năm tuổi nghề (16,16 triệu đồng) / thị trường (lần)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>LĐPT</td><td class="num">02</td><td class="num">6,65</td><td class="num">8,19</td><td class="num">1,59</td><td class="num">1,97</td></tr>
-                <tr><td>SC/CNKT</td><td class="num">03</td><td class="num">5,39</td><td class="num">10,88</td><td class="num">1,19</td><td class="num">1,49</td></tr>
-                <tr><td>TC</td><td class="num">07</td><td class="num">6,29</td><td class="num">10,04</td><td class="num">1,29</td><td class="num">1,61</td></tr>
-                <tr><td>CĐ</td><td class="num">15</td><td class="num">6,52</td><td class="num">10,22</td><td class="num">1,27</td><td class="num">1,58</td></tr>
-                <tr><td>ĐH</td><td class="num">192</td><td class="num">2,71</td><td class="num">13,09</td><td class="num">0,99</td><td class="num">1,23</td></tr>
-              </tbody>
-              <tfoot><tr><td>Chung</td><td class="num">219</td><td class="num">3,16</td><td class="num">9,64</td><td class="num">1,35</td><td class="num">1,68</td></tr></tfoot>
-            </table>
-          </div>
+          <div class="card-title">So sánh thu nhập HPDQ với thị trường Quảng Ngãi (2026)</div>
+          <div class="card-subtitle">Tỷ lệ so sánh theo trình độ (lần) – số liệu trích đúng từ bảng Word</div>
+          <div class="chart-box" style="height:300px;"><canvas id="chartSalaryMarket"></canvas></div>
           <div class="card-subtitle" style="margin-top:10px;">Ghi chú: Thu nhập HPDQ được quy về cùng mốc tuổi nghề để loại trừ chênh lệch do thâm niên.</div>
         </div>
       </div>
@@ -1287,6 +1267,34 @@
     });
 
     // 4. Salary Market Comparison by Education (labels on top of bars)
+
+    // Salary comparison – ratios transcribed from the latest Word report
+    new Chart(document.getElementById('chartSalaryMarket'), {
+      type: 'bar',
+      data: {
+        labels: ['LĐPT', 'SC/CNKT', 'TC', 'CĐ', 'ĐH', 'Chung'],
+        datasets: [
+          { label: 'HPDQ mốc khởi điểm / thị trường', data: [1.59, 1.19, 1.29, 1.27, 0.99, 1.35], backgroundColor: '#075AA6', borderRadius: 4 },
+          { label: 'HPDQ mốc 1–2 năm tuổi nghề / thị trường', data: [1.97, 1.49, 1.61, 1.58, 1.23, 1.68], backgroundColor: '#0C9B8E', borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          y: { beginAtZero: true, max: 2.2, title: { display: true, text: 'Lần so với thị trường' }, grid: { color: '#E2E8F0' } },
+          x: { grid: { display: false } }
+        },
+        plugins: {
+          legend: { position: 'bottom', labels: { usePointStyle: true } },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw.toFixed(2).replace('.', ',')} lần` } },
+          datalabels: {
+            anchor: 'end', align: 'top', offset: 1, color: '#0F172A',
+            font: { weight: '700', size: 10 },
+            formatter: v => v.toFixed(2).replace('.', ',')
+          }
+        }
+      }
+    });
 
     // 5. Turnover Reasons Doughnut (count labels on slices)
     new Chart(document.getElementById('chartTurnoverReasons'), {
