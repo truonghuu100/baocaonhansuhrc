@@ -614,7 +614,7 @@
         <div class="kpi-card">
           <div class="kpi-label">3. Thu nhập BQ (L+T)</div>
           <div class="kpi-value">19,27 triệu</div>
-          <div class="kpi-note good">Cao hơn NVSX+NVCĐ 19,54% • 1,79x tỉnh</div>
+          <div class="kpi-note good">Cao hơn NVSX+NVCĐ 19,54% • Mốc khởi điểm 1,35x thị trường</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">4. Tỷ lệ nghỉ việc</div>
@@ -743,23 +743,28 @@
 
         <div class="card">
           <div class="card-title">So sánh thu nhập từ tiền lương HPDQ với thị trường Quảng Ngãi (2026)</div>
-          <div class="card-subtitle">Chung toàn nhóm HPDQ (17,27 tr) gấp 1,79 lần tỉnh (9,64 tr); nhóm ĐH chênh thấp nhất (1,32 lần)</div>
+          <div class="card-subtitle">So sánh theo cùng trình độ: HPDQ mốc khởi điểm 13,00 triệu (1,35 lần thị trường); mốc 1–2 năm tuổi nghề 16,16 triệu (1,68 lần)</div>
           <div class="chart-box" style="height:215px;"><canvas id="chartSalaryMarket"></canvas></div>
           <div class="table-wrap" style="margin-top:12px;">
             <table>
               <thead>
                 <tr>
-                  <th>Vị trí so sánh (CareerLink 11/2026)</th>
-                  <th>Thị trường (tr đ/tháng)</th>
-                  <th>HPDQ – Vận hành (tr đ)</th>
+                  <th>Trình độ</th>
+                  <th class="num">Số người</th>
+                  <th class="num">Thâm niên BQ (năm)</th>
+                  <th class="num">Thị trường Quảng Ngãi (tr đ/tháng)</th>
+                  <th class="num">HPDQ mốc khởi điểm 13,00 tr / thị trường (lần)</th>
+                  <th class="num">HPDQ mốc 1–2 năm 16,16 tr / thị trường (lần)</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>LĐPT (VSIP) / CNKT cơ khí (Doosan Vina)</td><td>7–10 / 9–14</td><td>16,85 / 14,35–16,27</td></tr>
-                <tr><td>Kỹ sư mới tốt nghiệp (BSR)</td><td>12 – 15</td><td>14,96 (ĐH &lt;1 năm)</td></tr>
-                <tr><td><strong>Kỹ sư vận hành có kinh nghiệm (BSR)</strong></td><td><strong>20 – 30</strong> (chưa phụ cấp)</td><td><strong>21,00</strong> (ĐH ≥5 năm)</td></tr>
-                <tr><td><strong>Trưởng ca, giám sát vận hành (BSR)</strong></td><td><strong>35 – 45</strong> (chưa thưởng)</td><td><strong>22,81</strong> (Tổ trưởng)</td></tr>
+                <tr><td>LĐPT</td><td class="num">02</td><td class="num">6,65</td><td class="num">8,19</td><td class="num">1,59</td><td class="num">1,97</td></tr>
+                <tr><td>SC/CNKT</td><td class="num">03</td><td class="num">5,39</td><td class="num">10,88</td><td class="num">1,19</td><td class="num">1,49</td></tr>
+                <tr><td>TC</td><td class="num">07</td><td class="num">6,29</td><td class="num">10,04</td><td class="num">1,29</td><td class="num">1,61</td></tr>
+                <tr><td>CĐ</td><td class="num">15</td><td class="num">6,52</td><td class="num">10,22</td><td class="num">1,27</td><td class="num">1,58</td></tr>
+                <tr><td>ĐH</td><td class="num">192</td><td class="num">2,71</td><td class="num">13,09</td><td class="num">0,99</td><td class="num">1,23</td></tr>
               </tbody>
+              <tfoot><tr><td>Chung</td><td class="num">219</td><td class="num">3,16</td><td class="num">9,64</td><td class="num">1,35</td><td class="num">1,68</td></tr></tfoot>
             </table>
           </div>
         </div>
@@ -1288,14 +1293,15 @@
       data: {
         labels: ['LĐPT', 'SC/CNKT', 'TC', 'CĐ', 'ĐH', 'Chung'],
         datasets: [
-          { label: 'HPDQ (tr đ)', data: [16.85, 14.35, 16.27, 18.18, 17.28, 17.27], backgroundColor: '#0056A6', borderRadius: 4 },
+          { label: 'HPDQ – Mốc khởi điểm (13,00 tr đ)', data: [13.00, 13.00, 13.00, 13.00, 13.00, 13.00], backgroundColor: '#0056A6', borderRadius: 4 },
+          { label: 'HPDQ – Mốc 1–2 năm tuổi nghề (16,16 tr đ)', data: [16.16, 16.16, 16.16, 16.16, 16.16, 16.16], backgroundColor: '#0D9488', borderRadius: 4 },
           { label: 'Quảng Ngãi 2026 (tr đ)', data: [8.19, 10.88, 10.04, 10.22, 13.09, 9.64], backgroundColor: '#CBD5E1', borderRadius: 4 }
         ]
       },
       options: {
         responsive: true, maintainAspectRatio: false,
         scales: {
-          y: { beginAtZero: true, max: 22, title: { display: true, text: 'Triệu đồng / tháng' }, grid: { color: '#E2E8F0' } },
+          y: { beginAtZero: true, max: 20, title: { display: true, text: 'Triệu đồng / tháng' }, grid: { color: '#E2E8F0' } },
           x: { grid: { display: false } }
         },
         plugins: {
