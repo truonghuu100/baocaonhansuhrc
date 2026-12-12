@@ -998,3 +998,86 @@
             <li><strong>Tiến độ cập nhật đến thời điểm báo cáo:</strong> Khóa học đang ở giai đoạn hoàn thiện — chuyên ngành <strong>Cán thép và Đúc thép</strong> đang tổng kết xếp loại; chuyên ngành <strong>Gang thép</strong> chuẩn bị kiểm tra cuối kỳ kết thúc khóa.</li>
           </ul>
         </div>
+
+    </section>
+
+    <!-- PHẦN 3: ĐỀ XUẤT & KẾ HOẠCH -->
+    <section id="sec-plan" class="track-section hidden" data-track="plan">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-badge badge-plan">Phần 3 • Đề xuất & Kế hoạch</span>
+          <h3>Phương án đào tạo KTV Chuyển đổi giai đoạn 2026–2027</h3>
+        </div>
+        <div class="section-desc">Tổng hợp nội dung đề xuất được nêu tại phần tổng quan báo cáo</div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Quy mô dự kiến</div><div class="kpi-value">300 HV</div><div class="kpi-note">01 khóa • 11 đơn vị đăng ký</div></div>
+        <div class="kpi-card"><div class="kpi-label">Tổng dự toán PA3</div><div class="kpi-value">10,13 tỷ đ</div><div class="kpi-note">Đào tạo đủ 03 chuyên ngành</div></div>
+        <div class="kpi-card"><div class="kpi-label">Tiết kiệm khi gộp lớp</div><div class="kpi-value">716,47 tr</div><div class="kpi-note good">Cán thép + Đúc thép</div></div>
+        <div class="kpi-card"><div class="kpi-label">Mức tiết kiệm</div><div class="kpi-value">12,22%</div><div class="kpi-note">So với tổ chức độc lập</div></div>
+        <div class="kpi-card"><div class="kpi-label">Số chuyên ngành</div><div class="kpi-value">03</div><div class="kpi-note">Gang thép • Cán thép • Đúc thép</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="action-card navy-card">
+          <div class="action-head"><div class="action-title"><span class="action-num">1</span>Phương án tổ chức đề xuất</div></div>
+          <ul class="action-list">
+            <li>Triển khai theo Phương án 3 (PA3), đáp ứng 100% nhu cầu đăng ký của 300 học viên.</li>
+            <li>Gang thép được ưu tiên mở trước.</li>
+            <li>Cán thép và Đúc thép tổ chức đồng thời sau khi dây chuyền Đúc 4 chạy thử ổn định; thời điểm mở lớp được báo cáo Ban Giám đốc.</li>
+          </ul>
+        </div>
+        <div class="action-card doing-card">
+          <div class="action-head"><div class="action-title"><span class="action-num">2</span>Cơ cấu nhu cầu đăng ký</div></div>
+          <ul class="action-list">
+            <li>Gang thép: 173 học viên (57,7%).</li>
+            <li>Cán thép: 104 học viên (34,7%).</li>
+            <li>Đúc thép: 23 học viên (7,6%).</li>
+            <li>CTCP Ray tăng từ 07 lên 39 học viên để phục vụ chạy thử dự kiến Q2/2027.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="insight-box">
+        <strong>Định hướng quản trị:</strong> Phê duyệt tổng thể PA3; chuẩn hóa điều kiện đầu vào (NCLK1/2), phân định trách nhiệm giữa Phòng Nhân sự – đơn vị – nhà trường – học viên; ưu tiên điều động nhân sự đã được đào tạo và rà soát việc thực hiện cam kết đào tạo.
+      </div>
+      <div class="stage-nav">
+        <button class="btn-stage" type="button" onclick="setFilter('doing')">← Xem Phần 2: Đang triển khai</button>
+        <button class="btn-stage primary" type="button" onclick="setFilter('all')">Quay lại Tổng quan ↑</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Điều hướng các nhóm nội dung báo cáo.
+    window.setFilter = function (filter) {
+      const valid = ['all', 'done', 'doing', 'plan'];
+      const selected = valid.includes(filter) ? filter : 'all';
+      const overview = document.getElementById('sec-all');
+      const sections = document.querySelectorAll('.track-section[data-track]');
+      const buttons = document.querySelectorAll('.filter-btn[data-filter]');
+
+      if (overview) overview.classList.toggle('hidden', selected !== 'all');
+      sections.forEach(section => {
+        section.classList.toggle('hidden', selected === 'all' || section.dataset.track !== selected);
+      });
+      buttons.forEach(button => {
+        const active = button.dataset.filter === selected;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      const target = selected === 'all' ? overview : document.getElementById('sec-' + selected);
+      if (target) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.filter-btn').forEach(button => {
+        button.setAttribute('type', 'button');
+        button.setAttribute('role', 'tab');
+      });
+      window.setFilter('all');
+    });
+  </script>
+</body>
+</html>
