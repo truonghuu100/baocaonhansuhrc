@@ -7,8 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
   <style>
     :root {
       --hp-navy: #002B5C;
@@ -326,6 +324,11 @@
 
     .chart-box { position: relative; height: 265px; width: 100%; }
     .chart-box-sm { position: relative; height: 225px; width: 100%; }
+    .chart-error {
+      min-height: 180px; display: flex; align-items: center; justify-content: center;
+      padding: 18px; text-align: center; color: #92400E; background: #FFFBEB;
+      border: 1px dashed #F59E0B; border-radius: 10px; font-weight: 600;
+    }
 
     .insight-box {
       margin-top: 14px; padding: 11px 14px; background: var(--hp-light);
@@ -999,84 +1002,718 @@
           </ul>
         </div>
 
+        <!-- Cột phải: Chi phí dự toán + Bố trí công việc -->
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="card-title">Cơ cấu dự toán chi phí khóa 2025–2026 (9.906.646.654 đồng)</div>
+            <div class="card-subtitle">Chi phí thực tế và mức chênh lệch sẽ được tổng hợp báo cáo sau khi quyết toán khóa học</div>
+            <div class="chart-box-sm"><canvas id="chartDoingCost"></canvas></div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <div class="card-title">Bảng 4: Tình hình bố trí công việc học viên đang tham gia (253 HV)</div>
+            <div class="table-wrap" style="margin-top:8px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Phân loại vị trí hiện tại</th>
+                    <th class="num">Số lượng</th>
+                    <th class="num">Tỷ lệ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Đang làm việc, bố trí đúng chuyên môn</strong></td><td class="num"><strong>223</strong></td><td class="num"><span class="tag-chip tag-good">88%</span></td></tr>
+                  <tr><td>Đang làm việc, bố trí công việc khác</td><td class="num">30</td><td class="num"><span class="tag-chip tag-warn">12%</span></td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><td>Tổng số học viên đang tham gia đào tạo</td><td class="num">253</td><td class="num">100%</td></tr>
+                </tfoot>
+              </table>
+            </div>
+            <div class="insight-box good" style="margin-top:12px;">
+              <strong>Hiệu quả chọn lọc đầu vào tăng rõ rệt:</strong> Tỷ lệ học viên đang làm đúng vị trí yêu cầu Kỹ thuật Vật liệu đạt <strong>88%</strong> (so với 54,08% của giai đoạn 2017–2024). Định mức ký Hợp đồng đào tạo là <strong>10.000.000 đ/HV</strong> trên cơ sở 268 HV đã ký HĐ.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Các công việc cần tiếp tục thực hiện -->
+      <div class="action-card doing-card">
+        <div class="action-head">
+          <div class="action-title"><span class="action-num" style="background:var(--doing-color);">▸</span> Các đầu việc trọng tâm cần tiếp tục hoàn tất (Mục IV.5)</div>
+        </div>
+        <div class="grid-3" style="margin-bottom:0;">
+          <div style="background:#FFFBEB; padding:14px; border-radius:10px; border:1px solid #FDE68A;">
+            <strong style="color:#92400E; display:block; margin-bottom:5px;">1. Xét tốt nghiệp &amp; Cấp chứng nhận</strong>
+            <p style="font-size:12.8px; color:#78350F;">Tổng hợp đầy đủ kết quả kiểm tra cuối kỳ (Gang thép), tổng kết xếp loại toàn khóa và phối hợp Trường Vật liệu – ĐHBKHN cấp giấy chứng nhận cho học viên đủ điều kiện.</p>
+          </div>
+          <div style="background:#FFFBEB; padding:14px; border-radius:10px; border:1px solid #FDE68A;">
+            <strong style="color:#92400E; display:block; margin-bottom:5px;">2. Cập nhật bố trí &amp; Rà soát cam kết</strong>
+            <p style="font-size:12.8px; color:#78350F;">Phối hợp đơn vị định hướng bố trí 30 HV đang làm việc khác; theo dõi và rà soát thực hiện Hợp đồng đào tạo (10 tr/HV) với trường hợp không hoàn thành cam kết thời gian làm việc.</p>
+          </div>
+          <div style="background:#FFFBEB; padding:14px; border-radius:10px; border:1px solid #FDE68A;">
+            <strong style="color:#92400E; display:block; margin-bottom:5px;">3. Quyết toán &amp; Báo cáo tổng kết</strong>
+            <p style="font-size:12.8px; color:#78350F;">Hoàn thiện hồ sơ thanh toán, quyết toán chi phí thực tế, đối chiếu chênh lệch so với dự toán 9,91 tỷ đồng và lập báo cáo tổng kết trình Ban Giám đốc.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-nav">
+        <button class="btn-stage" onclick="setFilter('done')">← Quay lại: Đã thực hiện</button>
+        <button class="btn-stage primary" onclick="setFilter('plan')">Tiếp theo: Đề xuất &amp; Kế hoạch (2026–2027) →</button>
+      </div>
     </section>
 
-    <!-- PHẦN 3: ĐỀ XUẤT & KẾ HOẠCH -->
+    <!-- ========================================================= -->
+    <!-- PHẦN 3: ĐỀ XUẤT & KẾ HOẠCH (GIAI ĐOẠN 2026–2027)          -->
+    <!-- ========================================================= -->
     <section id="sec-plan" class="track-section hidden" data-track="plan">
       <div class="section-header">
         <div class="section-title-group">
-          <span class="section-badge badge-plan">Phần 3 • Đề xuất & Kế hoạch</span>
-          <h3>Phương án đào tạo KTV Chuyển đổi giai đoạn 2026–2027</h3>
+          <span class="section-badge badge-plan">Phần 3 • Đề xuất &amp; Kế hoạch</span>
+          <h3>Đề xuất Kế hoạch Đào tạo Giai đoạn 2026–2027 &amp; Giải pháp Tổ chức (Mục V &amp; VI)</h3>
         </div>
-        <div class="section-desc">Tổng hợp nội dung đề xuất được nêu tại phần tổng quan báo cáo</div>
+        <div class="section-desc">Quy mô dự kiến 300 học viên • So sánh 03 phương án dự toán • Kiến nghị Ban Giám đốc phê duyệt PA3</div>
       </div>
-      <div class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-label">Quy mô dự kiến</div><div class="kpi-value">300 HV</div><div class="kpi-note">01 khóa • 11 đơn vị đăng ký</div></div>
-        <div class="kpi-card"><div class="kpi-label">Tổng dự toán PA3</div><div class="kpi-value">10,13 tỷ đ</div><div class="kpi-note">Đào tạo đủ 03 chuyên ngành</div></div>
-        <div class="kpi-card"><div class="kpi-label">Tiết kiệm khi gộp lớp</div><div class="kpi-value">716,47 tr</div><div class="kpi-note good">Cán thép + Đúc thép</div></div>
-        <div class="kpi-card"><div class="kpi-label">Mức tiết kiệm</div><div class="kpi-value">12,22%</div><div class="kpi-note">So với tổ chức độc lập</div></div>
-        <div class="kpi-card"><div class="kpi-label">Số chuyên ngành</div><div class="kpi-value">03</div><div class="kpi-note">Gang thép • Cán thép • Đúc thép</div></div>
+
+      <!-- MẢNG 1: NHU CẦU ĐĂNG KÝ & SỰ CẦN THIẾT -->
+      <div class="domain-bar">
+        <span class="domain-num">Mục V.1–2</span>
+        <h4>Rà soát Nhu cầu Đăng ký (300 Học viên) &amp; Sự cần thiết Mở khóa 2026–2027</h4>
+        <div class="domain-line"></div>
       </div>
+
       <div class="grid-2">
-        <div class="action-card navy-card">
-          <div class="action-head"><div class="action-title"><span class="action-num">1</span>Phương án tổ chức đề xuất</div></div>
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="card-title">Biểu đồ: Phân bổ 300 học viên dự kiến theo 11 đơn vị &amp; 03 chuyên ngành</div>
+            <div class="card-subtitle">Gang thép: 173 HV (57,7%) • Cán thép: 104 HV (34,7%) • Đúc thép: 23 HV (7,6%)</div>
+            <div class="chart-box" style="height:295px;"><canvas id="chartPlanDemand"></canvas></div>
+          </div>
+          <div class="insight-box">
+            <strong>Sự cần thiết mở khóa (Mục V.2):</strong> (1) Tỷ lệ đáp ứng mới đạt <strong>59%</strong> (còn thiếu 458 người); (2) Tuyển dụng, bổ nhiệm liên tục phát sinh nhu cầu; (3) Đặc biệt <strong>CTCP Ray và Thép đặc biệt</strong> tăng từ 07 lên <strong>39 HV</strong> để kịp chạy thử dây chuyền &amp; ra sản phẩm <strong>Quý II/2027</strong>; (4) NM.LG1 &amp; LG2 chủ động đào tạo dự phòng; P.QLCL đề xuất 25 HV nâng cao chuyên môn.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Bảng 5: Chi tiết số lượng học viên dự kiến tham gia giai đoạn 2026–2027</div>
+          <div class="card-subtitle">Danh sách chính thức sẽ chốt sau khi rà soát điều kiện &amp; tiêu chí đầu vào</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>STT</th>
+                  <th>Đơn vị đăng ký</th>
+                  <th class="num">Gang thép</th>
+                  <th class="num">Đúc thép</th>
+                  <th class="num">Cán thép</th>
+                  <th class="num">Tổng</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>NM.NL</td><td class="num">38</td><td class="num">–</td><td class="num">–</td><td class="num"><strong>38</strong></td></tr>
+                <tr><td>2</td><td>NM.LC</td><td class="num">29</td><td class="num">–</td><td class="num">–</td><td class="num"><strong>29</strong></td></tr>
+                <tr><td>3</td><td>NM.TKVV</td><td class="num">36</td><td class="num">–</td><td class="num">–</td><td class="num"><strong>36</strong></td></tr>
+                <tr><td>4</td><td>NM.LG1 (gồm nguồn dự phòng)</td><td class="num">19</td><td class="num">–</td><td class="num">–</td><td class="num"><strong>19</strong></td></tr>
+                <tr><td>5</td><td>NM.LG2 (gồm nguồn dự phòng)</td><td class="num">6</td><td class="num">–</td><td class="num">–</td><td class="num"><strong>6</strong></td></tr>
+                <tr><td>6</td><td>NM.HRC1</td><td class="num">29</td><td class="num">4</td><td class="num">10</td><td class="num"><strong>43</strong></td></tr>
+                <tr><td>7</td><td>NM.HRC2</td><td class="num">11</td><td class="num">5</td><td class="num">31</td><td class="num"><strong>47</strong></td></tr>
+                <tr><td>8</td><td>NM.CTD</td><td class="num">–</td><td class="num">–</td><td class="num">18</td><td class="num"><strong>18</strong></td></tr>
+                <tr><td>9</td><td>BP. QLCL – CTCP Ray &amp; Thép đặc biệt</td><td class="num">–</td><td class="num">–</td><td class="num">5</td><td class="num"><strong>5</strong></td></tr>
+                <tr><td>10</td><td>Xưởng SX NM Cán Ray – CTCP Ray &amp; Thép ĐB</td><td class="num">–</td><td class="num">–</td><td class="num">34</td><td class="num"><strong>34</strong></td></tr>
+                <tr><td>11</td><td>P.QLCL (ngoài danh mục bắt buộc)</td><td class="num">5</td><td class="num">14</td><td class="num">6</td><td class="num"><strong>25</strong></td></tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2">TỔNG CỘNG (HỌC VIÊN)</td>
+                  <td class="num">173</td>
+                  <td class="num">23</td>
+                  <td class="num">104</td>
+                  <td class="num">300</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- MẢNG 2: SO SÁNH 03 PHƯƠNG ÁN & DỰ TOÁN CHI PHÍ -->
+      <div class="domain-bar">
+        <span class="domain-num">Mục V.4</span>
+        <h4>So sánh 03 Phương án Tổ chức, Dự toán Kinh phí &amp; Hiệu quả Gộp lớp Cán – Đúc</h4>
+        <div class="domain-line"></div>
+      </div>
+
+      <!-- 3 Option Cards -->
+      <div class="grid-3">
+        <div class="option-card">
+          <div>
+            <span class="option-badge">Phương án 1</span>
+            <div class="card-title">Chỉ mở chuyên ngành Gang thép</div>
+            <div class="option-price">4,99 tỷ đồng</div>
+            <div class="option-sub">173 HV (57,67% nhu cầu) • Học phí BQ: 8,16 tr/HV</div>
+            <ul class="action-list">
+              <li><strong>Ưu điểm:</strong> Kinh phí thấp nhất; thuận lợi bố trí giảng viên, tổ chức lớp và quản lý học viên.</li>
+              <li><strong>Hạn chế:</strong> Bỏ ngỏ 127 HV Đúc &amp; Cán, đặc biệt thiếu <strong>39 HV của CTCP Ray</strong> phục vụ chạy thử Q2/2027.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="option-card">
+          <div>
+            <span class="option-badge">Phương án 2</span>
+            <div class="card-title">Mở Gang thép + Cán thép</div>
+            <div class="option-price">8,44 tỷ đồng</div>
+            <div class="option-sub">277 HV (92,33% nhu cầu) • Học phí BQ: 9,79 tr/HV</div>
+            <ul class="action-list">
+              <li><strong>Ưu điểm:</strong> Đáp ứng toàn bộ CTCP Ray; tổng dự toán thấp hơn PA3 khoảng 1,69 tỷ đồng (16,67%).</li>
+              <li><strong>Hạn chế:</strong> Chưa đáp ứng 23 HV Đúc thép; nếu mở riêng Đúc sau này sẽ <strong>mất lợi thế tiết kiệm học phần chung</strong> với Cán thép.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="option-card recommended">
+          <div>
+            <span class="option-badge">★ Phương án 3 • Kiến nghị lựa chọn</span>
+            <div class="card-title">Mở cả 03 chuyên ngành (Gang + Đúc + Cán)</div>
+            <div class="option-price" style="color:var(--hp-blue);">10,13 tỷ đồng</div>
+            <div class="option-sub">300 HV (100% nhu cầu) • Học phí BQ: 11,79 tr/HV (giảm 12,9%)</div>
+            <ul class="action-list">
+              <li><strong>Ưu điểm:</strong> Đáp ứng 100% nhu cầu; HV tăng 11,94% nhưng tổng phí chỉ tăng 2,27% so với khóa 2025–2026; <strong>tiết kiệm 716,47 tr</strong> nhờ học chung Cán + Đúc.</li>
+              <li><strong>Khắc phục hạn chế:</strong> Mở Gang thép trước; chờ Đúc 4 ổn định để bổ sung quy mô lớp Đúc (hiện 23 HV) rồi mở đồng thời Cán + Đúc.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bảng 6 & Biểu đồ + Bảng 7 -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Bảng 6: So sánh dự toán chi phí 03 phương án với Khóa 2025–2026 (đồng)</div>
+          <div class="card-subtitle">Tạm tính theo định mức khóa hiện tại &amp; lương tối thiểu vùng dự kiến 2027–2028; thực tế theo thương thảo và phê duyệt BGĐ</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nội dung chi phí</th>
+                  <th class="num">Khóa 25–26</th>
+                  <th class="num">PA1 (Gang)</th>
+                  <th class="num">PA2 (G+C)</th>
+                  <th class="num" style="background:var(--hp-blue);">PA3 (G+Đ+C)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Số lượng học viên (HV)</td><td class="num">268</td><td class="num">173</td><td class="num">277</td><td class="num col-highlight">300</td></tr>
+                <tr><td><strong>Trả đơn vị đào tạo</strong></td><td class="num">4.838.051.000</td><td class="num">1.903.078.000</td><td class="num">3.654.173.000</td><td class="num col-highlight">4.755.145.000</td></tr>
+                <tr><td style="padding-left:20px; color:var(--text-muted);">• Chi phí học phí</td><td class="num">3.628.800.000</td><td class="num">1.411.200.000</td><td class="num">2.713.200.000</td><td class="num col-highlight">3.536.400.000</td></tr>
+                <tr><td style="padding-left:20px; color:var(--text-muted);">• Chi phí khác</td><td class="num">1.209.251.000</td><td class="num">491.878.000</td><td class="num">940.973.000</td><td class="num col-highlight">1.218.745.000</td></tr>
+                <tr><td>Chi phí hậu cần</td><td class="num">2.388.338.400</td><td class="num">1.102.906.667</td><td class="num">1.832.474.867</td><td class="num col-highlight">2.169.948.067</td></tr>
+                <tr><td>Chi phí trợ cấp đào tạo</td><td class="num">2.680.257.254</td><td class="num">1.980.738.560</td><td class="num">2.955.724.928</td><td class="num col-highlight">3.206.218.952</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td>TỔNG CHI PHÍ</td><td class="num">9.906.646.654</td><td class="num">4.986.723.227</td><td class="num">8.442.372.795</td><td class="num">10.131.312.019</td></tr>
+                <tr><td>Học phí BQ / HV</td><td class="num">13.540.298</td><td class="num">8.157.225</td><td class="num">9.794.945</td><td class="num">11.788.000</td></tr>
+              </tfoot>
+            </table>
+          </div>
+          <div class="insight-box" style="margin-top:12px;">
+            <strong>Điểm sáng hiệu quả tài chính PA3:</strong> Dù chi phí trợ cấp tăng 525,96 tr (+19,62%) do tăng quy mô HV &amp; lương tối thiểu vùng, nhưng nhờ điều chỉnh chương trình sát thực tế, <strong>học phí và lưu trú đều giảm</strong>, kéo học phí BQ từ <strong>13,54 tr xuống 11,79 tr/HV</strong> và giữ mức tăng tổng kinh phí chỉ <strong>+2,27%</strong>.
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="card-title">Biểu đồ: So sánh cấu phần chi phí các phương án (tỷ đồng)</div>
+            <div class="card-subtitle">Đối chiếu Khóa 2025–2026 với PA1, PA2 và PA3</div>
+            <div class="chart-box-sm"><canvas id="chartOptionsCost"></canvas></div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <div class="card-title">Bảng 7: Hiệu quả tiết kiệm khi tổ chức đồng thời Cán thép &amp; Đúc thép</div>
+            <div class="table-wrap" style="margin-top:8px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Phương thức tổ chức (127 HV)</th>
+                    <th class="num">Số HV</th>
+                    <th class="num">Tổng dự toán (đồng)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Tổ chức riêng chuyên ngành Cán thép</td><td class="num">104</td><td class="num">3.455.649.568</td></tr>
+                  <tr><td>Tổ chức riêng chuyên ngành Đúc thép</td><td class="num">23</td><td class="num">2.405.407.424</td></tr>
+                  <tr><td><strong>Tổng chi phí khi tổ chức độc lập</strong></td><td class="num"><strong>127</strong></td><td class="num"><strong>5.861.056.992</strong></td></tr>
+                  <tr><td><strong>Tổ chức đồng thời Cán thép và Đúc thép</strong></td><td class="num"><strong>127</strong></td><td class="num" style="color:var(--hp-blue);"><strong>5.144.588.792</strong></td></tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="2" style="color:var(--done-color);">CHI PHÍ TIẾT KIỆM ĐƯỢC (TỶ LỆ 12,22%)</td>
+                    <td class="num" style="color:var(--done-color);">716.468.200</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MẢNG 3: 04 NHÓM GIẢI PHÁP TỔ CHỨC THỰC HIỆN -->
+      <div class="domain-bar">
+        <span class="domain-num">Mục V.3 &amp; V.5</span>
+        <h4>Tiêu chí Đầu vào, Lộ trình Linh hoạt &amp; 04 Nhóm Giải pháp Tổ chức Thực hiện</h4>
+        <div class="domain-line"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="action-card">
+          <div class="action-head">
+            <div class="action-title"><span class="action-num">1</span> Đối tượng, Điều kiện &amp; Nguyên tắc đầu vào (Mục V.3 &amp; V.5.1)</div>
+          </div>
           <ul class="action-list">
-            <li>Triển khai theo Phương án 3 (PA3), đáp ứng 100% nhu cầu đăng ký của 300 học viên.</li>
-            <li>Gang thép được ưu tiên mở trước.</li>
-            <li>Cán thép và Đúc thép tổ chức đồng thời sau khi dây chuyền Đúc 4 chạy thử ổn định; thời điểm mở lớp được báo cáo Ban Giám đốc.</li>
+            <li><strong>Phân nhóm ưu tiên:</strong> Ưu tiên nhóm bắt buộc (<strong>NCLK1</strong>); xem xét nhóm khuyến khích (<strong>NCLK2</strong>) và ngoài danh mục (như P.QLCL) theo nhu cầu thực tế.</li>
+            <li><strong>05 điều kiện bắt buộc:</strong> (1) Đã tiếp nhận chính thức; (2) Bằng từ Cao đẳng trở lên (không giới hạn ngành gốc); (3) Đang đảm nhận/thử thách đúng vị trí; (4) Chuyên ngành đăng ký phù hợp vị trí; (5) Có xác nhận của Trưởng đơn vị.</li>
+            <li><strong>Nguyên tắc miễn đào tạo lại:</strong> Nhân sự đã tốt nghiệp chính quy ngành Luyện kim không bắt buộc học lại chỉ vì khác chuyên ngành hẹp nếu đơn vị đánh giá và chấp nhận bố trí công việc.</li>
           </ul>
         </div>
-        <div class="action-card doing-card">
-          <div class="action-head"><div class="action-title"><span class="action-num">2</span>Cơ cấu nhu cầu đăng ký</div></div>
+
+        <div class="action-card">
+          <div class="action-head">
+            <div class="action-title"><span class="action-num">2</span> Lộ trình triển khai linh hoạt theo thực tế sản xuất (Mục V.4.3.c)</div>
+          </div>
           <ul class="action-list">
-            <li>Gang thép: 173 học viên (57,7%).</li>
-            <li>Cán thép: 104 học viên (34,7%).</li>
-            <li>Đúc thép: 23 học viên (7,6%).</li>
-            <li>CTCP Ray tăng từ 07 lên 39 học viên để phục vụ chạy thử dự kiến Q2/2027.</li>
+            <li><strong>Chủ trương tổng thể:</strong> Phê duyệt PA3 (cả 03 chuyên ngành) ngay từ đầu để Phòng Nhân sự chủ động chuẩn bị, không phải trình duyệt lại chủ trương cho từng đợt.</li>
+            <li><strong>Đợt 1 – Mở Gang thép trước (173 HV):</strong> Đáp ứng ngay nhu cầu lớn tại NL, LC, TKVV, LG1, LG2, HRC1, HRC2.</li>
+            <li><strong>Đợt 2 – Đồng thời Cán &amp; Đúc thép:</strong> Sau khi dây chuyền <strong>Đúc 4</strong> chạy thử ổn định, rà soát bổ sung nhu cầu Đúc thép, cân đối kế hoạch Cán thép và báo cáo BGĐ thời điểm khai giảng đồng thời. Cập nhật dự toán trước mỗi đợt; báo cáo BGĐ nếu phát sinh vượt phạm vi/kinh phí.</li>
+          </ul>
+        </div>
+
+        <div class="action-card">
+          <div class="action-head">
+            <div class="action-title"><span class="action-num">3</span> Tổ chức lớp, Quy chế &amp; Trách nhiệm 04 bên (Mục V.5.2–3)</div>
+          </div>
+          <ul class="action-list">
+            <li><strong>Chương trình &amp; Lịch học:</strong> Rà soát tài liệu sát công nghệ, thiết bị thực tế; bố trí lịch học ngoài giờ, thi và thực tập phù hợp ca/kíp sản xuất.</li>
+            <li><strong>Quy chế &amp; Động lực:</strong> Quy định rõ chuyên cần, thi lại, điều kiện tốt nghiệp, xử lý bỏ học; khen thưởng học viên đạt thành tích tốt và cán bộ quản lý lớp.</li>
+            <li><strong>Phân vai rõ ràng:</strong> <strong>P.NS</strong> chủ trì kế hoạch, giám sát và thông tin định kỳ; <strong>Đơn vị</strong> chịu trách nhiệm chọn người, sắp xếp ca và đôn đốc; <strong>ĐV đào tạo</strong> đảm bảo chất lượng, chấm thi; <strong>Học viên</strong> tuân thủ quy chế &amp; hợp đồng.</li>
+          </ul>
+        </div>
+
+        <div class="action-card">
+          <div class="action-head">
+            <div class="action-title"><span class="action-num">4</span> Quản lý &amp; Sử dụng hiệu quả nhân sự sau đào tạo (Mục V.5.4)</div>
+          </div>
+          <ul class="action-list">
+            <li><strong>Tận dụng nguồn đã đào tạo:</strong> Định kỳ rà soát bố trí nhân sự sau học; ưu tiên điều động, bổ nhiệm nguồn hiện có (đặc biệt nhóm 205 HV đang làm việc khác) khi phát sinh vị trí yêu cầu Kỹ thuật Vật liệu.</li>
+            <li><strong>Kiểm soát cam kết hợp đồng:</strong> Theo dõi chặt chẽ thời gian cam kết sau đào tạo; xử lý nghiêm theo quy định các trường hợp không hoàn thành chương trình hoặc vi phạm hợp đồng đã ký.</li>
+            <li><strong>Cập nhật dữ liệu nhu cầu:</strong> Liên tục cập nhật kết quả học tập, bố trí vị trí và nhu cầu đào tạo còn lại của từng đơn vị làm cơ sở lập kế hoạch các khóa tiếp theo.</li>
           </ul>
         </div>
       </div>
-      <div class="insight-box">
-        <strong>Định hướng quản trị:</strong> Phê duyệt tổng thể PA3; chuẩn hóa điều kiện đầu vào (NCLK1/2), phân định trách nhiệm giữa Phòng Nhân sự – đơn vị – nhà trường – học viên; ưu tiên điều động nhân sự đã được đào tạo và rà soát việc thực hiện cam kết đào tạo.
+
+      <!-- MỤC VI.2: KIẾN NGHỊ BAN GIÁM ĐỐC -->
+      <div class="action-card navy-card">
+        <div class="action-head">
+          <div class="action-title"><span class="action-num">★</span> Kiến nghị Ban Giám đốc Xem xét &amp; Phê duyệt (Mục VI.2)</div>
+        </div>
+        <ul class="action-list">
+          <li><strong>1. Phê duyệt chủ trương &amp; Phương án 3:</strong> Chấp thuận mở 01 khóa đào tạo “Bồi dưỡng, nâng cao kiến thức kỹ thuật – các ngành Luyện kim (Kỹ thuật Vật liệu)” giai đoạn 2026–2027 gồm cả <strong>03 chuyên ngành Gang thép, Đúc thép và Cán thép</strong>, quy mô dự kiến <strong>300 học viên</strong>, tổng dự toán kinh phí <strong>10.131.312.019 đồng</strong>.</li>
+          <li><strong>2. Thống nhất lộ trình phân kỳ:</strong> Triển khai đào tạo <strong>chuyên ngành Gang thép trước</strong>; đối với Cán thép và Đúc thép, sau khi dây chuyền <strong>Đúc 4</strong> vận hành ổn định, giao Phòng Nhân sự phối hợp các đơn vị rà soát nhu cầu, cân đối nhân lực và báo cáo xin ý kiến chỉ đạo BGĐ về thời điểm mở đồng thời hai chuyên ngành.</li>
+          <li><strong>3. Thống nhất khung quản trị đầu vào:</strong> Phê duyệt đối tượng (NCLK1, NCLK2, ngoài danh mục), điều kiện tham gia và nguyên tắc quản lý học viên làm cơ sở triển khai thống nhất.</li>
+          <li><strong>4. Giao trách nhiệm cho các đơn vị:</strong> Các đơn vị chịu trách nhiệm rà soát, lựa chọn đúng đối tượng; phối hợp chặt chẽ cùng Phòng Nhân sự trong quản lý học viên và bố trí, sử dụng đúng chuyên môn sau đào tạo.</li>
+        </ul>
       </div>
+
       <div class="stage-nav">
-        <button class="btn-stage" type="button" onclick="setFilter('doing')">← Xem Phần 2: Đang triển khai</button>
-        <button class="btn-stage primary" type="button" onclick="setFilter('all')">Quay lại Tổng quan ↑</button>
+        <button class="btn-stage" onclick="setFilter('doing')">← Quay lại: Đang triển khai</button>
+        <button class="btn-stage primary" onclick="setFilter('all')">Về đầu trang: Tổng quan ↑</button>
       </div>
     </section>
+
+    <!-- Footer -->
+    <div class="report-footer">
+      <div><strong>Công ty Cổ phần Thép Hòa Phát Dung Quất</strong> • Phòng Nhân sự</div>
+      <div>Báo cáo đánh giá kết quả triển khai Chương trình đào tạo KTV Chuyển đổi (2017–2024) &amp; Kế hoạch giai đoạn 2026–2027</div>
+    </div>
+
   </main>
 
   <script>
-    // Điều hướng các nhóm nội dung báo cáo.
-    window.setFilter = function (filter) {
-      const valid = ['all', 'done', 'doing', 'plan'];
-      const selected = valid.includes(filter) ? filter : 'all';
-      const overview = document.getElementById('sec-all');
-      const sections = document.querySelectorAll('.track-section[data-track]');
-      const buttons = document.querySelectorAll('.filter-btn[data-filter]');
-
-      if (overview) overview.classList.toggle('hidden', selected !== 'all');
-      sections.forEach(section => {
-        section.classList.toggle('hidden', selected === 'all' || section.dataset.track !== selected);
+    function setFilter(mode) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === mode);
       });
-      buttons.forEach(button => {
-        const active = button.dataset.filter === selected;
-        button.classList.toggle('active', active);
-        button.setAttribute('aria-selected', active ? 'true' : 'false');
+      document.querySelectorAll('[data-track]').forEach(sec => {
+        sec.classList.toggle('hidden', sec.dataset.track !== mode);
       });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (typeof Chart !== 'undefined' && Chart.instances) {
+        setTimeout(() => {
+          Object.values(Chart.instances).forEach(chart => chart.resize());
+        }, 50);
+      }
+    }
 
-      const target = selected === 'all' ? overview : document.getElementById('sec-' + selected);
-      if (target) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    function loadScriptWithFallback(urls) {
+      return new Promise((resolve, reject) => {
+        let index = 0;
+        const tryNext = () => {
+          if (index >= urls.length) {
+            reject(new Error('Không tải được thư viện: ' + urls.join(' | ')));
+            return;
+          }
+          const script = document.createElement('script');
+          script.src = urls[index++];
+          script.onload = () => resolve();
+          script.onerror = () => { script.remove(); tryNext(); };
+          document.head.appendChild(script);
+        };
+        tryNext();
+      });
+    }
+
+    async function startReportCharts() {
+      if (!window.Chart) {
+        await loadScriptWithFallback([
+          'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
+          'https://unpkg.com/chart.js@4.4.1/dist/chart.umd.min.js',
+          'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'
+        ]);
+      }
+      if (!window.Chart) throw new Error('Chart.js chưa được nạp thành công.');
+      if (!window.ChartDataLabels) {
+        try {
+          await loadScriptWithFallback([
+            'https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js',
+            'https://unpkg.com/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js',
+            'https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js'
+          ]);
+        } catch (pluginError) {
+          console.warn('Không tải được ChartDataLabels; tiếp tục hiển thị biểu đồ không có nhãn dữ liệu.', pluginError);
+        }
+      }
+      initReportCharts();
+    }
+
+    function initReportCharts() {
+    if (window.ChartDataLabels) Chart.register(ChartDataLabels);
+    Chart.defaults.font.family = "'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif";
+    Chart.defaults.font.size = 11.5;
+    Chart.defaults.color = '#334155';
+
+    const stackedTotalPlugin = {
+      id: 'stackedTotalPlugin',
+      afterDatasetsDraw(chart) {
+        if (!chart.options.plugins?.stackedTotal) return;
+        const { ctx, data, scales: { x, y } } = chart;
+        const suffix = chart.options.plugins.stackedTotalSuffix || '';
+        const decimals = chart.options.plugins.stackedTotalDecimals ?? 0;
+        ctx.save();
+        ctx.font = "700 11.5px 'Be Vietnam Pro', sans-serif";
+        ctx.fillStyle = '#002B5C';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        data.labels.forEach((_, i) => {
+          let sum = 0;
+          data.datasets.forEach((ds, dsIdx) => {
+            if (chart.isDatasetVisible(dsIdx) && ds.type !== 'line') {
+              sum += Number(ds.data[i] || 0);
+            }
+          });
+          if (sum > 0) {
+            const label = decimals > 0 ? sum.toFixed(decimals).replace('.', ',') + suffix : Math.round(sum) + suffix;
+            ctx.fillText(label, x.getPixelForValue(i), y.getPixelForValue(sum) - 5);
+          }
+        });
+        ctx.restore();
       }
     };
+    Chart.register(stackedTotalPlugin);
 
-    document.addEventListener('DOMContentLoaded', function () {
-      document.querySelectorAll('.filter-btn').forEach(button => {
-        button.setAttribute('type', 'button');
-        button.setAttribute('role', 'tab');
+    // 1. Graduated ranking by course (Biểu đồ 1)
+    new Chart(document.getElementById('chartGradByCourse'), {
+      type: 'bar',
+      data: {
+        labels: ['2017 (100%)', '2022 (97,1%)', '2023 (74,0%)', '04/2024 (91,7%)', '12/2024 (86,9%)'],
+        datasets: [
+          { label: 'Xuất sắc (4)', data: [1, 2, 0, 0, 1], backgroundColor: '#059669' },
+          { label: 'Giỏi (112)', data: [16, 30, 16, 9, 41], backgroundColor: '#0056A6' },
+          { label: 'Khá (425)', data: [142, 1, 55, 41, 186], backgroundColor: '#38BDF8' },
+          { label: 'TB Khá (84)', data: [3, 0, 3, 61, 17], backgroundColor: '#F59E0B' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, beginAtZero: true, max: 285, title: { display: true, text: 'Lượt tốt nghiệp' }, grid: { color: '#E2E8F0' } }
+        },
+        plugins: {
+          stackedTotal: true,
+          legend: { position: 'top', labels: { usePointStyle: true } },
+          datalabels: {
+            color: '#FFFFFF',
+            font: { weight: '700', size: 10.5 },
+            formatter: v => v >= 12 ? v : ''
+          }
+        }
+      }
+    });
+
+    // 2. Ranking structure by Major (%) (Biểu đồ 2)
+    new Chart(document.getElementById('chartByMajor'), {
+      type: 'bar',
+      data: {
+        labels: ['Luyện gang', 'Luyện thép', 'Đúc thép', 'Cán thép'],
+        datasets: [
+          { label: 'Xuất sắc', data: [0.5, 2.56, 0, 0.47], backgroundColor: '#059669' },
+          { label: 'Giỏi', data: [37.0, 76.92, 3.70, 28.30], backgroundColor: '#0056A6' },
+          { label: 'Khá', data: [60.5, 20.51, 68.89, 52.36], backgroundColor: '#38BDF8' },
+          { label: 'Trung bình khá', data: [2.0, 0, 27.41, 18.87], backgroundColor: '#F59E0B' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, beginAtZero: true, max: 105, ticks: { callback: v => v <= 100 ? v + '%' : '' }, grid: { color: '#E2E8F0' } }
+        },
+        plugins: {
+          legend: { position: 'top', labels: { usePointStyle: true } },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw.toFixed(1).replace('.', ',')}%` } },
+          datalabels: {
+            color: '#FFFFFF',
+            font: { weight: '700', size: 10.5 },
+            formatter: v => v >= 10 ? v.toFixed(1).replace('.', ',') + '%' : ''
+          }
+        }
+      }
+    });
+
+    // 3. Graduation by Unit (Biểu đồ 3 - Combo Bar + Line)
+    new Chart(document.getElementById('chartByUnit'), {
+      type: 'bar',
+      data: {
+        labels: ['NM.NL', 'NM.TKVV', 'NM.LG', 'NM.HRC1', 'NM.HRC2', 'NM.CTD', 'ĐV khác'],
+        datasets: [
+          { label: 'Tham gia (699)', data: [3, 43, 66, 248, 198, 61, 80], backgroundColor: '#93C5FD', borderRadius: 4, yAxisID: 'y' },
+          { label: 'Tốt nghiệp (625)', data: [3, 41, 65, 219, 159, 60, 78], backgroundColor: '#002B5C', borderRadius: 4, yAxisID: 'y' },
+          {
+            type: 'line',
+            label: 'Tỷ lệ TN (%)',
+            data: [100.0, 95.3, 98.5, 88.3, 80.3, 98.4, 97.5],
+            borderColor: '#DC2626',
+            backgroundColor: '#DC2626',
+            borderWidth: 2.5,
+            pointRadius: 4,
+            tension: 0.2,
+            yAxisID: 'y1'
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { grid: { display: false } },
+          y: { beginAtZero: true, max: 290, title: { display: true, text: 'Lượt HV' }, grid: { color: '#E2E8F0' } },
+          y1: { position: 'right', min: 60, max: 110, ticks: { callback: v => v <= 100 ? v + '%' : '' }, grid: { drawOnChartArea: false } }
+        },
+        plugins: {
+          legend: { position: 'top', labels: { usePointStyle: true } },
+          datalabels: {
+            formatter: (v, ctx) => ctx.dataset.type === 'line' ? v.toFixed(1).replace('.', ',') + '%' : '',
+            align: 'top',
+            offset: 3,
+            color: '#DC2626',
+            font: { weight: '800', size: 10 }
+          }
+        }
+      }
+    });
+
+    // 4. Cost by Course (Biểu đồ 4 - tỷ đồng)
+    new Chart(document.getElementById('chartCostHistory'), {
+      type: 'bar',
+      data: {
+        labels: ['2017 (162 HV)', '2022 (34 HV)', '2023 (100 HV)', '04/2024 (121 HV)', '12/2024 (282 HV)'],
+        datasets: [
+          { label: 'ĐV giảng dạy (60%)', data: [0.522, 0.623, 1.232, 1.572, 3.611], backgroundColor: '#002B5C' },
+          { label: 'Hậu cần (26%)', data: [0.259, 0.106, 0.614, 0.541, 1.797], backgroundColor: '#0082D6' },
+          { label: 'Trợ cấp ngoài giờ (14%)', data: [0, 0, 0.413, 0.290, 1.016], backgroundColor: '#F59E0B' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, beginAtZero: true, max: 7.4, title: { display: true, text: 'Tỷ đồng' }, grid: { color: '#E2E8F0' } }
+        },
+        plugins: {
+          stackedTotal: true,
+          stackedTotalSuffix: ' tỷ',
+          stackedTotalDecimals: 2,
+          legend: { position: 'top', labels: { usePointStyle: true } },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw.toFixed(3).replace('.', ',')} tỷ đồng` } },
+          datalabels: {
+            color: '#FFFFFF',
+            font: { weight: '700', size: 10 },
+            formatter: v => v >= 0.45 ? v.toFixed(2).replace('.', ',') : ''
+          }
+        }
+      }
+    });
+
+    // 5. Placement after graduation (Doughnut - 625 HV)
+    new Chart(document.getElementById('chartPlacementDone'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Đúng chuyên môn (54,08%)', 'Công việc khác (32,80%)', 'Đã nghỉ việc (13,12%)'],
+        datasets: [{
+          data: [338, 205, 82],
+          backgroundColor: ['#059669', '#F59E0B', '#DC2626'],
+          borderWidth: 2, borderColor: '#FFFFFF', hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '54%',
+        plugins: {
+          legend: { position: 'right', labels: { padding: 12, usePointStyle: true } },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.raw} học viên` } },
+          datalabels: {
+            color: '#FFFFFF',
+            font: { weight: '700', size: 12 },
+            formatter: v => v
+          }
+        }
+      }
+    });
+
+    // 6. Coverage Rate by Unit (Mục III.5)
+    new Chart(document.getElementById('chartCoverage'), {
+      type: 'bar',
+      data: {
+        labels: ['NM.LG2', 'NM.LG1', 'NM.HRC1', 'NM.HRC2', 'NM.TKVV', 'NM.CTD', 'NM.NL', 'NM.LC', 'RAY'],
+        datasets: [{
+          label: 'Tỷ lệ đáp ứng nhu cầu (%)',
+          data: [94, 82, 69, 64, 56, 53, 37, 35, 33],
+          backgroundColor: ['#059669', '#059669', '#0056A6', '#0056A6', '#0082D6', '#0082D6', '#DC2626', '#DC2626', '#DC2626'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { grid: { display: false } },
+          y: { beginAtZero: true, max: 112, ticks: { callback: v => v <= 100 ? v + '%' : '' }, grid: { color: '#E2E8F0' } }
+        },
+        plugins: {
+          legend: { display: false },
+          datalabels: {
+            anchor: 'end', align: 'top', offset: 2,
+            color: '#002B5C', font: { weight: '800', size: 11 },
+            formatter: v => v + '%'
+          }
+        }
+      }
+    });
+
+    // 7. Doing Course 2025-2026 Cost Doughnut
+    new Chart(document.getElementById('chartDoingCost'), {
+      type: 'doughnut',
+      data: {
+        labels: [
+          'Đơn vị đào tạo: 4,84 tỷ (48,84%)',
+          'Lưu trú & trợ cấp HV: 2,68 tỷ (27,05%)',
+          'Dịch vụ, QL & hậu cần: 2,39 tỷ (24,11%)'
+        ],
+        datasets: [{
+          data: [4838.051, 2680.257, 2388.338],
+          backgroundColor: ['#002B5C', '#F59E0B', '#0082D6'],
+          borderWidth: 2, borderColor: '#FFFFFF', hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '54%',
+        plugins: {
+          legend: { position: 'right', labels: { padding: 10, usePointStyle: true, font: { size: 11 } } },
+          tooltip: { callbacks: { label: ctx => ` ${(ctx.raw / 1000).toFixed(2).replace('.', ',')} tỷ đồng` } },
+          datalabels: {
+            color: '#FFFFFF',
+            font: { weight: '700', size: 11 },
+            formatter: v => (v / 9906.646 * 100).toFixed(1).replace('.', ',') + '%'
+          }
+        }
+      }
+    });
+
+    // 8. Plan 2026-2027 Demand by Unit (300 HV)
+    new Chart(document.getElementById('chartPlanDemand'), {
+      type: 'bar',
+      data: {
+        labels: ['HRC2', 'HRC1', 'RAY (SX+QLCL)', 'NM.NL', 'TKVV', 'NM.LC', 'P.QLCL', 'LG1', 'CTD', 'LG2'],
+        datasets: [
+          { label: 'Gang thép (173)', data: [11, 29, 0, 38, 36, 29, 5, 19, 0, 6], backgroundColor: '#002B5C' },
+          { label: 'Cán thép (104)', data: [31, 10, 39, 0, 0, 0, 6, 0, 18, 0], backgroundColor: '#0082D6' },
+          { label: 'Đúc thép (23)', data: [5, 4, 0, 0, 0, 0, 14, 0, 0, 0], backgroundColor: '#F59E0B' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, beginAtZero: true, max: 56, title: { display: true, text: 'Số học viên' }, grid: { color: '#E2E8F0' } }
+        },
+        plugins: {
+          stackedTotal: true,
+          legend: { position: 'top', labels: { usePointStyle: true } },
+          datalabels: {
+            color: '#FFFFFF',
+            font: { weight: '700', size: 10 },
+            formatter: v => v >= 5 ? v : ''
+          }
+        }
+      }
+    });
+
+    // 9. Options Cost Comparison (tỷ đồng)
+    new Chart(document.getElementById('chartOptionsCost'), {
+      type: 'bar',
+      data: {
+        labels: ['Khóa 25–26 (268 HV)', 'PA1: Gang (173 HV)', 'PA2: G+C (277 HV)', 'PA3: G+Đ+C (300 HV)'],
+        datasets: [
+          { label: 'Trả ĐVĐT', data: [4.838, 1.903, 3.654, 4.755], backgroundColor: '#002B5C' },
+          { label: 'Hậu cần', data: [2.388, 1.103, 1.832, 2.170], backgroundColor: '#0082D6' },
+          { label: 'Trợ cấp ĐT', data: [2.680, 1.981, 2.956, 3.206], backgroundColor: '#F59E0B' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, beginAtZero: true, max: 11.8, title: { display: true, text: 'Tỷ đồng' }, grid: { color: '#E2E8F0' } }
+        },
+        plugins: {
+          stackedTotal: true,
+          stackedTotalSuffix: ' tỷ',
+          stackedTotalDecimals: 2,
+          legend: { position: 'top', labels: { usePointStyle: true } },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw.toFixed(3).replace('.', ',')} tỷ đồng` } },
+          datalabels: {
+            color: '#FFFFFF',
+            font: { weight: '700', size: 10 },
+            formatter: v => v >= 1.0 ? v.toFixed(2).replace('.', ',') : ''
+          }
+        }
+      }
+    });
+
+    }
+
+    startReportCharts().catch(error => {
+      console.error('Lỗi khởi tạo biểu đồ báo cáo:', error);
+      document.querySelectorAll('.chart-box, .chart-box-sm').forEach(box => {
+        box.innerHTML = '<div class="chart-error" role="status">Không thể tải thư viện biểu đồ. Vui lòng kiểm tra kết nối mạng hoặc tải lại trang.</div>';
       });
-      window.setFilter('all');
     });
   </script>
 </body>
