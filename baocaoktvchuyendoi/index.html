@@ -436,6 +436,10 @@
     .tag-warn { background: var(--doing-bg); color: var(--doing-color); }
     .tag-danger { background: var(--danger-bg); color: var(--danger-color); }
 
+    .report-actions {
+      display: flex; justify-content: flex-end; margin: 18px 0 28px;
+    }
+
     /* Footer */
     .report-footer {
       margin-top: 28px; padding-top: 18px; border-top: 2px solid var(--hp-border);
@@ -486,7 +490,6 @@
         <button class="filter-btn" data-filter="progress" onclick="setFilter('progress')"><span class="status-dot" style="background:#38BDF8"></span>Tiến độ đáp ứng</button>
       </div>
 
-      <button class="btn-print" onclick="window.print()">🖨️ In / Xuất PDF</button>
     </div>
   </header>
 
@@ -1403,6 +1406,10 @@
     <div class="report-footer">
       <div><strong>Công ty Cổ phần Thép Hòa Phát Dung Quất</strong> • Phòng Nhân sự</div>
       <div>Báo cáo đánh giá kết quả triển khai Chương trình đào tạo KTV Chuyển đổi (2017–2024) &amp; Kế hoạch giai đoạn 2026–2027</div>
+    </div>
+
+    <div class="report-actions">
+      <button class="btn-print" onclick="window.print()">🖨️ In / Xuất PDF</button>
     </div>
 
   </main>
