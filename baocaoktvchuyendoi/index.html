@@ -78,7 +78,7 @@
 
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-badge {
-      width: 104px; height: 58px; flex: 0 0 104px;
+      width: 138px; height: 66px; flex: 0 0 138px;
       border-radius: 6px; background: transparent; border: none;
       display: flex; align-items: center; justify-content: center;
       overflow: visible;
@@ -88,7 +88,7 @@
       object-fit: contain; object-position: center;
     }
     @media (max-width: 640px) {
-      .brand-badge { width: 82px; height: 50px; flex-basis: 82px; }
+       .brand-badge { width: 104px; height: 56px; flex-basis: 104px; }
     }
     .brand-text h1 { font-size: 13.5px; font-weight: 700; text-transform: uppercase; line-height: 1.25; letter-spacing: 0.2px; }
     .brand-text span { font-size: 11.5px; color: #93C5FD; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -483,6 +483,7 @@
         <button class="filter-btn" data-filter="done" onclick="setFilter('done')"><span class="status-dot dot-done"></span>Đã thực hiện</button>
         <button class="filter-btn" data-filter="doing" onclick="setFilter('doing')"><span class="status-dot dot-doing"></span>Đang triển khai</button>
         <button class="filter-btn" data-filter="plan" onclick="setFilter('plan')"><span class="status-dot dot-plan"></span>Đề xuất &amp; Kế hoạch</button>
+        <button class="filter-btn" data-filter="progress" onclick="setFilter('progress')"><span class="status-dot" style="background:#38BDF8"></span>Tiến độ đáp ứng</button>
       </div>
 
       <button class="btn-print" onclick="window.print()">🖨️ In / Xuất PDF</button>
@@ -1336,6 +1337,71 @@
     </section>
 
     <!-- Footer -->
+
+    <!-- ========================================================= -->
+    <!-- TAB: TIẾN ĐỘ ĐÁP ỨNG NHU CẦU ĐÀO TẠO KTV CHUYỂN ĐỔI      -->
+    <!-- ========================================================= -->
+    <section id="sec-progress" class="track-section hidden" data-track="progress">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-badge badge-plan">Báo cáo theo dõi • Cập nhật 28/11/2026</span>
+          <h3>Tiến độ đáp ứng nhu cầu đào tạo KTV Chuyển đổi</h3>
+        </div>
+        <div class="section-desc">Theo dõi nhu cầu, kết quả đã đào tạo, các lớp đang triển khai, kế hoạch sắp đào tạo và nhu cầu còn lại.</div>
+      </div>
+      <div class="kpi-grid" id="progressKpis">
+        <div class="kpi-card"><div class="kpi-label">Nhu cầu ban đầu</div><div class="kpi-value">1.114</div><div class="kpi-note">Theo định biên được phê duyệt</div></div>
+        <div class="kpi-card"><div class="kpi-label">Đã đào tạo</div><div class="kpi-value" style="color:#0D9488">433</div><div class="kpi-note">38,87% nhu cầu</div></div>
+        <div class="kpi-card"><div class="kpi-label">Đang đào tạo</div><div class="kpi-value" style="color:#3B82F6">223</div><div class="kpi-note">20,02% nhu cầu</div></div>
+        <div class="kpi-card"><div class="kpi-label">Sắp đào tạo</div><div class="kpi-value" style="color:#F59E0B">275</div><div class="kpi-note">24,69% nhu cầu</div></div>
+        <div class="kpi-card"><div class="kpi-label">Nhu cầu còn lại</div><div class="kpi-value" style="color:#E11D48">197</div><div class="kpi-note">17,68% nhu cầu</div></div>
+      </div>
+      <div class="card" style="margin:18px 0;">
+        <div class="card-title">Bộ lọc và hướng dẫn tương tác</div>
+        <div class="card-subtitle">Chọn chuyên ngành hoặc đơn vị để lọc dữ liệu. Có thể nhấn trực tiếp vào một đơn vị trên biểu đồ để xem chi tiết.</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;align-items:end;">
+          <label style="display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:12px;color:#334155;">Chuyên ngành
+            <select id="progressMajorFilter" onchange="updateProgressView()" style="min-width:190px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;font:inherit;background:#fff;">
+              <option value="all">Tất cả chuyên ngành</option><option value="Gang thép">Gang thép</option><option value="Đúc thép">Đúc thép</option><option value="Cán thép">Cán thép</option>
+            </select>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:12px;color:#334155;">Đơn vị
+            <select id="progressUnitFilter" onchange="updateProgressView()" style="min-width:230px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;font:inherit;background:#fff;">
+              <option value="all">Tất cả đơn vị</option>
+            </select>
+          </label>
+          <button class="filter-btn" style="background:#EAF2FA;color:#003B70;border:1px solid #C7D9EA;" onclick="resetProgressFilters()">Đặt lại bộ lọc</button>
+        </div>
+      </div>
+      <div class="grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+        <div class="card">
+          <div class="card-title">Tiến độ đáp ứng theo đơn vị</div>
+          <div class="card-subtitle">Tỷ trọng các trạng thái trên nhu cầu ban đầu; trục có thể vượt 100% để nhận diện trường hợp vượt định biên.</div>
+          <div class="chart-box" style="height:420px;margin-top:10px;"><canvas id="progressByUnit"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Cơ cấu tiến độ theo chuyên ngành</div>
+          <div class="card-subtitle">Tổng hợp Gang thép, Đúc thép và Cán thép theo dữ liệu trong bảng tính.</div>
+          <div class="chart-box" style="height:420px;margin-top:10px;"><canvas id="progressByMajor"></canvas></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px;">
+        <div class="card-title" id="progressDetailTitle">Chi tiết tiến độ theo đơn vị</div>
+        <div class="card-subtitle">Số lượng nhân sự theo từng trạng thái và tỷ lệ so với nhu cầu ban đầu.</div>
+        <div class="chart-box" style="height:300px;margin-top:10px;"><canvas id="progressDetail"></canvas></div>
+        <div class="table-wrap" style="margin-top:12px;">
+          <table id="progressTable">
+            <thead><tr><th>Đơn vị</th><th class="num">Nhu cầu</th><th class="num">Đã đào tạo</th><th class="num">Đang đào tạo</th><th class="num">Sắp đào tạo</th><th class="num">Còn lại</th><th class="num">Tỷ lệ đã đáp ứng</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px;border-left:4px solid #D97706;">
+        <div class="card-title">Lưu ý đối soát dữ liệu</div>
+        <div class="card-subtitle" style="color:#92400E;">Theo sheet “Du lieu” của file cập nhật ngày 28/11/2026, tổng nhu cầu ban đầu là 1.114 người; tổng các nhóm đã đào tạo, đang đào tạo, sắp đào tạo và còn lại là 1.128 người. Chênh lệch 14 người phát sinh tại NM. Luyện gang 1 (60/50, vượt 10) và NM. Luyện gang 2 (37/33, vượt 4). Các số liệu được giữ nguyên theo file nguồn, không tự điều chỉnh.</div>
+      </div>
+    </section>
+
     <div class="report-footer">
       <div><strong>Công ty Cổ phần Thép Hòa Phát Dung Quất</strong> • Phòng Nhân sự</div>
       <div>Báo cáo đánh giá kết quả triển khai Chương trình đào tạo KTV Chuyển đổi (2017–2024) &amp; Kế hoạch giai đoạn 2026–2027</div>
@@ -1344,6 +1410,89 @@
   </main>
 
   <script>
+
+    const progressData = {
+      units: [
+        {name:'NM. Nguyên liệu',demand:91,done:4,doing:30,soon:38,left:19},
+        {name:'NM. Luyện cốc',demand:79,done:0,doing:28,soon:29,left:22},
+        {name:'NM. Thiêu kết - Vê viên',demand:138,done:43,doing:34,soon:36,left:25},
+        {name:'NM. Luyện gang 1',demand:50,done:39,doing:2,soon:19,left:0},
+        {name:'NM. Luyện gang 2',demand:33,done:28,doing:3,soon:6,left:0},
+        {name:'NM. HRC 1',demand:300,done:164,doing:44,soon:43,left:49},
+        {name:'NM. HRC 2',demand:247,done:103,doing:54,soon:47,left:43},
+        {name:'NM. Cán thép dài',demand:107,done:36,doing:21,soon:18,left:32},
+        {name:'RAY',demand:69,done:16,doing:7,soon:39,left:7}
+      ],
+      majors: [
+        {name:'Gang thép',units:[
+          {name:'NM. Nguyên liệu',demand:91,done:4,doing:30,soon:38,left:19},
+          {name:'NM. Luyện cốc',demand:79,done:0,doing:28,soon:29,left:22},
+          {name:'NM. Thiêu kết - Vê viên',demand:138,done:43,doing:34,soon:36,left:25},
+          {name:'NM. Luyện gang 1',demand:50,done:39,doing:2,soon:19,left:0},
+          {name:'NM. Luyện gang 2',demand:33,done:28,doing:3,soon:6,left:0},
+          {name:'NM. HRC 1',demand:300,done:164,doing:44,soon:43,left:49},
+          {name:'NM. HRC 2',demand:247,done:103,doing:54,soon:47,left:43},
+          {name:'NM. Cán thép dài',demand:107,done:36,doing:21,soon:18,left:32},
+          {name:'RAY',demand:69,done:16,doing:7,soon:39,left:7}
+        ]},
+        {name:'Đúc thép',units:[
+          {name:'NM. HRC 1',demand:127,done:60,doing:13,soon:6,left:48},
+          {name:'NM. HRC 2',demand:36,done:9,doing:12,soon:5,left:10}
+        ]},
+        {name:'Cán thép',units:[
+          {name:'NM. HRC 1',demand:39,done:26,doing:10,soon:10,left:0},
+          {name:'NM. HRC 2',demand:133,done:45,doing:25,soon:31,left:32},
+          {name:'NM. Cán thép dài',demand:107,done:36,doing:21,soon:19,left:31},
+          {name:'RAY',demand:69,done:16,doing:7,soon:39,left:7}
+        ]}
+      ]
+    };
+    let progressCharts = {};
+    const progressColors = ['#19A88F','#3B82D8','#F5AA32','#E65D78'];
+    function progressPct(v,d){return d ? v/d*100 : 0;}
+    function fmtInt(v){return Number(v||0).toLocaleString('vi-VN');}
+    function fmtPct(v){return (v||0).toLocaleString('vi-VN',{maximumFractionDigits:1,minimumFractionDigits:0})+'%';}
+    function destroyProgressCharts(){Object.values(progressCharts).forEach(ch=>{if(ch)ch.destroy();});progressCharts={};}
+    function initProgressCharts(){
+      const unitSelect=document.getElementById('progressUnitFilter');
+      if(!unitSelect)return;
+      const names=[...new Set(progressData.units.map(x=>x.name))];
+      unitSelect.innerHTML='<option value="all">Tất cả đơn vị</option>'+names.map(n=>'<option value="'+n+'">'+n+'</option>').join('');
+      updateProgressView();
+    }
+    function resetProgressFilters(){
+      document.getElementById('progressMajorFilter').value='all';
+      document.getElementById('progressUnitFilter').value='all';
+      updateProgressView();
+    }
+    function updateProgressView(){
+      if(typeof Chart==='undefined')return;
+      const major=document.getElementById('progressMajorFilter')?.value||'all';
+      const unit=document.getElementById('progressUnitFilter')?.value||'all';
+      let units=major==='all'?progressData.units:progressData.majors.find(m=>m.name===major).units;
+      if(unit!=='all')units=units.filter(x=>x.name===unit);
+      const labels=units.map(x=>x.name);
+      const denom=units.map(x=>x.demand);
+      const ratios=['done','doing','soon','left'].map(k=>units.map(x=>progressPct(x[k],x.demand)));
+      destroyProgressCharts();
+      const commonDatasets=[
+        {label:'Đã đào tạo',data:ratios[0],backgroundColor:progressColors[0],borderRadius:2},
+        {label:'Đang đào tạo',data:ratios[1],backgroundColor:progressColors[1],borderRadius:2},
+        {label:'Sắp đào tạo',data:ratios[2],backgroundColor:progressColors[2],borderRadius:2},
+        {label:'Nhu cầu còn lại',data:ratios[3],backgroundColor:progressColors[3],borderRadius:2}
+      ];
+      const options={indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,beginAtZero:true,max:120,ticks:{callback:v=>v+'%'},grid:{color:'#E5E7EB'}},y:{stacked:true,grid:{display:false}}},plugins:{legend:{position:'top',labels:{usePointStyle:true,boxWidth:9}},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+fmtPct(ctx.raw)+' ('+fmtInt(units[ctx.dataIndex][['done','doing','soon','left'][ctx.datasetIndex]])+' người)'}}}};
+      progressCharts.units=new Chart(document.getElementById('progressByUnit'),{type:'bar',data:{labels,datasets:commonDatasets.map(d=>({...d,data:[...d.data]}))},options:{...options,onClick:(evt,els)=>{if(els.length){document.getElementById('progressUnitFilter').value=labels[els[0].index];updateProgressView();}}}});
+      const majorRows=major==='all'?progressData.majors:progressData.majors.filter(m=>m.name===major);
+      const majorAgg=majorRows.map(m=>{const a=m.units.reduce((o,x)=>{['demand','done','doing','soon','left'].forEach(k=>o[k]+=x[k]);return o;},{demand:0,done:0,doing:0,soon:0,left:0});return {name:m.name,...a};});
+      progressCharts.majors=new Chart(document.getElementById('progressByMajor'),{type:'bar',data:{labels:majorAgg.map(x=>x.name),datasets:['done','doing','soon','left'].map((k,i)=>({label:['Đã đào tạo','Đang đào tạo','Sắp đào tạo','Nhu cầu còn lại'][i],data:majorAgg.map(x=>progressPct(x[k],x.demand)),backgroundColor:progressColors[i]}))},options:{...options,scales:{...options.scales,x:{...options.scales.x,max:120}}}});
+      const detail=units.length===1?units:[...units].sort((a,b)=>b.demand-a.demand);
+      document.getElementById('progressDetailTitle').textContent=unit!=='all'?'Chi tiết tiến độ: '+unit:'Chi tiết tiến độ theo '+(major==='all'?'đơn vị':major);
+      progressCharts.detail=new Chart(document.getElementById('progressDetail'),{type:'bar',data:{labels:detail.map(x=>x.name),datasets:['done','doing','soon','left'].map((k,i)=>({label:['Đã đào tạo','Đang đào tạo','Sắp đào tạo','Còn lại'][i],data:detail.map(x=>x[k]),backgroundColor:progressColors[i]}))},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,beginAtZero:true,title:{display:true,text:'Số người'},grid:{color:'#E5E7EB'}},y:{stacked:true,grid:{display:false}}},plugins:{legend:{position:'top'},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+fmtInt(ctx.raw)+' người'}}}}});
+      const tbody=document.querySelector('#progressTable tbody');
+      tbody.innerHTML=units.map(x=>'<tr><td>'+x.name+'</td><td class="num">'+fmtInt(x.demand)+'</td><td class="num">'+fmtInt(x.done)+'</td><td class="num">'+fmtInt(x.doing)+'</td><td class="num">'+fmtInt(x.soon)+'</td><td class="num">'+fmtInt(x.left)+'</td><td class="num">'+fmtPct(progressPct(x.done+x.doing+x.soon,x.demand))+'</td></tr>').join('');
+    }
+
     function setFilter(mode) {
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.filter === mode);
@@ -1352,6 +1501,7 @@
         sec.classList.toggle('hidden', sec.dataset.track !== mode);
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (mode === 'progress' && typeof Chart !== 'undefined') setTimeout(initProgressCharts, 80);
       if (typeof Chart !== 'undefined' && Chart.instances) {
         setTimeout(() => {
           Object.values(Chart.instances).forEach(chart => chart.resize());
@@ -1399,6 +1549,7 @@
         }
       }
       initReportCharts();
+      initProgressCharts();
     }
 
     function initReportCharts() {
