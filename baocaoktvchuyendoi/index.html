@@ -1348,22 +1348,26 @@
         </div>
       </div>
       <div class="kpi-grid" id="progressKpis">
-        <div class="kpi-card"><div class="kpi-label">Nhu cầu ban đầu</div><div class="kpi-value">1.114</div><div class="kpi-note">Theo định biên được phê duyệt</div></div>
-        <div class="kpi-card"><div class="kpi-label">Đã đào tạo</div><div class="kpi-value" style="color:#0D9488">433</div><div class="kpi-note">38,87% nhu cầu</div></div>
-        <div class="kpi-card"><div class="kpi-label">Đang đào tạo</div><div class="kpi-value" style="color:#3B82F6">223</div><div class="kpi-note">20,02% nhu cầu</div></div>
-        <div class="kpi-card"><div class="kpi-label">Sắp đào tạo</div><div class="kpi-value" style="color:#F59E0B">275</div><div class="kpi-note">24,69% nhu cầu</div></div>
-        <div class="kpi-card"><div class="kpi-label">Nhu cầu còn lại</div><div class="kpi-value" style="color:#E11D48">197</div><div class="kpi-note">17,68% nhu cầu</div></div>
+        <div class="kpi-card"><div class="kpi-label">Tổng nhu cầu đào tạo</div><div class="kpi-value">1.114</div><div class="kpi-note">Nhu cầu ban đầu của 09 đơn vị</div></div>
+        <div class="kpi-card"><div class="kpi-label">Công ty tổ chức đào tạo</div><div class="kpi-value" style="color:#0D9488">558</div><div class="kpi-note">Đã và đang đào tạo • 50,09%</div></div>
+        <div class="kpi-card"><div class="kpi-label">Đào tạo văn bằng 2</div><div class="kpi-value" style="color:#3B82F6">31</div><div class="kpi-note">2,78% tổng nhu cầu</div></div>
+        <div class="kpi-card"><div class="kpi-label">Đào tạo chính quy</div><div class="kpi-value" style="color:#F59E0B">67</div><div class="kpi-note">6,01% tổng nhu cầu</div></div>
+        <div class="kpi-card"><div class="kpi-label">Nhu cầu còn lại</div><div class="kpi-value" style="color:#E11D48">458</div><div class="kpi-note">41,11% tổng nhu cầu</div></div>
+      </div>
+      <div class="card" style="margin:14px 0 18px;">
+        <div class="card-subtitle"><strong>Đã và đang được đào tạo:</strong> 656/1.114 người, đạt 58,89%. <strong>Dự kiến đào tạo theo rà soát nhu cầu:</strong> 275 người. Số 275 là kế hoạch dự kiến nằm trong nhu cầu còn lại, không cộng thêm vào số đã đáp ứng.</div>
+        <div class="card-subtitle" style="margin-top:6px;">Phương án khóa đào tạo mới giai đoạn 2026–2027 tại Mục V đề xuất quy mô 300 học viên thuộc 11 đơn vị, gồm cả nhu cầu bổ sung của P.QLCL.</div>
       </div>
       <div class="card" style="margin:18px 0;">
         <div class="card-title">Bộ lọc và hướng dẫn tương tác</div>
-        <div class="card-subtitle">Chọn chuyên ngành hoặc đơn vị để lọc dữ liệu. Có thể nhấn trực tiếp vào một đơn vị trên biểu đồ để xem chi tiết.</div>
+        <div class="card-subtitle">Lọc biểu đồ kế hoạch theo chuyên ngành hoặc biểu đồ tiến độ theo đơn vị. Nhấn trực tiếp vào cột biểu đồ để chọn nhanh đối tượng.</div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;align-items:end;">
-          <label style="display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:12px;color:#334155;">Chuyên ngành
-            <select id="progressMajorFilter" onchange="updateProgressView()" style="min-width:190px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;font:inherit;background:#fff;">
+          <label style="display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:12px;color:#334155;">Chuyên ngành kế hoạch 2026–2027
+            <select id="progressMajorFilter" onchange="updateProgressView()" style="min-width:220px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;font:inherit;background:#fff;">
               <option value="all">Tất cả chuyên ngành</option><option value="Gang thép">Gang thép</option><option value="Đúc thép">Đúc thép</option><option value="Cán thép">Cán thép</option>
             </select>
           </label>
-          <label style="display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:12px;color:#334155;">Đơn vị
+          <label style="display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:12px;color:#334155;">Đơn vị theo dõi
             <select id="progressUnitFilter" onchange="updateProgressView()" style="min-width:230px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;font:inherit;background:#fff;">
               <option value="all">Tất cả đơn vị</option>
             </select>
@@ -1373,23 +1377,23 @@
       </div>
       <div class="grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
         <div class="card">
-          <div class="card-title">Tiến độ đáp ứng theo đơn vị</div>
-          <div class="card-subtitle">Tỷ trọng các trạng thái trên nhu cầu ban đầu; trục có thể vượt 100% để nhận diện trường hợp vượt định biên.</div>
+          <div class="card-title">Tỷ trọng đáp ứng nhu cầu theo đơn vị</div>
+          <div class="card-subtitle">Cơ cấu 4 nhóm theo Bảng 3; tổng tỷ trọng mỗi đơn vị bằng 100%.</div>
           <div class="chart-box" style="height:420px;margin-top:10px;"><canvas id="progressByUnit"></canvas></div>
         </div>
         <div class="card">
-          <div class="card-title">Cơ cấu tiến độ theo chuyên ngành</div>
-          <div class="card-subtitle">Tổng hợp Gang thép, Đúc thép và Cán thép theo dữ liệu trong bảng tính.</div>
+          <div class="card-title">Phân bổ 300 học viên đề xuất theo chuyên ngành</div>
+          <div class="card-subtitle">Phương án 3 giai đoạn 2026–2027: Gang thép 173, Đúc thép 23, Cán thép 104 học viên.</div>
           <div class="chart-box" style="height:420px;margin-top:10px;"><canvas id="progressByMajor"></canvas></div>
         </div>
       </div>
       <div class="card" style="margin-top:18px;">
-        <div class="card-title" id="progressDetailTitle">Chi tiết tiến độ theo đơn vị</div>
-        <div class="card-subtitle">Số lượng nhân sự theo từng trạng thái và tỷ lệ so với nhu cầu ban đầu.</div>
+        <div class="card-title" id="progressDetailTitle">Chi tiết đáp ứng nhu cầu theo đơn vị</div>
+        <div class="card-subtitle">Số lượng theo Bảng 3 và kế hoạch dự kiến; tỷ lệ đáp ứng được tính trên số nhân sự đã và đang được đào tạo.</div>
         <div class="chart-box" style="height:300px;margin-top:10px;"><canvas id="progressDetail"></canvas></div>
         <div class="table-wrap" style="margin-top:12px;">
           <table id="progressTable">
-            <thead><tr><th>Đơn vị</th><th class="num">Nhu cầu</th><th class="num">Đã đào tạo</th><th class="num">Đang đào tạo</th><th class="num">Sắp đào tạo</th><th class="num">Còn lại</th><th class="num">Tỷ lệ đã đáp ứng</th></tr></thead>
+            <thead><tr><th>Đơn vị</th><th class="num">Nhu cầu</th><th class="num">Công ty tổ chức</th><th class="num">VB2</th><th class="num">Chính quy</th><th class="num">Còn lại</th><th class="num">Dự kiến đào tạo</th><th class="num">Tỷ lệ đáp ứng</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -1407,38 +1411,20 @@
 
     const progressData = {
       units: [
-        {name:'NM. Nguyên liệu',demand:91,done:4,doing:30,soon:38,left:19},
-        {name:'NM. Luyện cốc',demand:79,done:0,doing:28,soon:29,left:22},
-        {name:'NM. Thiêu kết - Vê viên',demand:138,done:43,doing:34,soon:36,left:25},
-        {name:'NM. Luyện gang 1',demand:50,done:39,doing:2,soon:19,left:0},
-        {name:'NM. Luyện gang 2',demand:33,done:28,doing:3,soon:6,left:0},
-        {name:'NM. HRC 1',demand:300,done:164,doing:44,soon:43,left:49},
-        {name:'NM. HRC 2',demand:247,done:103,doing:54,soon:47,left:43},
-        {name:'NM. Cán thép dài',demand:107,done:36,doing:21,soon:18,left:32},
-        {name:'RAY',demand:69,done:16,doing:7,soon:39,left:7}
+        {name:'NM.NL',demand:91,company:33,vb2:0,regular:1,left:57,planned:38},
+        {name:'NM.LC',demand:79,company:28,vb2:0,regular:0,left:51,planned:29},
+        {name:'NM.TKVV',demand:138,company:64,vb2:10,regular:3,left:61,planned:36},
+        {name:'NM.LG1',demand:50,company:24,vb2:7,regular:10,left:9,planned:19},
+        {name:'NM.LG2',demand:33,company:20,vb2:5,regular:6,left:2,planned:6},
+        {name:'NM.HRC1',demand:300,company:182,vb2:6,regular:20,left:92,planned:43},
+        {name:'NM.HRC2',demand:247,company:141,vb2:3,regular:13,left:90,planned:47},
+        {name:'NM.CTD',demand:107,company:53,vb2:0,regular:4,left:50,planned:18},
+        {name:'RAY',demand:69,company:13,vb2:0,regular:10,left:46,planned:39}
       ],
-      majors: [
-        {name:'Gang thép',units:[
-          {name:'NM. Nguyên liệu',demand:91,done:4,doing:30,soon:38,left:19},
-          {name:'NM. Luyện cốc',demand:79,done:0,doing:28,soon:29,left:22},
-          {name:'NM. Thiêu kết - Vê viên',demand:138,done:43,doing:34,soon:36,left:25},
-          {name:'NM. Luyện gang 1',demand:50,done:39,doing:2,soon:19,left:0},
-          {name:'NM. Luyện gang 2',demand:33,done:28,doing:3,soon:6,left:0},
-          {name:'NM. HRC 1',demand:300,done:164,doing:44,soon:43,left:49},
-          {name:'NM. HRC 2',demand:247,done:103,doing:54,soon:47,left:43},
-          {name:'NM. Cán thép dài',demand:107,done:36,doing:21,soon:18,left:32},
-          {name:'RAY',demand:69,done:16,doing:7,soon:39,left:7}
-        ]},
-        {name:'Đúc thép',units:[
-          {name:'NM. HRC 1',demand:127,done:60,doing:13,soon:6,left:48},
-          {name:'NM. HRC 2',demand:36,done:9,doing:12,soon:5,left:10}
-        ]},
-        {name:'Cán thép',units:[
-          {name:'NM. HRC 1',demand:39,done:26,doing:10,soon:10,left:0},
-          {name:'NM. HRC 2',demand:133,done:45,doing:25,soon:31,left:32},
-          {name:'NM. Cán thép dài',demand:107,done:36,doing:21,soon:19,left:31},
-          {name:'RAY',demand:69,done:16,doing:7,soon:39,left:7}
-        ]}
+      planMajors:[
+        {name:'Gang thép',students:173},
+        {name:'Đúc thép',students:23},
+        {name:'Cán thép',students:104}
       ]
     };
     let progressCharts = {};
@@ -1450,8 +1436,7 @@
     function initProgressCharts(){
       const unitSelect=document.getElementById('progressUnitFilter');
       if(!unitSelect)return;
-      const names=[...new Set(progressData.units.map(x=>x.name))];
-      unitSelect.innerHTML='<option value="all">Tất cả đơn vị</option>'+names.map(n=>'<option value="'+n+'">'+n+'</option>').join('');
+      unitSelect.innerHTML='<option value="all">Tất cả đơn vị</option>'+progressData.units.map(x=>'<option value="'+x.name+'">'+x.name+'</option>').join('');
       updateProgressView();
     }
     function resetProgressFilters(){
@@ -1463,28 +1448,21 @@
       if(typeof Chart==='undefined')return;
       const major=document.getElementById('progressMajorFilter')?.value||'all';
       const unit=document.getElementById('progressUnitFilter')?.value||'all';
-      let units=major==='all'?progressData.units:progressData.majors.find(m=>m.name===major).units;
-      if(unit!=='all')units=units.filter(x=>x.name===unit);
+      const units=unit==='all'?progressData.units:progressData.units.filter(x=>x.name===unit);
       const labels=units.map(x=>x.name);
-      const denom=units.map(x=>x.demand);
-      const ratios=['done','doing','soon','left'].map(k=>units.map(x=>progressPct(x[k],x.demand)));
+      const keys=['company','vb2','regular','left'];
+      const names=['Công ty tổ chức đào tạo','Đào tạo văn bằng 2','Đào tạo chính quy','Nhu cầu còn lại'];
+      const ratios=keys.map(k=>units.map(x=>progressPct(x[k],x.demand)));
       destroyProgressCharts();
-      const commonDatasets=[
-        {label:'Đã đào tạo',data:ratios[0],backgroundColor:progressColors[0],borderRadius:2},
-        {label:'Đang đào tạo',data:ratios[1],backgroundColor:progressColors[1],borderRadius:2},
-        {label:'Sắp đào tạo',data:ratios[2],backgroundColor:progressColors[2],borderRadius:2},
-        {label:'Nhu cầu còn lại',data:ratios[3],backgroundColor:progressColors[3],borderRadius:2}
-      ];
-      const options={indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,beginAtZero:true,max:120,ticks:{callback:v=>v+'%'},grid:{color:'#E5E7EB'}},y:{stacked:true,grid:{display:false}}},plugins:{legend:{position:'top',labels:{usePointStyle:true,boxWidth:9}},datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]>=5,formatter:value=>Math.round(Number(value))+'%',font:{size:10,weight:'600'},color:'#263445',clamp:true},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+fmtPct(ctx.raw)+' ('+fmtInt(units[ctx.dataIndex][['done','doing','soon','left'][ctx.datasetIndex]])+' người)'}}}};
-      progressCharts.units=new Chart(document.getElementById('progressByUnit'),{type:'bar',data:{labels,datasets:commonDatasets.map(d=>({...d,data:[...d.data]}))},options:{...options,onClick:(evt,els)=>{if(els.length){document.getElementById('progressUnitFilter').value=labels[els[0].index];updateProgressView();}}}});
-      const majorRows=major==='all'?progressData.majors:progressData.majors.filter(m=>m.name===major);
-      const majorAgg=majorRows.map(m=>{const a=m.units.reduce((o,x)=>{['demand','done','doing','soon','left'].forEach(k=>o[k]+=x[k]);return o;},{demand:0,done:0,doing:0,soon:0,left:0});return {name:m.name,...a};});
-      progressCharts.majors=new Chart(document.getElementById('progressByMajor'),{type:'bar',data:{labels:majorAgg.map(x=>x.name),datasets:['done','doing','soon','left'].map((k,i)=>({label:['Đã đào tạo','Đang đào tạo','Sắp đào tạo','Nhu cầu còn lại'][i],data:majorAgg.map(x=>progressPct(x[k],x.demand)),backgroundColor:progressColors[i]}))},options:{...options,scales:{...options.scales,x:{...options.scales.x,max:120}}}});
-      const detail=units.length===1?units:[...units].sort((a,b)=>b.demand-a.demand);
-      document.getElementById('progressDetailTitle').textContent=unit!=='all'?'Chi tiết tiến độ: '+unit:'Chi tiết tiến độ theo '+(major==='all'?'đơn vị':major);
-      progressCharts.detail=new Chart(document.getElementById('progressDetail'),{type:'bar',data:{labels:detail.map(x=>x.name),datasets:['done','doing','soon','left'].map((k,i)=>({label:['Đã đào tạo','Đang đào tạo','Sắp đào tạo','Còn lại'][i],data:detail.map(x=>x[k]),backgroundColor:progressColors[i]}))},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,beginAtZero:true,title:{display:true,text:'Số người'},grid:{color:'#E5E7EB'}},y:{stacked:true,grid:{display:false}}},plugins:{legend:{position:'top'},datalabels:{display:ctx=>Number(ctx.raw)>0,formatter:value=>fmtInt(Math.round(Number(value))),font:{size:10,weight:'600'},color:'#263445',clamp:true},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+fmtInt(ctx.raw)+' người'}}}}});
+      const commonOptions={indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,beginAtZero:true,max:100,ticks:{callback:v=>v+'%'},grid:{color:'#E5E7EB'}},y:{stacked:true,grid:{display:false}}},plugins:{legend:{position:'top',labels:{usePointStyle:true,boxWidth:9}},datalabels:{display:ctx=>Number(ctx.raw)>=5,formatter:value=>Math.round(Number(value))+'%',font:{size:10,weight:'600'},color:'#263445',clamp:true},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+fmtPct(ctx.raw)+' ('+fmtInt(units[ctx.dataIndex][keys[ctx.datasetIndex]])+' người)'}}}};
+      progressCharts.units=new Chart(document.getElementById('progressByUnit'),{type:'bar',data:{labels,datasets:keys.map((k,i)=>({label:names[i],data:ratios[i],backgroundColor:progressColors[i],borderRadius:2}))},options:{...commonOptions,onClick:(evt,els)=>{if(els.length){document.getElementById('progressUnitFilter').value=labels[els[0].index];updateProgressView();}}}});
+      const majors=major==='all'?progressData.planMajors:progressData.planMajors.filter(x=>x.name===major);
+      progressCharts.majors=new Chart(document.getElementById('progressByMajor'),{type:'bar',data:{labels:majors.map(x=>x.name),datasets:[{label:'Học viên đề xuất',data:majors.map(x=>x.students),backgroundColor:['#19A88F','#F5AA32','#3B82D8'],borderRadius:5}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{beginAtZero:true,grid:{color:'#E5E7EB'},title:{display:true,text:'Số học viên'}},y:{grid:{display:false}}},plugins:{legend:{display:false},datalabels:{anchor:'end',align:'right',formatter:value=>fmtInt(value),color:'#263445',font:{size:12,weight:'700'},clamp:true},tooltip:{callbacks:{label:ctx=>' '+fmtInt(ctx.raw)+' học viên ('+fmtPct(progressPct(ctx.raw,300))+')'}}},onClick:(evt,els)=>{if(els.length){document.getElementById('progressMajorFilter').value=majors[els[0].index].name;updateProgressView();}}}});
+      const detail=units;
+      document.getElementById('progressDetailTitle').textContent=unit!=='all'?'Chi tiết đáp ứng nhu cầu: '+unit:'Chi tiết đáp ứng nhu cầu theo đơn vị';
+      progressCharts.detail=new Chart(document.getElementById('progressDetail'),{type:'bar',data:{labels:detail.map(x=>x.name),datasets:keys.map((k,i)=>({label:names[i],data:detail.map(x=>x[k]),backgroundColor:progressColors[i]}))},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,beginAtZero:true,title:{display:true,text:'Số người'},grid:{color:'#E5E7EB'}},y:{stacked:true,grid:{display:false}}},plugins:{legend:{position:'top'},datalabels:{display:ctx=>Number(ctx.raw)>0,formatter:value=>fmtInt(Math.round(Number(value))),font:{size:10,weight:'600'},color:'#263445',clamp:true},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+fmtInt(ctx.raw)+' người'}}}}});
       const tbody=document.querySelector('#progressTable tbody');
-      tbody.innerHTML=units.map(x=>'<tr><td>'+x.name+'</td><td class="num">'+fmtInt(x.demand)+'</td><td class="num">'+fmtInt(x.done)+'</td><td class="num">'+fmtInt(x.doing)+'</td><td class="num">'+fmtInt(x.soon)+'</td><td class="num">'+fmtInt(x.left)+'</td><td class="num">'+fmtPct(progressPct(x.done+x.doing+x.soon,x.demand))+'</td></tr>').join('');
+      tbody.innerHTML=units.map(x=>'<tr><td>'+x.name+'</td><td class="num">'+fmtInt(x.demand)+'</td><td class="num">'+fmtInt(x.company)+'</td><td class="num">'+fmtInt(x.vb2)+'</td><td class="num">'+fmtInt(x.regular)+'</td><td class="num">'+fmtInt(x.left)+'</td><td class="num">'+fmtInt(x.planned)+'</td><td class="num">'+fmtPct(progressPct(x.company+x.vb2+x.regular,x.demand))+'</td></tr>').join('');
     }
 
     function setFilter(mode) {
