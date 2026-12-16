@@ -78,10 +78,7 @@
       flex-wrap: wrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
-.brand-logo { width: 112px; height: 64px; object-fit: contain; flex: 0 0 auto; display: block; border-radius: 5px; }
-    @media (max-width: 960px) { .brand-logo { width: 92px; height: 56px; } }
-    @media (max-width: 600px) { .brand-logo { width: 76px; height: 48px; } }
+    .brand { display: flex; align-items: center; gap: 11px; }
     .brand-badge {
       width: 38px; height: 38px; border-radius: 9px;
       background: linear-gradient(135deg, #0082D6, #0056A6);
@@ -138,7 +135,7 @@
     .hero {
       background: linear-gradient(135deg, #002B5C 0%, #004A8F 55%, #0072BC 100%);
       color: #FFFFFF; border-radius: 20px; padding: 30px 36px;
-      position: relative; overflow: hidden; box-shadow: var(--shadow-md); margin-bottom: 24px;
+      position: relative; overflow: hidden; box-shadow: var(--shadow-md); margin-bottom: 22px;
     }
     .hero::after {
       content: ""; position: absolute; right: -70px; top: -70px;
@@ -201,6 +198,7 @@
     /* Grids & Cards */
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
     .grid-5-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 20px; }
 
     .card {
@@ -210,9 +208,10 @@
     .card-title { font-size: 14.8px; font-weight: 700; color: var(--hp-navy); margin-bottom: 4px; }
     .card-subtitle { font-size: 12.2px; color: var(--text-light); margin-bottom: 14px; }
 
-    .chart-box { position: relative; height: 260px; width: 100%; }
+    .chart-box { position: relative; height: 265px; width: 100%; }
     .chart-box.sm { height: 225px; }
-    .chart-box.lg { height: 300px; }
+    .chart-box.lg { height: 310px; }
+    .chart-box.xl { height: 335px; }
 
     /* Quick Nav Cards on Overview */
     .quick-card {
@@ -255,14 +254,6 @@
       padding: 9px 11px; border-top: 2px solid var(--hp-blue);
     }
 
-    .tag-soft {
-      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700;
-    }
-    .tag-red { background: var(--danger-bg); color: var(--danger-color); }
-    .tag-amber { background: var(--warn-bg); color: var(--warn-color); }
-    .tag-green { background: var(--ok-bg); color: var(--ok-color); }
-    .tag-blue { background: var(--accent-bg); color: var(--accent-indigo); }
-
     /* Sub-domain Divider */
     .domain-bar {
       display: flex; align-items: center; gap: 10px; margin: 22px 0 14px;
@@ -280,7 +271,7 @@
     .bullet-list li { padding-left: 17px; position: relative; font-size: 13px; color: var(--text-main); }
     .bullet-list li::before { content: "▸"; position: absolute; left: 2px; top: 0; color: var(--hp-blue); font-weight: 900; }
 
-    /* Direction Cards (Section VI.2) */
+    /* Direction Cards (Mục V) */
     .dir-card {
       background: var(--bg-card); border-radius: var(--radius-lg); padding: 20px 22px;
       border: 1px solid var(--hp-border); border-left: 5px solid var(--hp-blue);
@@ -297,13 +288,9 @@
       width: 28px; height: 28px; border-radius: 8px; background: var(--hp-navy); color: #fff;
       display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0;
     }
-    .dir-problem {
-      background: #FEF2F2; border: 1px solid #FECACA; border-radius: 8px;
-      padding: 8px 12px; font-size: 12.6px; color: #7F1D1D;
-    }
-    .dir-outcome {
-      background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 8px;
-      padding: 8px 12px; font-size: 12.6px; color: #065F46; margin-top: auto;
+    .dir-highlight {
+      background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px;
+      padding: 12px 14px; font-size: 12.8px; color: #1E3A5F;
     }
 
     /* Stage Nav */
@@ -332,15 +319,16 @@
     @media (max-width: 1200px) {
       .kpi-grid-6 { grid-template-columns: repeat(3, 1fr); }
       .grid-5-nav { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 960px) {
       .kpi-grid-4, .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .kpi-grid-6, .grid-5-nav { grid-template-columns: repeat(2, 1fr); }
+      .kpi-grid-6, .grid-5-nav, .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 600px) {
       .hero { padding: 22px 18px; }
       .hero h2 { font-size: 19px; }
-      .kpi-grid-6, .grid-5-nav { grid-template-columns: 1fr; }
+      .kpi-grid-6, .grid-5-nav, .grid-4 { grid-template-columns: 1fr; }
     }
 
     @media print {
@@ -352,6 +340,10 @@
       .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .card, .kpi-card, .dir-card, .quick-card { break-inside: avoid; box-shadow: none; }
     }
+  
+    .brand-logo { width:112px; height:64px; object-fit:contain; flex:0 0 auto; display:block; border-radius:5px; }
+    @media (max-width:960px) { .brand-logo { width:92px; height:56px; } }
+    @media (max-width:600px) { .brand-logo { width:76px; height:48px; } }
   </style>
 </head>
 <body>
@@ -369,11 +361,11 @@
 
       <nav class="nav-tabs" role="tablist" aria-label="Điều hướng các phần báo cáo">
         <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">Tổng quan</button>
-        <button class="tab-btn" data-tab="sec2" onclick="switchTab('sec2')">I. Cơ cấu &amp; Nền tảng</button>
-        <button class="tab-btn" data-tab="sec3" onclick="switchTab('sec3')">II. Tuổi nghề &amp; Thu nhập</button>
-        <button class="tab-btn" data-tab="sec4" onclick="switchTab('sec4')">III. Biến động</button>
-        <button class="tab-btn" data-tab="sec5" onclick="switchTab('sec5')">IV. Đào tạo</button>
-        <button class="tab-btn" data-tab="sec6" onclick="switchTab('sec6')">V. Định hướng</button>
+        <button class="tab-btn" data-tab="sec1" onclick="switchTab('sec1')">I. Cơ cấu &amp; Nền tảng</button>
+        <button class="tab-btn" data-tab="sec2" onclick="switchTab('sec2')">II. Tuổi nghề &amp; Thu nhập</button>
+        <button class="tab-btn" data-tab="sec3" onclick="switchTab('sec3')">III. Biến động</button>
+        <button class="tab-btn" data-tab="sec4" onclick="switchTab('sec4')">IV. Đào tạo</button>
+        <button class="tab-btn" data-tab="sec5" onclick="switchTab('sec5')">V. Định hướng</button>
       </nav>
 
       <button class="btn-print" onclick="window.print()">🖨️ In / Xuất PDF</button>
@@ -383,7 +375,7 @@
   <main class="container">
 
     <!-- ===================================================================== -->
-    <!-- TAB 1: TỔNG QUAN (MỤC I + CHỈ SỐ CỐT LÕI + TÓM TẮT MỤC VI.1)          -->
+    <!-- TAB: TỔNG QUAN                                                        -->
     <!-- ===================================================================== -->
     <div id="tab-overview" class="tab-pane">
       <section class="hero">
@@ -394,7 +386,7 @@
         </div>
         <h2>Báo cáo Đánh giá Thực trạng Đội ngũ Nhân sự Vận hành tại NM.HRC1 và NM.HRC2</h2>
         <p>
-          Đánh giá toàn diện đội ngũ nhân sự trực tiếp vận hành thiết bị và thực hiện công việc trực tiếp tại hiện trường thuộc các Tổ của <strong>04 Xưởng: Lò thổi, Tinh luyện, Đúc phôi tấm và Đúc phôi vuông</strong> (không bao gồm cán bộ quản lý và kỹ sư ngoài các Tổ nêu trên); làm cơ sở đề xuất giải pháp nâng cao năng lực, hiệu quả sử dụng và phát triển nguồn nhân lực.
+          Đánh giá toàn diện đội ngũ nhân sự trực tiếp vận hành thiết bị và thao tác công việc trực tiếp tại hiện trường thuộc các Tổ của <strong>04 Xưởng: Lò thổi, Tinh luyện, Đúc phôi tấm và Đúc phôi vuông</strong> (không bao gồm cán bộ quản lý và kỹ sư ngoài các Tổ nêu trên); nhận diện những vấn đề cần cải thiện và đề xuất giải pháp nâng cao chất lượng, hiệu quả sử dụng nguồn nhân lực.
         </p>
         <div class="hero-bar">
           <div><strong>Đang làm việc (30/11/2026):</strong> 1.433 người (NM.HRC1: 1.003 • NM.HRC2: 430)</div>
@@ -403,45 +395,45 @@
         </div>
       </section>
 
-      <!-- 5 Quick Navigation Cards (Mục lục) moved to top right below Hero -->
+      <!-- Mục lục (5 Quick Navigation Cards right below Hero) -->
       <div class="grid-5-nav">
-        <div class="quick-card" onclick="switchTab('sec2')">
+        <div class="quick-card" onclick="switchTab('sec1')">
           <div>
             <span class="q-num">Mục I</span>
             <h4>Thực trạng &amp; Nền tảng</h4>
-            <p>Quy mô 1.433 người, phân bổ 4 xưởng, trình độ đầu vào, chuyên ngành &amp; 251 nhân sự chuyển đổi.</p>
+            <p>Quy mô 1.433 người, phân bổ 4 xưởng, trình độ đầu vào, 76,76% có chuyên ngành gắn công nghệ (TĐCM 2) &amp; 251 nhân sự chuyển đổi.</p>
+          </div>
+          <span class="q-link">Xem chi tiết →</span>
+        </div>
+        <div class="quick-card" onclick="switchTab('sec2')">
+          <div>
+            <span class="q-num">Mục II</span>
+            <h4>Tuổi nghề &amp; Thu nhập</h4>
+            <p>Tuổi 32,0, thâm niên 4,33 năm, tuổi nghề 3,14 năm, 6 vị trí cần rà soát, lương &amp; đối sánh theo TĐCM 2 và doanh nghiệp khu vực.</p>
           </div>
           <span class="q-link">Xem chi tiết →</span>
         </div>
         <div class="quick-card" onclick="switchTab('sec3')">
           <div>
-            <span class="q-num">Mục II</span>
-            <h4>Tuổi nghề &amp; Thu nhập</h4>
-            <p>Tuổi 32,0, thâm niên 4,33 năm, tuổi nghề 3,14 năm, 6 vị trí cần rà soát, lương &amp; đối sánh thị trường.</p>
+            <span class="q-num">Mục III</span>
+            <h4>Biến động Nhân sự</h4>
+            <p>186 ca nghỉ 11T/2026 (giảm 40,76%), đỉnh sau Tết T02–03 (41,40%), 9 nhóm lý do (562 ca) &amp; phân tích theo tuổi, quê quán.</p>
           </div>
           <span class="q-link">Xem chi tiết →</span>
         </div>
         <div class="quick-card" onclick="switchTab('sec4')">
           <div>
-            <span class="q-num">Mục III</span>
-            <h4>Biến động Nhân sự</h4>
-            <p>562 ca nghỉ việc (09/24–11/26), tỷ lệ theo kỳ 24,14% → 14,05%, 9 nhóm lý do &amp; gắn bó năm đầu.</p>
+            <span class="q-num">Mục IV</span>
+            <h4>Đào tạo &amp; Đối sánh</h4>
+            <p>49.060 lượt đã ĐT, 118 đang ĐT, tỷ lệ Sơ cấp/Nâng cao theo xưởng, đối sánh 09 nhà máy &amp; 03 phương diện đánh giá.</p>
           </div>
           <span class="q-link">Xem chi tiết →</span>
         </div>
         <div class="quick-card" onclick="switchTab('sec5')">
           <div>
-            <span class="q-num">Mục IV</span>
-            <h4>Đào tạo &amp; Đối sánh</h4>
-            <p>49.060 lượt đã ĐT, 118 đang ĐT, tỷ lệ Sơ cấp/Nâng cao theo xưởng &amp; đối sánh 09 nhà máy.</p>
-          </div>
-          <span class="q-link">Xem chi tiết →</span>
-        </div>
-        <div class="quick-card" onclick="switchTab('sec6')">
-          <div>
             <span class="q-num">Mục V</span>
             <h4>Định hướng Thực hiện</h4>
-            <p>05 nhóm định hướng ưu tiên (Vấn đề – Đề xuất – Kết quả cần đạt) trình Ban Giám đốc.</p>
+            <p>05 trọng tâm triển khai: điều chỉnh độ tuổi tuyển mới (ưu tiên 25–30 tuổi), giữ chân nhân sự, đãi ngộ, đào tạo &amp; dự phòng ca/kíp.</p>
           </div>
           <span class="q-link">Xem chi tiết →</span>
         </div>
@@ -455,9 +447,9 @@
           <div class="kpi-note">HRC1: 69,99% • HRC2: 30,01%</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Nền tảng đầu vào</div>
-          <div class="kpi-value">52,55% LĐPT</div>
-          <div class="kpi-note warn">ĐH: 14,52% • Luyện kim, đúc: 2,51%</div>
+          <div class="kpi-label">Chuyên ngành phù hợp</div>
+          <div class="kpi-value">70,90%</div>
+          <div class="kpi-note good">76,76% gắn CN/TB (TĐCM 2) • ĐV 52,55% LĐPT</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Tuổi &amp; Thâm niên BQ</div>
@@ -475,62 +467,69 @@
           <div class="kpi-note good">+19,79% vs NVSX+NVCĐ • ~1,78x tỉnh</div>
         </div>
         <div class="kpi-card red">
-          <div class="kpi-label">Tỷ lệ nghỉ việc 12T</div>
-          <div class="kpi-value">14,05%</div>
-          <div class="kpi-note good">Giảm từ 24,14% (2025) • 53,91% ≤ 01 năm</div>
+          <div class="kpi-label">Nghỉ việc 11T/2026</div>
+          <div class="kpi-value">186 ca (-40,8%)</div>
+          <div class="kpi-note good">Tỷ lệ quy năm 14,60% (2025: 24,14%)</div>
         </div>
       </div>
 
-      <!-- 3 Synthesis Pillars from Section VI.1 -->
+      <!-- 4 Synthesis Pillars (from Section VI.1) -->
       <div class="section-header">
         <div class="section-title-group">
           <span class="section-badge">Tóm lược điều hành</span>
-          <h3>03 Nhận định Trọng tâm &amp; Nguyên tắc Đánh giá</h3>
+          <h3>04 Đánh giá Chung &amp; Phương pháp Thực hiện</h3>
         </div>
         <div class="section-desc">Phân biệt rõ kết quả thống kê, nhận định, giả thuyết và kiến nghị</div>
       </div>
 
-      <div class="grid-3">
+      <div class="grid-4">
         <div class="card" style="border-top:4px solid var(--hp-blue);">
-          <div class="card-title">1. Nền tảng &amp; Phát triển năng lực vận hành</div>
-          <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">
-            Đội ngũ <strong>1.433 người</strong> có nền tảng đào tạo đầu vào đa dạng: lao động phổ thông chiếm <strong>52,55%</strong>, chuyên ngành Luyện kim, đúc chiếm <strong>2,51%</strong> và <strong>17,52%</strong> chuyển đổi từ lĩnh vực khác. Đặt ra yêu cầu chú trọng đào tạo công nghệ, đào tạo tại vị trí và đánh giá năng lực thực tế thay vì chỉ căn cứ bằng cấp đầu vào.
+          <div class="card-title">1. Quy mô &amp; Nền tảng nhân lực</div>
+          <p style="font-size:12.8px; color:var(--text-muted); margin-top:6px;">
+            Đội ngũ <strong>1.433 người</strong> (tuổi BQ 32,0); đầu vào có 52,55% LĐPT, 14,52% ĐH, chỉ 2,51% đúng ngành luyện kim, đúc. Sau đào tạo sơ cấp nghề (TĐCM 2), <strong>76,76%</strong> có chuyên ngành gắn trực tiếp công nghệ/thiết bị và <strong>70,90%</strong> phù hợp vị trí.
           </p>
         </div>
 
         <div class="card" style="border-top:4px solid var(--warn-color);">
-          <div class="card-title">2. Kinh nghiệm &amp; Bảo đảm nhân sự tại vị trí</div>
-          <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">
-            Tuổi nghề tại vị trí bình quân đạt <strong>3,14 năm</strong>, trong đó <strong>56,52%</strong> dưới 03 năm (37,47% dưới 02 năm). Các vị trí <strong>VD, GCP, Khử S, Thành phẩm phôi, Giao nhận BTP</strong> có nhiều nhân sự mới — là nhóm ưu tiên rà soát khả năng vận hành độc lập và lực lượng dự phòng, chưa phải kết luận thiếu năng lực.
+          <div class="card-title">2. Kinh nghiệm &amp; Đáp ứng vị trí</div>
+          <p style="font-size:12.8px; color:var(--text-muted); margin-top:6px;">
+            Thâm niên BQ <strong>4,33 năm</strong>, tuổi nghề tại vị trí BQ <strong>3,14 năm</strong> (56,52% dưới 03 năm). Cần chú trọng đào tạo tại vị trí, kèm cặp và phát triển vận hành độc lập tại các vị trí trọng yếu (VD, GCP, Khử S…); kết hợp đánh giá năng lực thực tế.
           </p>
         </div>
 
         <div class="card" style="border-top:4px solid var(--danger-color);">
           <div class="card-title">3. Biến động &amp; Duy trì nhân sự</div>
-          <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">
-            Tỷ lệ nghỉ việc chung giảm từ <strong>24,14%</strong> (năm 2025) xuống <strong>14,05%</strong> (12 tháng gần nhất), nhưng còn khác biệt giữa các xưởng (Tinh luyện 18,60%; Tổ VD ~65%) và tập trung ở giai đoạn đầu (<strong>53,91%</strong> nghỉ khi thâm niên ≤ 01 năm). Cần hoàn thiện phương pháp xác minh nguyên nhân thực chất.
+          <p style="font-size:12.8px; color:var(--text-muted); margin-top:6px;">
+            Tỷ lệ nghỉ việc giảm từ <strong>24,14%</strong> (2025) xuống khoảng <strong>14,05%</strong> (12T gần nhất), nhưng còn cao ở Tinh luyện (18,60%), Tổ VD và nhóm ≤ 24 tuổi (52,66%). <strong>53,91%</strong> nghỉ trong năm đầu và 41,40% ca năm 2026 rơi vào sau Tết (T02–03).
+          </p>
+        </div>
+
+        <div class="card" style="border-top:4px solid var(--ok-color);">
+          <div class="card-title">4. Đào tạo &amp; Chính sách đãi ngộ</div>
+          <p style="font-size:12.8px; color:var(--text-muted); margin-top:6px;">
+            Đào tạo triển khai đa dạng (49.060 lượt) nhưng chủ yếu phản ánh khối lượng/tiến độ, chưa đủ đánh giá năng lực thực tế. Cần rà soát tiền lương, cơ chế phát triển theo năng lực và vị trí tương đồng trên thị trường.
           </p>
         </div>
       </div>
 
-      <!-- Methodological Note (Mục I.3) -->
+      <!-- Methodological Note (7 Methods) -->
       <div class="insight-box neutral" style="margin-top:0; margin-bottom:0;">
-        <strong>Nguyên tắc phương pháp đánh giá:</strong> Việc đánh giá căn cứ dữ liệu hiện có, áp dụng 06 phương pháp (thống kê – đối sánh; đánh giá nền tảng năng lực; phân tích biến động; đối sánh tiền lương; đánh giá đào tạo; tổng hợp đề xuất). Các chỉ tiêu về trình độ, chuyên ngành, thâm niên và số lượt đào tạo <strong>không thay thế việc đánh giá năng lực thực tế</strong>; chỉ kết luận nguyên nhân hoặc mức độ đáp ứng công việc khi có đủ căn cứ.
+        <strong>Phương pháp đánh giá (07 nhóm):</strong> (1) Thống kê, phân tầng, so sánh; (2) Đánh giá mức độ phù hợp yêu cầu công việc; (3) Phân tích biến động, <strong>Pareto</strong> và thời gian công tác; (4) Đối sánh tiền lương, thu nhập; (5) Đánh giá đào tạo &amp; hiệu quả áp dụng; (6) Tổng hợp đối chiếu xu hướng ngành thép &amp; <strong>kết quả tư vấn McKinsey</strong>; (7) Chọn lọc công cụ <strong>Ishikawa (xương cá), 5 Whys</strong> &amp; phân tích nguyên nhân gốc rễ. Trình độ, chuyên ngành và thâm niên <strong>không thay thế kết quả đánh giá năng lực thực tế</strong>; chỉ kết luận nguyên nhân khi có đủ căn cứ.
       </div>
 
       <div class="stage-nav" style="justify-content:flex-end;">
-        <button class="btn-stage primary" onclick="switchTab('sec2')">Tiếp theo: Mục I – Cơ cấu &amp; Nền tảng →</button>
+        <button class="btn-stage primary" onclick="switchTab('sec1')">Tiếp theo: Mục I – Cơ cấu &amp; Nền tảng →</button>
       </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: MỤC I – THỰC TRẠNG CƠ CẤU, TRÌNH ĐỘ & CHUYÊN NGÀNH            -->
+    <!-- TAB 1: MỤC I – THỰC TRẠNG CƠ CẤU, TRÌNH ĐỘ & CHUYÊN NGÀNH             -->
     <!-- ===================================================================== -->
-    <div id="tab-sec2" class="tab-pane hidden">
+    <div id="tab-sec1" class="tab-pane hidden">
       <div class="section-header">
         <div class="section-title-group">
           <span class="section-badge blue">Mục I</span>
-          <h3>Thực trạng Quy mô, Cơ cấu Xưởng, Trình độ &amp; Chuyên ngành đầu vào</h3>
+          <h3>Thực trạng Quy mô, Cơ cấu Xưởng, Trình độ &amp; Chuyên ngành</h3>
         </div>
         <div class="section-desc">Dữ liệu nhân sự đang làm việc tính đến ngày 30/11/2026 (1.433 người)</div>
       </div>
@@ -542,14 +541,14 @@
           <div class="card-subtitle">NM.HRC1: 1.003 người (69,99%) • NM.HRC2: 430 người (30,01% – không có Đúc phôi vuông)</div>
           <div class="chart-box"><canvas id="chartWorkshops"></canvas></div>
           <div class="insight-box">
-            Lò thổi có quy mô lớn nhất (<strong>41,59%</strong>), tiếp đến Tinh luyện (22,26%), Đúc phôi vuông (22,05%) và Đúc phôi tấm (14,10%). Số lượng hiện có chưa đủ căn cứ đánh giá mức độ hợp lý của bố trí; cần đối chiếu thêm định biên, yêu cầu vị trí và tổ chức ca/kíp.
+            Lò thổi chiếm tỷ trọng lớn nhất (<strong>41,59%</strong>), tiếp đến Tinh luyện (22,26%), Đúc phôi vuông (22,05%) và Đúc phôi tấm (14,10%). Số lượng hiện tại cần tiếp tục đối chiếu với định biên và tổ chức ca/kíp để đánh giá mức độ hợp lý.
           </div>
         </div>
 
         <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
           <div>
             <div class="card-title">Quy mô nhân sự theo tình trạng &amp; nhà máy</div>
-            <div class="card-subtitle">Đang làm việc tại 30/11/2026 • Nghỉ việc lũy kế 09/2024 – 11/2026</div>
+            <div class="card-subtitle">Đang làm việc tại 30/11/2026 • Nghỉ việc lũy kế từ 09/2024 đến 11/2026</div>
             <div class="table-wrap" style="margin-bottom:14px;">
               <table>
                 <thead>
@@ -586,56 +585,55 @@
                 </tfoot>
               </table>
             </div>
-            <div class="insight-box neutral" style="margin-top:0; margin-bottom:14px;">
-              <strong>Lưu ý thống kê:</strong> Tổng 1.995 là tổng số hồ sơ thuộc hai nhóm, không phải quy mô nhân sự tại một thời điểm và không dùng làm mẫu số tính tỷ lệ nghỉ việc.
-            </div>
+          </div>
+          <div class="insight-box good" style="margin-top:0; margin-bottom:12px;">
+            <strong>Mức độ phù hợp chuyên ngành theo xưởng (TĐCM 2):</strong> <strong>1.016 người (70,90%)</strong> có chuyên ngành phù hợp với xưởng, thiết bị đang làm việc — cao nhất tại <strong>Lò thổi (78,52%)</strong>, thấp nhất tại Đúc phôi tấm (57,43%) và Đúc phôi vuông (64,56%). Toàn bộ <strong>278 người vận hành cầu trục</strong> đã có chứng chỉ phù hợp.
           </div>
           <div class="insight-box warn" style="margin-top:0;">
-            <strong>Nhân sự chuyển đổi lĩnh vực:</strong> Có <strong>251 người (17,52%)</strong> chuyển sang từ lĩnh vực công việc khác — chủ yếu từ khối <strong>Cán thép sang Đúc phôi tấm (104 người)</strong> và từ <strong>Bộ phận Kho sang Đúc phôi vuông (77 người)</strong>. Cần xem xét mức độ phù hợp giữa kinh nghiệm trước đây, yêu cầu vị trí mới và kết quả đào tạo chuyển đổi.
+            <strong>Nhân sự chuyển đổi lĩnh vực:</strong> Có <strong>251/1.433 người (17,52%)</strong> chuyển sang từ lĩnh vực khác (Cán thép → Đúc phôi tấm: 104 người; BP. Kho → Đúc phôi vuông: 77 người). Nhóm này chỉ chiếm <strong>13,70% số người nghỉ việc</strong>, không phải nguồn biến động; cần bảo đảm đào tạo chuyển đổi phù hợp.
           </div>
         </div>
       </div>
 
-      <!-- Row 2: Trình độ + Chuyên ngành -->
+      <!-- Row 2: Trình độ đầu vào + 10 nhóm Chuyên ngành (TĐCM 2) -->
       <div class="grid-2">
         <div class="card">
           <div class="card-title">Cơ cấu trình độ chuyên môn đầu vào (1.433 người)</div>
-          <div class="card-subtitle">Xác định theo TĐCM 1 (340 người dùng TĐCM 2) • Từ Trung cấp trở lên: 30,36%</div>
-          <div class="chart-box"><canvas id="chartEducation"></canvas></div>
+          <div class="card-subtitle">LĐPT: 52,55% • Sơ cấp: 16,05% • Từ Trung cấp trở lên: 30,36% (Đại học: 14,52%)</div>
+          <div class="chart-box xl"><canvas id="chartEducation"></canvas></div>
           <div class="insight-box">
-            <strong>Đặc điểm theo xưởng &amp; nhóm ĐH:</strong> Xưởng Lò thổi có tỷ trọng LĐPT cao nhất (<strong>63,42%</strong> – 378/596 người), Xưởng Tinh luyện có tỷ trọng Đại học cao nhất (<strong>29,15%</strong> – 93/319 người). Nhóm Đại học có tuổi BQ <strong>28,4 tuổi</strong> và tuổi nghề tại vị trí BQ <strong>2,13 năm</strong> — thấp nhất trong các nhóm trình độ.
+            Lò thổi có tỷ trọng LĐPT cao nhất (<strong>63,42%</strong> – 378/596 người), Tinh luyện có tỷ trọng Đại học cao nhất (<strong>29,15%</strong> – 93/319 người). Nhóm Đại học trẻ nhất (tuổi BQ <strong>28,4</strong>) và tuổi nghề vị trí ngắn nhất (<strong>2,13 năm</strong>); chỉ <strong>03/173 người ĐH (TĐCM 2)</strong> được đào tạo luyện kim, đúc.
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title">Cơ cấu chuyên ngành đào tạo đầu vào (1.433 người)</div>
-          <div class="card-subtitle">680 người có chuyên ngành • 753 LĐPT (52,55%) • Luyện kim, đúc: 36 người (2,51%)</div>
-          <div class="chart-box"><canvas id="chartMajors"></canvas></div>
-          <div class="insight-box warn">
-            <strong>Nhận định:</strong> Nhóm chuyên ngành Luyện kim, đúc có <strong>36 người (2,51%)</strong>, trong đó <strong>34 người</strong> trình độ sơ cấp. Tuy nhiên, chuyên ngành đào tạo đầu vào không đồng nhất với năng lực tích lũy thực tế; cần kết hợp đánh giá kiến thức, kinh nghiệm, đào tạo và thực hành tại từng vị trí.
+          <div class="card-title">Cơ cấu 10 nhóm chuyên ngành đào tạo (theo TĐCM 2 – 1.433 người)</div>
+          <div class="card-subtitle">1.100 người (76,76%) gắn trực tiếp công nghệ, thiết bị vận hành (chủ yếu sơ cấp nghề: 1.147/1.433) • 58 người (4,05%) chưa có CN</div>
+          <div class="chart-box xl"><canvas id="chartMajors"></canvas></div>
+          <div class="insight-box neutral">
+            <strong>Lưu ý nền tảng:</strong> Nền tảng đầu vào (TĐCM 1) có 52,55% LĐPT và chỉ 2,51% đúng ngành luyện kim, đúc; năng lực vận hành chủ yếu hình thành qua đào tạo sơ cấp nghề, đào tạo nội bộ và kèm cặp tại hiện trường. Cần đánh giá theo tiêu chuẩn năng lực thực tế từng vị trí.
           </div>
         </div>
       </div>
 
       <div class="stage-nav">
         <button class="btn-stage" onclick="switchTab('overview')">← Quay lại: Tổng quan</button>
-        <button class="btn-stage primary" onclick="switchTab('sec3')">Tiếp theo: Mục II – Tuổi nghề &amp; Thu nhập →</button>
+        <button class="btn-stage primary" onclick="switchTab('sec2')">Tiếp theo: Mục II – Tuổi nghề &amp; Thu nhập →</button>
       </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 3: MỤC II – ĐỘ TUỔI, THÂM NIÊN, TUỔI NGHỀ & THU NHẬP             -->
+    <!-- TAB 2: MỤC II – ĐỘ TUỔI, THÂM NIÊN, TUỔI NGHỀ & THU NHẬP              -->
     <!-- ===================================================================== -->
-    <div id="tab-sec3" class="tab-pane hidden">
+    <div id="tab-sec2" class="tab-pane hidden">
       <div class="section-header">
         <div class="section-title-group">
           <span class="section-badge amber">Mục II</span>
           <h3>Đặc điểm Độ tuổi, Thâm niên, Tuổi nghề tại Vị trí &amp; Thu nhập</h3>
         </div>
-        <div class="section-desc">Phân tích theo xưởng, nhà máy, vị trí trọng tâm và đối sánh thị trường lao động</div>
+        <div class="section-desc">Phân tích theo xưởng, nhà máy, vị trí trọng tâm và đối sánh thị trường (theo TĐCM 2)</div>
       </div>
 
-      <!-- Domain III.1–4: Độ tuổi, Thâm niên, Tuổi nghề -->
       <div class="domain-bar">
         <span class="domain-num">II.1 – II.4</span>
         <h4>Cơ cấu Độ tuổi, Thâm niên tại Công ty &amp; Tuổi nghề tại vị trí</h4>
@@ -645,13 +643,13 @@
       <div class="grid-3">
         <div class="card">
           <div class="card-title">Cơ cấu độ tuổi (BQ: 32,0 tuổi)</div>
-          <div class="card-subtitle">≤30 tuổi: 43,13% • &gt;35 tuổi: 28,54%</div>
+          <div class="card-subtitle">≤30 tuổi: 43,13% • &gt;35 tuổi: 28,54% (cân đối kế cận &amp; kèm cặp)</div>
           <div class="chart-box sm"><canvas id="chartAge"></canvas></div>
         </div>
 
         <div class="card">
           <div class="card-title">Thâm niên tại Công ty (BQ: 4,33 năm)</div>
-          <div class="card-subtitle">≤3 năm: 39,57% • &gt;5 năm: 43,34% (621 người)</div>
+          <div class="card-subtitle">≤3 năm: 39,57% • &gt;5 năm: 43,34% (621 người nòng cốt)</div>
           <div class="chart-box sm"><canvas id="chartCompTenure"></canvas></div>
         </div>
 
@@ -681,7 +679,7 @@
             </table>
           </div>
           <div class="insight-box warn" style="margin-top:10px; font-size:12px;">
-            Đúc phôi tấm thuộc NM.HRC2 có tuổi nghề BQ <strong>1,97 năm</strong>, chỉ <strong>01/114 người</strong> có tuổi nghề ≥ 05 năm.
+            Đúc phôi tấm thuộc NM.HRC2 có tuổi nghề BQ <strong>1,97 năm</strong>, chỉ <strong>01/114 người</strong> đạt 05 năm — cần ưu tiên kèm cặp và xây dựng lực lượng dự phòng.
           </div>
         </div>
       </div>
@@ -696,8 +694,8 @@
 
         <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
           <div>
-            <div class="card-title">06 Nhóm vị trí cần ưu tiên rà soát về tuổi nghề (Mục II.4.3)</div>
-            <div class="card-subtitle">Xác định trên cơ sở đặc điểm tuổi nghề — chưa phải kết luận thiếu năng lực vận hành</div>
+            <div class="card-title">06 Nhóm vị trí cần quan tâm về tuổi nghề (Mục II.4.3)</div>
+            <div class="card-subtitle">Ưu tiên đánh giá khả năng vận hành độc lập và bố trí dự phòng theo ca/kíp</div>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -718,12 +716,12 @@
             </div>
           </div>
           <div class="insight-box neutral" style="margin-top:10px; font-size:12.2px;">
-            <strong>Ghi chú:</strong> Tuổi nghề tính đến 30/11/2026; không tính gián đoạn với trường hợp đổi tên chức danh ngày 01/07/2026 hoặc Tổ phó miễn nhiệm nhưng tiếp tục làm việc tại Tổ.
+            <strong>Ghi chú:</strong> Tuổi nghề tính đến 30/11/2026; không gián đoạn khi đổi tên chức danh (01/07/2026) hoặc Tổ phó miễn nhiệm nhưng vẫn làm việc tại Tổ.
           </div>
         </div>
       </div>
 
-      <!-- Domain III.5–6: Thu nhập & Đối sánh thị trường -->
+      <!-- Domain II.5–6: Thu nhập & Đối sánh thị trường -->
       <div class="domain-bar">
         <span class="domain-num">II.5 – II.6</span>
         <h4>Mức Thu nhập Bình quân &amp; Đối sánh Thị trường Lao động</h4>
@@ -733,7 +731,7 @@
       <div class="grid-2">
         <div class="card">
           <div class="card-title">Thu nhập bình quân 04 nhóm vận hành (01/2026 – 09/2026)</div>
-          <div class="card-subtitle">Đơn vị: triệu đồng/người/tháng • So với nhóm NVSX+NVCĐ: Lương VT +17,49%, Tiền lương +19,79%, Lương+Thưởng +19,54%</div>
+          <div class="card-subtitle">Đơn vị: triệu đồng/người/tháng • So với NVSX+NVCĐ: Lương VT +17,49%, Tiền lương +19,79%, Lương+Thưởng +19,54%</div>
           <div class="table-wrap" style="margin-bottom:12px;">
             <table>
               <thead>
@@ -762,28 +760,28 @@
             </table>
           </div>
           <div class="insight-box neutral" style="margin-top:0; font-size:12.2px;">
-            Thưởng giả định tính tương đương 03 tháng lương vị trí (thưởng T13 + Âm lịch), không phải tổng thu nhập thực nhận đã xác nhận. Chênh lệch giữa Đúc vuông và Tinh luyện khoảng 1,63 tr/tháng.
+            Thưởng giả định tính tương đương 03 tháng lương vị trí (thưởng T13 + Âm lịch), không phải tổng thu nhập thực nhận đã xác nhận. Chênh lệch Đúc vuông và Tinh luyện khoảng 1,63 triệu đồng/tháng.
           </div>
         </div>
 
         <div class="card">
           <div class="card-title">Lương vị trí bình quân theo nhóm tuổi nghề (triệu đồng/tháng)</div>
-          <div class="card-subtitle">Tăng 2,50 triệu (+39,37%) từ &lt;01 năm lên ≥05 năm • Bước tăng lớn nhất ở mốc 1–2 năm (+1,24 triệu)</div>
+          <div class="card-subtitle">Tăng 2,50 triệu (+39,37%) từ &lt;01 năm lên ≥05 năm • Mức tăng lớn nhất ở năm đầu (+1,24 triệu)</div>
           <div class="chart-box sm"><canvas id="chartSalaryTenure"></canvas></div>
           <div class="insight-box warn" style="margin-top:10px;">
-            <strong>Lương khởi điểm theo nhóm việc:</strong> Thao tác hiện trường phổ biến <strong>4,90 – 5,90 tr/tháng</strong>, thấp hơn vận hành thiết bị (<strong>6,25 tr/tháng</strong>). Lương vị trí trung vị của người nghỉ việc là <strong>5,70 tr/tháng</strong> (cao hơn mức sàn vùng III: 4,14 tr năm 2026 và 4,45 tr năm 2027).
+            <strong>Lương khởi điểm theo chức danh:</strong> Nhóm thao tác hiện trường phổ biến <strong>4,90 – 5,90 tr/tháng</strong>, thấp hơn nhóm vận hành thiết bị (<strong>6,25 tr/tháng</strong>); lương trung vị của người nghỉ việc là <strong>5,70 tr/tháng</strong> (cao hơn mức sàn vùng III: 4,14 tr năm 2026 và 4,45 tr năm 2027).
           </div>
         </div>
       </div>
 
-      <!-- Market Comparison Row -->
+      <!-- Market Comparison Row (Updated to TĐCM 2) -->
       <div class="grid-2">
         <div class="card">
-          <div class="card-title">Tỷ lệ thu nhập quy đổi HPDQ / Thị trường Quảng Ngãi (ước tính 2026)</div>
-          <div class="card-subtitle">Quy đổi hệ số 2,08 tại 02 mốc tuổi nghề (&lt;01 năm và 01–02 năm) • Chung toàn nhóm: 1,24 lần và 1,53 lần</div>
+          <div class="card-title">Tỷ lệ thu nhập HPDQ / Thị trường Quảng Ngãi 2026 (theo TĐCM 2)</div>
+          <div class="card-subtitle">LĐPT: 58 • SC/CNKT: 1.151 • TC: 17 • CĐ: 34 • ĐH: 173 (Tổng: 1.433 người) • Chung: 1,24x và 1,53x</div>
           <div class="chart-box sm"><canvas id="chartSalaryRatio"></canvas></div>
           <div class="insight-box">
-            Nhóm <strong>LĐPT</strong> có tỷ lệ cao nhất (1,38 – 1,67 lần). Với nhóm <strong>có đào tạo nghề và Đại học</strong>, khoảng cách tại mốc dưới 01 năm nhỏ hơn (ĐH: 1,00 lần tại mốc khởi điểm và 1,26 lần tại mốc 1–2 năm).
+            <strong>Điểm chú ý (TĐCM 2):</strong> Nhóm LĐPT có tỷ lệ cao nhất (1,33 – 1,61 lần); SC/CNKT chiếm đa số (1.151 người, TN BQ 4,74 năm) đạt 1,08 – 1,27 lần; nhóm <strong>Đại học (173 người)</strong> đạt 1,00 lần ở mốc khởi điểm và 1,26 lần ở mốc 1–2 năm.
           </div>
         </div>
 
@@ -804,7 +802,7 @@
                 <tbody>
                   <tr><td>LĐPT may, lắp ráp</td><td>VSIP, Tịnh Phong</td><td class="num">7 – 10</td><td class="num" rowspan="2" style="vertical-align:middle;">13,00 – 16,16 (*)</td></tr>
                   <tr><td>CNKT, cơ khí nặng</td><td>Doosan Vina (Hyundai)</td><td class="num">9 – 14</td></tr>
-                  <tr><td>Thợ hàn áp lực chứng chỉ QT</td><td>KKT Dung Quất</td><td class="num">18 – 25</td><td class="num">Không đối sánh</td></tr>
+                  <tr><td>Thợ hàn áp lực chứng chỉ QT</td><td>KKT Dung Quất</td><td class="num">18 – 25</td><td class="num">Không có DL</td></tr>
                   <tr><td>Kỹ sư mới tốt nghiệp</td><td>Lọc hóa dầu BSR</td><td class="num">12 – 15</td><td class="num">14,96</td></tr>
                   <tr><td>Kỹ sư vận hành có kinh nghiệm</td><td>Lọc hóa dầu BSR</td><td class="num">20 – 30</td><td class="num">21,00</td></tr>
                   <tr><td>Trưởng ca, giám sát vận hành</td><td>Lọc hóa dầu BSR</td><td class="num">35 – 45</td><td class="num">22,81 (Tổ trưởng)</td></tr>
@@ -813,61 +811,71 @@
             </div>
           </div>
           <div class="insight-box neutral" style="margin-top:10px; font-size:12.2px;">
-            <strong>Đánh giá thận trọng:</strong> Tổ trưởng HPDQ không mặc nhiên tương đương Trưởng ca/Giám sát BSR. Cần hoàn thiện đối sánh bằng dữ liệu có nguồn xác nhận theo vị trí tương đồng trước khi đề xuất điều chỉnh đãi ngộ.
+            <strong>Đánh giá thận trọng:</strong> Chênh lệch giữa Tổ trưởng HPDQ và Trưởng ca/Giám sát BSR chưa đủ căn cứ kết luận bất cập tiền lương do khác biệt phạm vi trách nhiệm, yêu cầu năng lực và cấu phần thu nhập.
           </div>
         </div>
       </div>
 
       <div class="stage-nav">
-        <button class="btn-stage" onclick="switchTab('sec2')">← Quay lại: Mục I – Cơ cấu &amp; Nền tảng</button>
-        <button class="btn-stage primary" onclick="switchTab('sec4')">Tiếp theo: Mục III – Biến động Nhân sự →</button>
+        <button class="btn-stage" onclick="switchTab('sec1')">← Quay lại: Mục I – Cơ cấu &amp; Nền tảng</button>
+        <button class="btn-stage primary" onclick="switchTab('sec3')">Tiếp theo: Mục III – Biến động Nhân sự →</button>
       </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: MỤC III – TÌNH HÌNH BIẾN ĐỘNG NHÂN SỰ                           -->
+    <!-- TAB 3: MỤC III – TÌNH HÌNH BIẾN ĐỘNG NHÂN SỰ                          -->
     <!-- ===================================================================== -->
-    <div id="tab-sec4" class="tab-pane hidden">
+    <div id="tab-sec3" class="tab-pane hidden">
       <div class="section-header">
         <div class="section-title-group">
           <span class="section-badge red">Mục III</span>
           <h3>Tình hình Biến động Nhân sự &amp; Duy trì Nguồn nhân lực</h3>
         </div>
-        <div class="section-desc">Thống kê 562 trường hợp nghỉ việc giai đoạn 09/2024 – 11/2026 và tỷ lệ nghỉ việc theo kỳ</div>
+        <div class="section-desc">186 trường hợp nghỉ việc 11T/2026 (giảm 40,76% so với cùng kỳ 2025) • Lũy kế 09/2024–11/2026: 562 trường hợp</div>
       </div>
 
       <!-- 4 Turnover KPIs -->
       <div class="kpi-grid-4">
         <div class="kpi-card green">
-          <div class="kpi-label">Xu hướng tỷ lệ nghỉ việc</div>
-          <div class="kpi-value">24,14% → 14,05%</div>
-          <div class="kpi-note good">Năm 2025 (323 ca) vs 12T gần nhất (11T/26: 186 ca)</div>
-        </div>
-        <div class="kpi-card red">
-          <div class="kpi-label">Nghỉ trong giai đoạn đầu</div>
-          <div class="kpi-value">53,91% ≤ 01 năm</div>
-          <div class="kpi-note danger">81,85% ≤ 03 năm • 20,46% đang thử việc</div>
+          <div class="kpi-label">Nghỉ việc 11T/2026</div>
+          <div class="kpi-value">186 ca (-40,76%)</div>
+          <div class="kpi-note good">BQ 16,9 ca/tháng (T09–11 chỉ còn ~08 ca/tháng)</div>
         </div>
         <div class="kpi-card amber">
-          <div class="kpi-label">Điểm nóng cần ưu tiên rà soát</div>
-          <div class="kpi-value">VD ~65% • TL 18,6%</div>
-          <div class="kpi-note warn">Nhóm ≤ 24 tuổi: 52,66% • T02–03/26: 41,4%</div>
+          <div class="kpi-label">Tập trung sau Tết (T02–03)</div>
+          <div class="kpi-value">77 ca (41,40%)</div>
+          <div class="kpi-note warn">Riêng Lò thổi 45 ca • Q1: 79 → Q2: 52 → Q3: 37</div>
         </div>
         <div class="kpi-card red">
-          <div class="kpi-label">Sa thải &amp; Bỏ việc không phép</div>
-          <div class="kpi-value">152 ca (27,05%)</div>
-          <div class="kpi-note danger">136 tự ý bỏ việc + 16 kỷ luật (53 thử việc)</div>
+          <div class="kpi-label">Nhóm tuổi &amp; Quê quán</div>
+          <div class="kpi-value">≤24 tuổi: 52,66%</div>
+          <div class="kpi-note danger">Gấp 4–6 lần nhóm khác • ĐN 18,74% vs QN 13,02%</div>
+        </div>
+        <div class="kpi-card red">
+          <div class="kpi-label">Nghỉ giai đoạn đầu &amp; Sa thải</div>
+          <div class="kpi-value">53,91% ≤ 01 năm</div>
+          <div class="kpi-note danger">Sa thải 152 ca (27,05%): 136 bỏ việc + 16 kỷ luật</div>
         </div>
       </div>
 
-      <!-- Charts Row -->
+      <!-- NEW FULL-WIDTH MONTHLY 2026 CHART (from report IV.1) -->
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-title">Diễn biến số lượng nhân sự nghỉ việc theo tháng năm 2026 (186 trường hợp)</div>
+        <div class="card-subtitle">Tháng 02–03 (sau Tết): 77 trường hợp (41,40%) • Bình quân 16,9 trường hợp/tháng • Theo xưởng 11T/2026: Lò thổi 81, Tinh luyện 56, Đúc tấm 26, Đúc vuông 23</div>
+        <div class="chart-box lg"><canvas id="chartMonthly2026"></canvas></div>
+        <div class="insight-box good">
+          <strong>Xu hướng cải thiện rõ rệt theo quý:</strong> Quý I: <strong>79 ca</strong> ➔ Quý II: <strong>52 ca</strong> ➔ Quý III: <strong>37 ca</strong> ➔ Tháng 10–11: <strong>18 ca</strong> (bình quân tháng 09–11 còn ~08 ca/tháng). Riêng <strong>NM.HRC2 từ tháng 08 đến tháng 11 chỉ phát sinh 05 trường hợp</strong>. Một số đỉnh cục bộ: Tinh luyện tháng 05 (11 ca), Đúc phôi vuông tháng 08 (07 ca).
+        </div>
+      </div>
+
+      <!-- Row 2: Tỷ lệ theo kỳ (2025 vs 11T/2026) + Lý do nghỉ việc (562 ca) -->
       <div class="grid-2">
         <div class="card">
-          <div class="card-title">So sánh Tỷ lệ nghỉ việc (%) theo Kỳ và theo Xưởng</div>
-          <div class="card-subtitle">Tính theo số ca nghỉ việc / nhân sự bình quân kỳ • Đúc phôi vuông thấp nhất (7,54%), Tinh luyện cao nhất (18,60%)</div>
+          <div class="card-title">So sánh Tỷ lệ nghỉ việc (%) theo Kỳ và theo Xưởng (Mục III.1.4)</div>
+          <div class="card-subtitle">Năm 2025 vs 11 tháng 2026 quy năm (tỷ lệ 12T gần nhất chung đạt ~14,05%, Tinh luyện 18,60%)</div>
           <div class="chart-box lg"><canvas id="chartTurnoverTrend"></canvas></div>
           <div class="insight-box neutral">
-            Lũy kế 09/2024–11/2026 (562 ca): Lò thổi <strong>229</strong>, Tinh luyện <strong>175</strong>, Đúc phôi tấm <strong>111</strong>, Đúc phôi vuông <strong>47</strong>. Theo thời gian: 09–12/2024 (53 ca), năm 2025 (323 ca), 11T/2026 (186 ca).
+            Lũy kế 09/2024–11/2026 (562 ca): Lò thổi <strong>229</strong>, Tinh luyện <strong>175</strong>, Đúc phôi tấm <strong>111</strong>, Đúc phôi vuông <strong>47</strong>. Nhóm quê Đà Nẵng (gồm Quảng Nam cũ) có tỷ lệ nghỉ <strong>18,74%</strong>, cao hơn quê Quảng Ngãi (<strong>13,02%</strong>).
           </div>
         </div>
 
@@ -876,37 +884,37 @@
           <div class="card-subtitle">03 nhóm đầu (Gia đình/cá nhân, Tự ý nghỉ không phép, Sức khỏe) chiếm 82,21%</div>
           <div class="chart-box lg"><canvas id="chartTurnoverReasons"></canvas></div>
           <div class="insight-box warn">
-            <strong>Lưu ý phân tích:</strong> Lý do chủ yếu ghi nhận từ hồ sơ/khai báo, chưa đủ căn cứ xác định nguyên nhân thực chất (cần phân biệt hành vi <em>tự ý bỏ việc</em> với nguyên nhân dẫn đến hành vi).
+            <strong>Lưu ý xác minh:</strong> Có <strong>152 ca sa thải (27,05%)</strong> gồm 136 tự ý bỏ việc và 16 vi phạm kỷ luật (cờ bạc, ma túy, mang điện thoại thông minh, đánh nhau), trong đó 53 ca đang thử việc. Lý do chủ yếu theo khai báo, cần xác minh nguyên nhân thực chất trước khi kết luận.
           </div>
         </div>
       </div>
 
       <!-- Analysis Card: Mối liên hệ gắn bó -->
       <div class="card">
-        <div class="card-title">Mối liên hệ với thời gian gắn bó &amp; Yêu cầu hoàn thiện theo dõi (Mục III.3 – III.4)</div>
-        <div class="card-subtitle">Nhân sự nghỉ việc có tuổi bình quân 28,1 tuổi, thâm niên công tác bình quân 1,53 năm, trung vị thời gian tại vị trí ~07 tháng</div>
+        <div class="card-title">Mối liên hệ với thời gian gắn bó &amp; Yêu cầu theo dõi (Mục III.3 – III.4)</div>
+        <div class="card-subtitle">Người nghỉ việc có tuổi bình quân 28,1 tuổi, thâm niên bình quân 1,53 năm, trung vị thời gian tại vị trí ~07 tháng</div>
         <div class="grid-2" style="margin-bottom:0;">
           <ul class="bullet-list">
-            <li><strong>Giai đoạn thử việc &amp; năm đầu:</strong> 20,46% nghỉ trong thời gian thử việc, 53,91% nghỉ khi thâm niên ≤ 01 năm. Riêng nhóm ghi nhận <em>không phù hợp công việc/vị trí/môi trường</em> (32 ca) có thâm niên bình quân chỉ <strong>0,34 năm</strong> (~4 tháng).</li>
-            <li><strong>Đặc điểm mùa vụ &amp; độ tuổi:</strong> Nhóm ≤ 24 tuổi có tỷ lệ nghỉ <strong>52,66%</strong>; riêng tháng 02–03/2026 chiếm <strong>41,40%</strong> tổng số ca nghỉ năm 2026 — cần phân tích sâu theo đợt tuyển, vị trí và điều kiện làm việc.</li>
+            <li><strong>Giai đoạn thử việc &amp; năm đầu:</strong> <strong>53,91%</strong> nghỉ khi thâm niên ≤ 01 năm, <strong>81,85%</strong> ≤ 03 năm và <strong>20,46%</strong> nghỉ ngay trong thời gian thử việc.</li>
+            <li><strong>Nhóm không phù hợp công việc/vị trí/môi trường:</strong> Nghỉ rất sớm với thâm niên bình quân chỉ <strong>0,34 năm</strong> (~4 tháng), cho thấy cần rà soát cung cấp thông tin tuyển dụng, tiếp nhận và hướng dẫn ban đầu.</li>
           </ul>
           <ul class="bullet-list">
-            <li><strong>Bổ sung phân tích theo đợt tuyển (Cohort):</strong> Cần theo dõi tỷ lệ duy trì nhân sự theo từng đợt tuyển tại các mốc <strong>3, 6 và 12 tháng</strong>, phân nhóm theo nhà máy, xưởng, vị trí và nguồn tuyển dụng.</li>
-            <li><strong>Chuẩn hóa phương pháp:</strong> Phân biệt rõ <em>tỷ trọng người nghỉ theo thâm niên</em> với <em>tỷ lệ nghỉ việc của từng nhóm tuyển dụng</em> có cùng thời gian theo dõi; đối chiếu các ca điều chuyển ngoài phạm vi đánh giá.</li>
+            <li><strong>Các điểm nóng cần giám sát chặt:</strong> Xưởng Tinh luyện (19,85% quy năm 2026; 18,60% 12T), Tổ Lò chân không VD, nhóm lao động trẻ ≤ 24 tuổi (52,66%) và giai đoạn sau Tết Nguyên đán.</li>
+            <li><strong>Theo dõi theo giai đoạn:</strong> Theo dõi biến động định kỳ theo xưởng, Tổ và từng giai đoạn (thử việc, đến hết năm đầu, sau năm đầu) gắn với lý do đã được xác minh.</li>
           </ul>
         </div>
       </div>
 
       <div class="stage-nav">
-        <button class="btn-stage" onclick="switchTab('sec3')">← Quay lại: Mục II – Tuổi nghề &amp; Thu nhập</button>
-        <button class="btn-stage primary" onclick="switchTab('sec5')">Tiếp theo: Mục IV – Đào tạo &amp; Tương quan →</button>
+        <button class="btn-stage" onclick="switchTab('sec2')">← Quay lại: Mục II – Tuổi nghề &amp; Thu nhập</button>
+        <button class="btn-stage primary" onclick="switchTab('sec4')">Tiếp theo: Mục IV – Đào tạo &amp; Đối sánh →</button>
       </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 5: MỤC IV – ĐÀO TẠO VÀ PHÁT TRIỂN NGUỒN NHÂN LỰC                   -->
+    <!-- TAB 4: MỤC IV – ĐÀO TẠO VÀ PHÁT TRIỂN NGUỒN NHÂN LỰC                  -->
     <!-- ===================================================================== -->
-    <div id="tab-sec5" class="tab-pane hidden">
+    <div id="tab-sec4" class="tab-pane hidden">
       <div class="section-header">
         <div class="section-title-group">
           <span class="section-badge green">Mục IV</span>
@@ -915,7 +923,7 @@
         <div class="section-desc">49.060 lượt đã đào tạo • 118 lượt đang đào tạo • Đối sánh toàn khối sản xuất năm 2026</div>
       </div>
 
-      <!-- Row 1: Table V.1 + Chart V.2.1 -->
+      <!-- Row 1: Table IV.1 + Chart IV.2.1 -->
       <div class="grid-2">
         <div class="card">
           <div class="card-title">Tổng hợp kết quả triển khai công tác đào tạo (Mục IV.1)</div>
@@ -944,7 +952,7 @@
             </table>
           </div>
           <div class="insight-box neutral" style="margin-top:0; font-size:12.2px;">
-            (*) Dữ liệu gốc Nâng cao ghi 92/126 lượt cần xác nhận; tổng 202 lượt chờ theo thuyết minh gồm 110 Sơ cấp + 92 Nâng cao. Nhóm nghỉ việc và chính quy ghi nhận riêng, không cộng vào lượt hoàn thành hiện tại.
+            (*) Số lượt chờ Nâng cao ghi 92/126 lượt cần xác nhận; tổng 202 lượt chờ theo thuyết minh gồm 110 Sơ cấp + 92 Nâng cao. Nhóm nghỉ việc và chính quy ghi nhận riêng, không cộng vào lượt hoàn thành hiện tại.
           </div>
         </div>
 
@@ -962,7 +970,7 @@
           <ul class="bullet-list" style="margin-top:8px;">
             <li><strong>Hoàn thành:</strong> 841 lượt (NM.HRC1: 472 • NM.HRC2: 369).</li>
             <li><strong>Năm 2026:</strong> Tổ chức 03 khóa (Đúc phôi vuông, Luyện thép, Cán thép tấm) với <strong>192 lượt</strong>.</li>
-            <li><strong>Chờ đào tạo (110 lượt):</strong> Tập trung Đúc phôi tấm HRC2 (27 lượt) và Lò thổi HRC1 (25 lượt).</li>
+            <li><strong>Chờ đào tạo (110 lượt):</strong> Đúc phôi tấm HRC2 (27 lượt), Lò thổi HRC1 (25 lượt), dự kiến triển khai cuối 2026 &amp; năm 2027.</li>
             <li><strong>Lưu ý:</strong> Đúc phôi vuông HRC1 thấp nhất ở mức <strong>61,99%</strong>.</li>
           </ul>
         </div>
@@ -994,7 +1002,7 @@
         </div>
       </div>
 
-      <!-- Row 3: Benchmark 9 plants (V.3) + 3-Dimension Assessment (V.4) -->
+      <!-- Row 3: Benchmark 9 plants + 3-Dimension Assessment -->
       <div class="grid-2">
         <div class="card">
           <div class="card-title">Đối sánh hoạt động đào tạo với 09 Nhà máy Sản xuất (Mục IV.3)</div>
@@ -1045,7 +1053,7 @@
             </table>
           </div>
           <div class="insight-box neutral" style="margin-top:10px; font-size:12.2px;">
-            NM.HRC1 cao hơn mức bình quân nội bộ (20,96 vs 15,56), NM.HRC2 thấp hơn (14,55). Chỉ tiêu số lượt chỉ dùng để theo dõi khối lượng, <strong>không thay thế đánh giá năng lực thực tế</strong>.
+            NM.HRC1 cao hơn mức bình quân nội bộ (20,96 vs 15,56), NM.HRC2 thấp hơn (14,55). Chỉ tiêu số lượt chỉ dùng theo dõi khối lượng, <strong>không thay thế đánh giá năng lực thực tế</strong>.
           </div>
         </div>
 
@@ -1071,104 +1079,111 @@
       </div>
 
       <div class="stage-nav">
-        <button class="btn-stage" onclick="switchTab('sec4')">← Quay lại: Mục III – Biến động Nhân sự</button>
-        <button class="btn-stage primary" onclick="switchTab('sec6')">Tiếp theo: Mục V – Định hướng Thực hiện →</button>
+        <button class="btn-stage" onclick="switchTab('sec3')">← Quay lại: Mục III – Biến động Nhân sự</button>
+        <button class="btn-stage primary" onclick="switchTab('sec5')">Tiếp theo: Mục V – Định hướng Thực hiện →</button>
       </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 6: MỤC V – ĐÁNH GIÁ CHUNG VÀ 05 NHÓM ĐỊNH HƯỚNG THỰC HIỆN        -->
+    <!-- TAB 5: MỤC V – 05 NHÓM ĐỊNH HƯỚNG THỰC HIỆN                           -->
     <!-- ===================================================================== -->
-    <div id="tab-sec6" class="tab-pane hidden">
+    <div id="tab-sec5" class="tab-pane hidden">
       <div class="section-header">
         <div class="section-title-group">
           <span class="section-badge">Mục V</span>
-          <h3>05 Nhóm Định hướng Thực hiện Phối hợp Giữa P.NS và NM.HRC1 – NM.HRC2</h3>
+          <h3>05 Trọng tâm Định hướng Thực hiện Phối hợp Giữa P.NS và NM.HRC1 – NM.HRC2</h3>
         </div>
-        <div class="section-desc">Cấu trúc rõ ràng theo Vấn đề – Đề xuất – Kết quả cần đạt trình Ban Giám đốc</div>
+        <div class="section-desc">Đề xuất cụ thể từ kết quả đánh giá, nổi bật là phương án điều chỉnh cơ cấu độ tuổi tuyển mới</div>
       </div>
 
-      <!-- Top 3 Priority Directions (2.1, 2.2, 2.3) -->
-      <div class="grid-3">
-        <!-- 2.1 -->
-        <div class="dir-card priority">
-          <div class="dir-head">
-            <div class="dir-title"><span class="dir-num" style="background:var(--danger-color);">1</span> Ưu tiên ổn định &amp; duy trì nhân sự mới</div>
-          </div>
-          <div class="dir-problem"><strong>Vấn đề:</strong> Nghỉ việc tập trung trong giai đoạn đầu làm việc (53,91% ≤ 01 năm).</div>
-          <ul class="bullet-list">
-            <li>Rà soát tuyển dụng, tiếp nhận, thử việc và đào tạo ban đầu theo từng nhóm vị trí; điều chỉnh phù hợp.</li>
-            <li>Theo dõi duy trì nhân sự theo từng đợt tuyển tại các mốc <strong>3, 6 và 12 tháng</strong>.</li>
-            <li>Ghi nhận, phân loại, xác minh vấn đề phát sinh trong tiếp nhận, hướng dẫn và bố trí công việc.</li>
-            <li>Ưu tiên rà soát các nhóm biến động cao, đặc biệt <strong>Xưởng Tinh luyện</strong> và <strong>Tổ Lò chân không VD</strong>.</li>
-          </ul>
-          <div class="dir-outcome"><strong>Kết quả cần đạt:</strong> Hình thành cơ chế theo dõi tỷ lệ duy trì nhân sự mới; xác định rõ giai đoạn và nhóm vị trí cần ưu tiên cải thiện.</div>
+      <!-- Featured Section 1: Tuyển dụng & Điều chỉnh cơ cấu độ tuổi (with 2 visual charts) -->
+      <div class="dir-card priority" style="margin-bottom:18px;">
+        <div class="dir-head">
+          <div class="dir-title"><span class="dir-num" style="background:var(--danger-color);">1</span> Về tuyển dụng và bố trí nhân sự (Trọng tâm điều chỉnh cơ cấu độ tuổi)</div>
+          <span class="pill" style="background:var(--ok-bg); color:var(--ok-color); border:1px solid var(--ok-border);">Dự kiến giảm nghỉ việc năm đầu: ~41% ➔ 37%</span>
         </div>
 
-        <!-- 2.2 -->
+        <div class="grid-2" style="margin-bottom:6px; margin-top:4px;">
+          <div>
+            <ul class="bullet-list" style="margin-bottom:12px;">
+              <li><strong>Chuẩn hóa yêu cầu &amp; chuyên ngành:</strong> Ưu tiên chuyên ngành liên quan trực tiếp cho Lò thổi, Tinh luyện, RH, VD; cung cấp đầy đủ thông tin về môi trường, ca/kíp trước tuyển; xem xét nguồn nội bộ chuyển đổi trên cơ sở năng lực và đào tạo chuyển đổi.</li>
+              <li><strong>Ưu tiên độ tuổi tuyển mới 25 – 30 tuổi:</strong> Giảm tỷ trọng tuyển nhóm ≤ 24 tuổi từ <strong>38,7% xuống ~20%</strong>, nâng nhóm 25–30 tuổi từ <strong>28,1% lên 50–55%</strong>; ưu tiên ứng viên đã hoàn thành NVQS hoặc ngoài độ tuổi nhập ngũ (11/82 ca nghỉ năm đầu nhóm ≤ 24 tuổi do NVQS).</li>
+              <li><strong>Kiểm soát chặt nhóm trên 35 tuổi:</strong> Không mở rộng tuyển đại trà do tỷ lệ nghỉ năm đầu cao (<strong>43,6%</strong>, chủ yếu trong thử việc 20/34 ca); chỉ ưu tiên khi có kinh nghiệm công nghiệp nặng, vận hành thiết bị và đáp ứng sức khỏe ca/kíp.</li>
+              <li><strong>Theo dõi định kỳ:</strong> Đưa chỉ tiêu tỷ lệ nghỉ việc 12 tháng theo xưởng, Tổ và nhóm tuổi vào báo cáo định kỳ; theo dõi sát Xưởng Tinh luyện, Tổ VD và giai đoạn trước/sau Tết Nguyên đán.</li>
+            </ul>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="background:#F8FAFC; border:1px solid var(--hp-border); border-radius:12px; padding:12px 14px;">
+              <div style="font-size:12.5px; font-weight:700; color:var(--hp-navy); margin-bottom:4px;">Tỷ lệ nghỉ việc 12 tháng đầu theo nhóm tuổi tuyển mới (06/2024–11/2025)</div>
+              <div class="chart-box" style="height:175px;"><canvas id="chartAgeTurnoverRecruit"></canvas></div>
+            </div>
+            <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:12px; padding:10px 14px; font-size:12.5px; color:#1E3A5F;">
+              <strong>Đề xuất cơ cấu tuyển mới:</strong> Giảm nhóm ≤ 24 tuổi (<strong>38,7% → ~20%</strong>) • Nâng nhóm 25–30 tuổi (<strong>28,1% → 50–55%</strong>) ➔ Dự kiến kéo giảm tỷ lệ nghỉ việc năm đầu từ <strong>~41% xuống 37%</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Remaining 4 Directions in balanced 2x2 Grid -->
+      <div class="grid-2">
+        <!-- 2 -->
         <div class="dir-card warn">
           <div class="dir-head">
-            <div class="dir-title"><span class="dir-num" style="background:var(--warn-color);">2</span> Ưu tiên bảo đảm năng lực vị trí trọng yếu</div>
+            <div class="dir-title"><span class="dir-num" style="background:var(--warn-color);">2</span> Về ổn định và duy trì nhân sự</div>
           </div>
-          <div class="dir-problem"><strong>Vấn đề:</strong> Một số nhóm vị trí có tuổi nghề ngắn, cần kiểm chứng khả năng vận hành độc lập và thay thế.</div>
           <ul class="bullet-list">
-            <li>Rà soát tiêu chuẩn năng lực tại <strong>VD, GCP, Khử S</strong> và các nhóm công việc vận hành đặc thù.</li>
-            <li>Đánh giá khả năng vận hành độc lập, xử lý tình huống và mức độ đáp ứng yêu cầu công việc.</li>
-            <li>Đối chiếu số nhân sự đáp ứng tiêu chuẩn với nhu cầu bố trí theo từng ca/kíp.</li>
-            <li>Xây dựng phương án đào tạo, kèm cặp, chuyển giao kinh nghiệm và phát triển nhân sự dự phòng.</li>
+            <li>Tập trung rà soát và cải thiện quá trình tiếp nhận, thử việc, hướng dẫn, đào tạo ban đầu và bố trí công việc trong năm đầu làm việc.</li>
+            <li>Phối hợp với các nhà máy theo dõi tình hình nhân sự mới theo từng giai đoạn, kịp thời ghi nhận khó khăn, vướng mắc liên quan đến công việc, điều kiện làm việc, tổ chức ca/kíp và quá trình hướng dẫn tại vị trí để hỗ trợ phù hợp.</li>
+            <li>Hoàn thiện phương pháp thu thập, phân loại và xác minh lý do nghỉ việc; theo dõi tỷ lệ duy trì nhân sự theo từng nhóm tuyển dụng, vị trí và thời gian công tác để xác định nguyên nhân và đánh giá hiệu quả giải pháp.</li>
           </ul>
-          <div class="dir-outcome"><strong>Kết quả cần đạt:</strong> Xác định mức độ bảo đảm nhân sự đáp ứng yêu cầu tại các vị trí trọng yếu và nhu cầu phát triển lực lượng dự phòng.</div>
         </div>
 
-        <!-- 2.3 -->
-        <div class="dir-card green">
-          <div class="dir-head">
-            <div class="dir-title"><span class="dir-num" style="background:var(--ok-color);">3</span> Phát triển năng lực gắn với kết quả đào tạo</div>
-          </div>
-          <div class="dir-problem"><strong>Vấn đề:</strong> Kết quả đào tạo hiện chủ yếu phản ánh khối lượng và tiến độ thực hiện.</div>
-          <ul class="bullet-list">
-            <li>Hoàn thiện danh mục yêu cầu đào tạo theo vị trí (bắt buộc, bổ sung kiến thức, chuyên sâu).</li>
-            <li>Tiếp tục triển khai các chương trình Sơ cấp, Nâng cao và Chuyên sâu công nghệ theo nhu cầu đã xác định.</li>
-            <li>Kết hợp đánh giá kiến thức, kỹ năng thực hành và khả năng áp dụng sau đào tạo.</li>
-            <li>Chú trọng đào tạo tại vị trí, kèm cặp và phát triển năng lực của <strong>Tổ trưởng, Tổ phó và nhân sự nòng cốt</strong>.</li>
-          </ul>
-          <div class="dir-outcome"><strong>Kết quả cần đạt:</strong> Theo dõi được mức độ hoàn thành yêu cầu đào tạo và khả năng đáp ứng năng lực theo từng nhóm vị trí.</div>
-        </div>
-      </div>
-
-      <!-- Bottom 2 Systemic Directions (2.4, 2.5) -->
-      <div class="grid-2">
+        <!-- 3 -->
         <div class="dir-card">
           <div class="dir-head">
-            <div class="dir-title"><span class="dir-num">4</span> Hoàn thiện công tác tuyển dụng &amp; bố trí nhân sự</div>
+            <div class="dir-title"><span class="dir-num">3</span> Về chính sách tiền lương và đãi ngộ</div>
           </div>
           <ul class="bullet-list">
-            <li>Chuẩn hóa tiêu chuẩn tuyển dụng theo yêu cầu chuyên môn, kỹ năng nền tảng và điều kiện làm việc của từng nhóm vị trí.</li>
-            <li>Cung cấp đầy đủ thông tin về tính chất công việc, môi trường sản xuất và chế độ ca/kíp trước khi tiếp nhận.</li>
-            <li>Xem xét nguồn nhân sự nội bộ có nguyện vọng chuyển đổi công việc trên cơ sở năng lực, nhu cầu nhân lực và yêu cầu đào tạo chuyển đổi.</li>
-            <li>Việc bố trí, điều chuyển hoặc luân chuyển nhân sự căn cứ tiêu chuẩn năng lực, yêu cầu vận hành và khả năng bảo đảm nhân sự tại từng vị trí.</li>
+            <li>Rà soát mức lương vị trí khởi điểm và cơ chế phát triển tiền lương đối với nhân sự vận hành, kết hợp đối sánh thị trường lao động, yêu cầu công việc và tương quan tiền lương nội bộ.</li>
+            <li>Nghiên cứu cơ chế phát triển tiền lương gắn với <strong>mức độ đáp ứng năng lực, khả năng vận hành độc lập và kết quả công việc</strong>, thay vì chỉ căn cứ vào thời gian công tác.</li>
+            <li>Trường hợp xác định cần điều chỉnh chính sách, Phòng Nhân sự xây dựng phương án cụ thể, đánh giá tác động đến quỹ lương, cơ cấu tiền lương và quyền lợi người lao động để trình cấp có thẩm quyền xem xét, quyết định.</li>
           </ul>
         </div>
 
-        <div class="dir-card navy">
+        <!-- 4 -->
+        <div class="dir-card green">
           <div class="dir-head">
-            <div class="dir-title"><span class="dir-num">5</span> Rà soát chính sách tiền lương &amp; đãi ngộ</div>
+            <div class="dir-title"><span class="dir-num" style="background:var(--ok-color);">4</span> Về đào tạo và phát triển năng lực</div>
           </div>
           <ul class="bullet-list">
-            <li>Tiếp tục đối sánh tiền lương, thu nhập theo nhóm công việc tương đồng, kết hợp yêu cầu chuyên môn, điều kiện làm việc và tương quan tiền lương nội bộ.</li>
-            <li>Nghiên cứu cơ chế phát triển tiền lương gắn với <strong>mức độ đáp ứng năng lực, khả năng vận hành độc lập và kết quả công việc</strong>.</li>
-            <li>Trường hợp xác định cần điều chỉnh chính sách, Phòng Nhân sự xây dựng phương án cụ thể, đánh giá tác động đến quỹ lương, cơ cấu tiền lương và quyền lợi người lao động để trình cấp có thẩm quyền xem xét, quyết định.</li>
+            <li>Tiếp tục hoàn thành các chương trình đào tạo Sơ cấp, Nâng cao và Chuyên sâu công nghệ theo yêu cầu từng nhóm vị trí; ưu tiên những trường hợp chưa hoàn thành yêu cầu đào tạo và các vị trí công nghệ trọng yếu.</li>
+            <li>Tăng cường đào tạo tại vị trí, hướng dẫn thực hành, kèm cặp và chuyển giao kinh nghiệm giữa nhân sự có kinh nghiệm với nhân sự mới, chú trọng giai đoạn đầu và các vị trí chuyên môn đặc thù.</li>
+            <li>Hoàn thiện tiêu chuẩn năng lực và phương pháp đánh giá sau đào tạo (kiến thức chuyên môn, kỹ năng thực hành, vận hành độc lập, xử lý tình huống và vận dụng thực tế).</li>
+            <li>Chú trọng phát triển lực lượng <strong>nhân sự nòng cốt, Tổ trưởng và Tổ phó</strong> về chuyên môn, tổ chức công việc và hướng dẫn nhân sự.</li>
+          </ul>
+        </div>
+
+        <!-- 5 -->
+        <div class="dir-card navy">
+          <div class="dir-head">
+            <div class="dir-title"><span class="dir-num">5</span> Về quản lý, sử dụng và phát triển nhân sự vận hành</div>
+          </div>
+          <ul class="bullet-list">
+            <li>Phối hợp với các nhà máy rà soát tiêu chuẩn năng lực, phương án bố trí và khả năng thay thế nhân sự tại các vị trí công nghệ trọng yếu như <strong>VD, Lọc bụi GCP, Khử S</strong> và các Tổ <strong>Thành phẩm phôi, Giao nhận bán thành phẩm</strong>.</li>
+            <li>Việc bố trí, điều chuyển hoặc luân chuyển nhân sự căn cứ yêu cầu công nghệ, mức độ đáp ứng năng lực, điều kiện bảo đảm vận hành an toàn, ổn định và nhu cầu tích lũy kinh nghiệm chuyên sâu.</li>
+            <li>Chú trọng duy trì lực lượng nhân sự có khả năng <strong>vận hành độc lập tại từng ca/kíp</strong>; xây dựng phương án đào tạo, kèm cặp và phát triển nhân sự dự phòng, bảo đảm tính ổn định, kế thừa và khả năng thay thế.</li>
           </ul>
         </div>
       </div>
 
       <!-- Implementation Mechanism Footer Box -->
       <div class="insight-box" style="margin-top:0;">
-        <strong>Cơ chế tổ chức thực hiện:</strong> Phòng Nhân sự phối hợp với NM.HRC1, NM.HRC2 và các đơn vị liên quan cụ thể hóa các định hướng trên thành kế hoạch thực hiện theo chức năng, nhiệm vụ và thẩm quyền được giao; xác định rõ nội dung ưu tiên, kết quả cần đạt và phương pháp theo dõi, đánh giá; định kỳ tổng hợp kết quả, khó khăn, vướng mắc và các vấn đề vượt thẩm quyền để báo cáo, đề xuất Ban Giám đốc Công ty xem xét.
+        <strong>Cơ chế tổ chức thực hiện:</strong> Phòng Nhân sự phối hợp với NM.HRC1, NM.HRC2 và các đơn vị liên quan cụ thể hóa các định hướng trên thành nội dung, kế hoạch thực hiện phù hợp; định kỳ tổng hợp kết quả, những khó khăn, vướng mắc và các vấn đề vượt thẩm quyền để báo cáo, đề xuất Ban Giám đốc Công ty xem xét.
       </div>
 
       <div class="stage-nav">
-        <button class="btn-stage" onclick="switchTab('sec5')">← Quay lại: Mục IV – Đào tạo &amp; Tương quan</button>
+        <button class="btn-stage" onclick="switchTab('sec4')">← Quay lại: Mục IV – Đào tạo &amp; Đối sánh</button>
         <button class="btn-stage primary" onclick="switchTab('overview')">Về đầu trang: Tổng quan ↑</button>
       </div>
     </div>
@@ -1202,28 +1217,48 @@
     Chart.defaults.font.size = 11.5;
     Chart.defaults.color = '#334155';
 
-    // Custom plugin for stacked column totals
-    const stackedTotalPlugin = {
-      id: 'stackedTotalPlugin',
+    // Custom plugin for stacked column totals + optional horizontal average line
+    const customOverlaysPlugin = {
+      id: 'customOverlaysPlugin',
       afterDatasetsDraw(chart) {
-        if (!chart.options.plugins?.stackedTotal) return;
-        const { ctx, data, scales: { x, y } } = chart;
-        ctx.save();
-        ctx.font = "700 12px 'Be Vietnam Pro', sans-serif";
-        ctx.fillStyle = '#002B5C';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        data.labels.forEach((_, i) => {
-          let sum = 0;
-          data.datasets.forEach((ds, idx) => {
-            if (chart.isDatasetVisible(idx)) sum += Number(ds.data[i] || 0);
+        const { ctx, data, scales: { x, y }, chartArea } = chart;
+        if (chart.options.plugins?.stackedTotal) {
+          ctx.save();
+          ctx.font = "700 12px 'Be Vietnam Pro', sans-serif";
+          ctx.fillStyle = '#002B5C';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          data.labels.forEach((_, i) => {
+            let sum = 0;
+            data.datasets.forEach((ds, idx) => {
+              if (chart.isDatasetVisible(idx)) sum += Number(ds.data[i] || 0);
+            });
+            if (sum > 0) ctx.fillText(sum, x.getPixelForValue(i), y.getPixelForValue(sum) - 5);
           });
-          if (sum > 0) ctx.fillText(sum, x.getPixelForValue(i), y.getPixelForValue(sum) - 5);
-        });
-        ctx.restore();
+          ctx.restore();
+        }
+        const avgCfg = chart.options.plugins?.avgLine;
+        if (avgCfg) {
+          const yPos = y.getPixelForValue(avgCfg.value);
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([6, 4]);
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#DC2626';
+          ctx.moveTo(chartArea.left, yPos);
+          ctx.lineTo(chartArea.right, yPos);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#DC2626';
+          ctx.font = "700 11.5px 'Be Vietnam Pro', sans-serif";
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(avgCfg.label, chartArea.right - 4, yPos - 5);
+          ctx.restore();
+        }
       }
     };
-    Chart.register(stackedTotalPlugin);
+    Chart.register(customOverlaysPlugin);
 
     // 1. Workshops (1.433)
     new Chart(document.getElementById('chartWorkshops'), {
@@ -1258,13 +1293,13 @@
           label: 'Số lượng (người)',
           data: [753, 230, 208, 114, 113, 15],
           backgroundColor: ['#94A3B8', '#F59E0B', '#002B5C', '#0056A6', '#38BDF8', '#CBD5E1'],
-          borderRadius: 5, barThickness: 22
+          borderRadius: 5, barThickness: 24
         }]
       },
       options: {
         indexAxis: 'y', responsive: true, maintainAspectRatio: false,
         scales: {
-          x: { beginAtZero: true, max: 930, grid: { color: '#E2E8F0' } },
+          x: { beginAtZero: true, max: 940, grid: { color: '#E2E8F0' } },
           y: { grid: { display: false } }
         },
         plugins: {
@@ -1280,30 +1315,41 @@
       }
     });
 
-    // 3. Majors (Horizontal Bar)
+    // 3. Majors - Updated 10 groups (TĐCM 2)
     new Chart(document.getElementById('chartMajors'), {
       type: 'bar',
       data: {
-        labels: ['Không có CN (LĐPT)', 'Cơ khí, hàn, ô tô', 'Lái xe, VH thiết bị', 'Điện, điện tử, TĐH', 'Ngành khác', 'CNTT', 'Luyện kim, đúc'],
+        labels: [
+          'Luyện thép, luyện kim',
+          'Vận hành cần, cầu trục',
+          'Đúc kim loại',
+          'Điện, điện tử, TĐH',
+          'Cơ khí, nhiệt, ô tô',
+          'Chưa có CN (LĐPT)',
+          'Máy xúc, công trình, lái xe',
+          'Công nghệ thông tin',
+          'Ngành khác',
+          'Cán, kéo KL; luyện cốc'
+        ],
         datasets: [{
           label: 'Số lượng',
-          data: [753, 193, 171, 150, 82, 48, 36],
-          backgroundColor: ['#94A3B8', '#0056A6', '#0082D6', '#38BDF8', '#CBD5E1', '#F59E0B', '#059669'],
-          borderRadius: 5, barThickness: 20
+          data: [521, 319, 253, 93, 69, 58, 49, 36, 28, 7],
+          backgroundColor: ['#002B5C', '#0056A6', '#0082D6', '#38BDF8', '#60A5FA', '#94A3B8', '#0EA5E9', '#F59E0B', '#CBD5E1', '#059669'],
+          borderRadius: 4, barThickness: 18
         }]
       },
       options: {
         indexAxis: 'y', responsive: true, maintainAspectRatio: false,
         scales: {
-          x: { beginAtZero: true, max: 940, grid: { color: '#E2E8F0' } },
-          y: { grid: { display: false } }
+          x: { beginAtZero: true, max: 660, grid: { color: '#E2E8F0' } },
+          y: { grid: { display: false }, ticks: { font: { size: 11 } } }
         },
         plugins: {
           legend: { display: false },
           datalabels: {
-            anchor: 'end', align: 'right', offset: 4, color: '#0F172A', font: { weight: '700', size: 10.8 },
+            anchor: 'end', align: 'right', offset: 4, color: '#0F172A', font: { weight: '700', size: 10.5 },
             formatter: (v, ctx) => {
-              const pcts = ['52,55%', '13,47%', '11,93%', '10,47%', '5,72%', '3,35%', '2,51%'];
+              const pcts = ['36,36%', '22,26%', '17,66%', '6,49%', '4,82%', '4,05%', '3,42%', '2,51%', '1,95%', '0,49%'];
               return `${v} (${pcts[ctx.dataIndex]})`;
             }
           }
@@ -1331,8 +1377,7 @@
             anchor: 'end', align: 'top', offset: 2, color: '#0F172A', font: { weight: '700', size: 10.5 },
             formatter: (v, ctx) => {
               const p = ['10,1%', '33,1%', '28,3%', '18,4%', '10,2%'];
-              return `${v}
-(${p[ctx.dataIndex]})`;
+              return v + '\n(' + p[ctx.dataIndex] + ')';
             }
           }
         }
@@ -1359,15 +1404,14 @@
             anchor: 'end', align: 'top', offset: 2, color: '#0F172A', font: { weight: '700', size: 10.5 },
             formatter: (v, ctx) => {
               const p = ['13,0%', '26,6%', '17,1%', '43,3%'];
-              return `${v}
-(${p[ctx.dataIndex]})`;
+              return v + '\n(' + p[ctx.dataIndex] + ')';
             }
           }
         }
       }
     });
 
-    // 6. Job Tenure by Workshop (Reconciled exact counts from report)
+    // 6. Job Tenure by Workshop
     new Chart(document.getElementById('chartJobTenure'), {
       type: 'bar',
       data: {
@@ -1415,20 +1459,20 @@
       }
     });
 
-    // 8. Salary Ratio HPDQ / Market QN 2026
+    // 8. Salary Ratio HPDQ / Market QN 2026 (Updated to TĐCM 2)
     new Chart(document.getElementById('chartSalaryRatio'), {
       type: 'bar',
       data: {
-        labels: ['LĐPT', 'SC/CNKT', 'Trung cấp', 'Cao đẳng', 'Đại học', 'Chung'],
+        labels: ['LĐPT (58)', 'SC/CNKT (1.151)', 'TC (17)', 'CĐ (34)', 'ĐH (173)', 'Chung (1.433)'],
         datasets: [
-          { label: 'Mốc khởi điểm (<01 năm)', data: [1.38, 1.08, 1.19, 1.08, 1.00, 1.24], backgroundColor: '#60A5FA', borderRadius: 4 },
-          { label: 'Mốc 01–02 năm', data: [1.67, 1.34, 1.36, 1.27, 1.26, 1.53], backgroundColor: '#002B5C', borderRadius: 4 }
+          { label: 'Mốc khởi điểm (<01 năm)', data: [1.33, 1.08, 1.14, 1.07, 1.00, 1.24], backgroundColor: '#60A5FA', borderRadius: 4 },
+          { label: 'Mốc 01–02 năm', data: [1.61, 1.27, 1.31, 1.15, 1.26, 1.53], backgroundColor: '#002B5C', borderRadius: 4 }
         ]
       },
       options: {
         responsive: true, maintainAspectRatio: false,
         scales: {
-          y: { beginAtZero: true, max: 2.0, title: { display: true, text: 'Số lần so với thị trường' }, grid: { color: '#E2E8F0' } },
+          y: { beginAtZero: true, max: 1.95, title: { display: true, text: 'Số lần so với thị trường' }, grid: { color: '#E2E8F0' } },
           x: { grid: { display: false } }
         },
         plugins: {
@@ -1438,15 +1482,41 @@
       }
     });
 
-    // 9. Turnover Rate Trend by Period & Workshop
+    // 9. NEW Monthly Turnover 2026 (186 cases, exact breakdown + BQ 16,9 line)
+    new Chart(document.getElementById('chartMonthly2026'), {
+      type: 'bar',
+      data: {
+        labels: ['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08', 'T09', 'T10', 'T11'],
+        datasets: [
+          { label: 'Lò thổi (81)', data: [1, 26, 19, 7, 4, 6, 9, 2, 3, 3, 1], backgroundColor: '#002B5C' },
+          { label: 'Tinh luyện (56)', data: [1, 7, 6, 9, 11, 2, 3, 5, 2, 6, 4], backgroundColor: '#0072BC' },
+          { label: 'Đúc phôi tấm (26)', data: [0, 6, 8, 4, 2, 4, 0, 1, 1, 0, 0], backgroundColor: '#38BDF8' },
+          { label: 'Đúc phôi vuông (23)', data: [0, 2, 3, 2, 0, 1, 3, 7, 1, 2, 2], backgroundColor: '#F59E0B' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, beginAtZero: true, max: 47, title: { display: true, text: 'Số trường hợp' }, grid: { color: '#E2E8F0' } }
+        },
+        plugins: {
+          stackedTotal: true,
+          avgLine: { value: 16.9, label: 'BQ 16,9 ca/tháng' },
+          legend: { position: 'top', labels: { usePointStyle: true } },
+          datalabels: { color: '#fff', font: { weight: '700', size: 10.5 }, formatter: v => v >= 5 ? v : '' }
+        }
+      }
+    });
+
+    // 10. Turnover Rate Trend by Period & Workshop (2025 vs 11T/2026 quy năm)
     new Chart(document.getElementById('chartTurnoverTrend'), {
       type: 'bar',
       data: {
         labels: ['Chung', 'Lò thổi', 'Tinh luyện', 'Đúc phôi tấm', 'Đúc phôi vuông'],
         datasets: [
-          { label: 'Năm 2025 (%)', data: [24.14, 21.33, 34.41, 35.90, 9.25], backgroundColor: '#DC2626', borderRadius: 4 },
-          { label: '11T/2026 quy năm (%)', data: [14.60, 15.31, 19.85, 14.26, 8.20], backgroundColor: '#F59E0B', borderRadius: 4 },
-          { label: '12T gần nhất (%)', data: [14.05, 14.73, 18.60, 15.08, 7.54], backgroundColor: '#0056A6', borderRadius: 4 }
+          { label: 'Năm 2025 (%)', data: [24.14, 21.33, 34.41, 35.90, 9.25], backgroundColor: '#DC2626', borderRadius: 5 },
+          { label: '11 tháng 2026 quy năm (%)', data: [14.60, 15.31, 19.85, 14.26, 8.20], backgroundColor: '#0056A6', borderRadius: 5 }
         ]
       },
       options: {
@@ -1458,14 +1528,14 @@
         plugins: {
           legend: { position: 'top', labels: { usePointStyle: true } },
           datalabels: {
-            anchor: 'end', align: 'top', offset: 1, color: '#0F172A', font: { weight: '700', size: 9.2 },
-            formatter: v => v.toFixed(1).replace('.', ',') + '%'
+            anchor: 'end', align: 'top', offset: 2, color: '#0F172A', font: { weight: '700', size: 10.5 },
+            formatter: v => v.toFixed(2).replace('.', ',') + '%'
           }
         }
       }
     });
 
-    // 10. Turnover Reasons (Horizontal Bar for 9 categories - super legible)
+    // 11. Turnover Reasons (Horizontal Bar for 9 categories)
     new Chart(document.getElementById('chartTurnoverReasons'), {
       type: 'bar',
       data: {
@@ -1488,7 +1558,7 @@
       },
       options: {
         indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-        scales: { x: { beginAtZero: true, max: 360, grid: { color: '#E2E8F0' } }, y: { grid: { display: false } } },
+        scales: { x: { beginAtZero: true, max: 365, grid: { color: '#E2E8F0' } }, y: { grid: { display: false } } },
         plugins: {
           legend: { display: false },
           datalabels: {
@@ -1502,7 +1572,7 @@
       }
     });
 
-    // 11. Training Rates by Workshop
+    // 12. Training Rates by Workshop
     new Chart(document.getElementById('chartTrainingRates'), {
       type: 'bar',
       data: {
@@ -1522,6 +1592,33 @@
           legend: { position: 'top', labels: { usePointStyle: true } },
           datalabels: {
             anchor: 'end', align: 'end', offset: 2, rotation: -60, color: '#0F172A', font: { weight: '700', size: 9.2 },
+            formatter: v => v.toFixed(1).replace('.', ',') + '%'
+          }
+        }
+      }
+    });
+
+    // 13. NEW Chart in Mục V: 12-Month Turnover Rate by Recruitment Age Group
+    new Chart(document.getElementById('chartAgeTurnoverRecruit'), {
+      type: 'bar',
+      data: {
+        labels: ['< 23 tuổi', '≤ 24 tuổi (chung)', '25 – 30 tuổi (Ưu tiên)', '> 30 tuổi (chung)', '> 35 tuổi'],
+        datasets: [{
+          data: [53.2, 47.4, 31.5, 42.1, 43.6],
+          backgroundColor: ['#DC2626', '#EF4444', '#059669', '#F59E0B', '#D97706'],
+          borderRadius: 5, barThickness: 32
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          y: { beginAtZero: true, max: 64, ticks: { callback: v => v + '%' }, grid: { color: '#E2E8F0' } },
+          x: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
+        },
+        plugins: {
+          legend: { display: false },
+          datalabels: {
+            anchor: 'end', align: 'top', offset: 2, color: '#0F172A', font: { weight: '800', size: 11 },
             formatter: v => v.toFixed(1).replace('.', ',') + '%'
           }
         }
