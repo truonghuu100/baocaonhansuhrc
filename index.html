@@ -78,7 +78,10 @@
       flex-wrap: wrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo { width:112px; height:64px; object-fit:contain; flex:0 0 auto; display:block; border-radius:5px; }
+    @media (max-width:960px) { .brand-logo { width:92px; height:56px; } }
+    @media (max-width:600px) { .brand-logo { width:76px; height:48px; } }
     .brand-badge {
       width: 38px; height: 38px; border-radius: 9px;
       background: linear-gradient(135deg, #0082D6, #0056A6);
@@ -340,10 +343,6 @@
       .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .card, .kpi-card, .dir-card, .quick-card { break-inside: avoid; box-shadow: none; }
     }
-  
-    .brand-logo { width:112px; height:64px; object-fit:contain; flex:0 0 auto; display:block; border-radius:5px; }
-    @media (max-width:960px) { .brand-logo { width:92px; height:56px; } }
-    @media (max-width:600px) { .brand-logo { width:76px; height:48px; } }
   </style>
 </head>
 <body>
@@ -512,9 +511,9 @@
         </div>
       </div>
 
-      <!-- Methodological Note (7 Methods) -->
+      <!-- Methodological Note (6 Methods) -->
       <div class="insight-box neutral" style="margin-top:0; margin-bottom:0;">
-        <strong>Phương pháp đánh giá (07 nhóm):</strong> (1) Thống kê, phân tầng, so sánh; (2) Đánh giá mức độ phù hợp yêu cầu công việc; (3) Phân tích biến động, <strong>Pareto</strong> và thời gian công tác; (4) Đối sánh tiền lương, thu nhập; (5) Đánh giá đào tạo &amp; hiệu quả áp dụng; (6) Tổng hợp đối chiếu xu hướng ngành thép &amp; <strong>kết quả tư vấn McKinsey</strong>; (7) Chọn lọc công cụ <strong>Ishikawa (xương cá), 5 Whys</strong> &amp; phân tích nguyên nhân gốc rễ. Trình độ, chuyên ngành và thâm niên <strong>không thay thế kết quả đánh giá năng lực thực tế</strong>; chỉ kết luận nguyên nhân khi có đủ căn cứ.
+        <strong>Phương pháp đánh giá (06 nhóm):</strong> (1) Phân tích thống kê, phân nhóm và so sánh; (2) Đánh giá nền tảng và yêu cầu phát triển năng lực; (3) Phân tích biến động và duy trì nhân sự; (4) Phân tích và đối sánh tiền lương, thu nhập; (5) Đánh giá đào tạo và phát triển nguồn nhân lực; (6) Phân tích tổng hợp và đề xuất giải pháp. Các chỉ tiêu về trình độ, chuyên ngành, thâm niên và kết quả đào tạo <strong>không thay thế việc đánh giá năng lực thực tế</strong>; chỉ kết luận nguyên nhân hoặc mức độ đáp ứng công việc khi có đủ căn cứ.
       </div>
 
       <div class="stage-nav" style="justify-content:flex-end;">
