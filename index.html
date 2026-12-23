@@ -151,10 +151,10 @@
       background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
       pointer-events: none;
     }
-    .hero h2 { font-size: 22.5px; font-weight: 800; line-height: 1.3; margin-bottom: 9px; max-width: 1050px; }
-    .hero p { font-size: 13.8px; color: #DBEAFE; max-width: 1050px; margin-bottom: 16px; }
+    .hero h2 { font-size: 22.5px; font-weight: 800; line-height: 1.3; margin-bottom: 10px; width: 100%; }
+    .hero p { font-size: 13.5px; color: #DBEAFE; width: 100%; text-align: justify; line-height: 1.65; margin-bottom: 16px; }
     .hero-bar {
-      display: flex; flex-wrap: wrap; gap: 20px; padding-top: 13px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; padding-top: 13px;
       border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 12.8px; color: #E0F2FE;
     }
     .hero-bar strong { color: #FFFFFF; }
@@ -225,7 +225,7 @@
 
     .pillar-header {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 6px; margin-bottom: 10px; flex-wrap: wrap;
+      gap: 6px; margin-bottom: 12px; flex-wrap: wrap;
     }
     .pillar-tag {
       font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;
@@ -518,6 +518,25 @@
       border-top: 1px solid rgba(255,255,255,0.2); padding-top: 12px;
     }
 
+    /* Unified Justify Alignment for All Explanatory / Narrative Blocks */
+    .insight-box,
+    .insight-box li,
+    .footnote,
+    .method-item,
+    .method-note,
+    .pillar-metrics li small,
+    .action-list li,
+    .action-card p,
+    .outcome-bar,
+    .timeline-card p,
+    .card p,
+    .proposal-banner p.lead,
+    .proposal-item span,
+    .proposal-foot {
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
     /* Footer */
     .report-footer {
       margin-top: 28px; padding-top: 18px; border-top: 2px solid var(--hp-border);
@@ -581,11 +600,11 @@
       <section class="hero">
         <h2>Báo cáo Đánh giá Thực trạng Đội ngũ Nhân sự Vận hành tại NM.HRC1 và NM.HRC2</h2>
         <p>
-          Đánh giá toàn diện đội ngũ nhân sự trực tiếp vận hành thiết bị và làm việc tại hiện trường thuộc các Tổ của 04 xưởng (<strong>Lò thổi, Tinh luyện, Đúc phôi tấm, Đúc phôi vuông</strong>) trên đầy đủ các phương diện: <strong>Cơ cấu &amp; Chuyên môn – Kinh nghiệm &amp; Tuổi nghề – Tiền lương &amp; Đối sánh thị trường – Biến động nhân sự – Đào tạo, Đáp ứng vị trí NCLK1–2 &amp; Lộ trình quản trị năm 2027</strong>.
+          Đánh giá toàn diện đội ngũ nhân sự trực tiếp vận hành thiết bị và làm việc tại hiện trường thuộc các Tổ của 04 xưởng (<strong>Lò thổi, Tinh luyện, Đúc phôi tấm, Đúc phôi vuông</strong>) trên đầy đủ <span style="white-space:nowrap;">các phương diện:</span> <strong>Cơ cấu &amp; Chuyên môn – Kinh nghiệm &amp; Tuổi nghề – Tiền lương &amp; Đối sánh thị trường – Biến động nhân sự – Đào tạo, Đáp ứng vị trí NCLK1–2 &amp; Lộ trình quản trị năm 2027</strong>.
         </p>
         <div class="hero-bar">
           <div><strong>Đang làm việc (30/11/2026):</strong> 1.433 người (HRC1: 1.003 • HRC2: 430)</div>
-          <div><strong>Nghỉ việc 11T/2026:</strong> 186 ca (giảm 40,76% so với cùng kỳ 2025; quy năm 14,60%)</div>
+          <div><strong>Nghỉ việc 11T/2026:</strong> 186 người (giảm 40,76% so với cùng kỳ 2025; quy năm 14,60%)</div>
           <div><strong>Đào tạo:</strong> 49.158 lượt đã ĐT • 23 đang ĐT • 213 lượt chờ/sẽ ĐT</div>
         </div>
       </section>
@@ -606,7 +625,7 @@
           </div>
           <div class="method-item">
             <strong>3. Lưu ý mốc thống kê</strong>
-            1.433 người đang làm việc tại thời điểm 30/11/2026; 562 ca nghỉ việc lũy kế 09/2024–11/2026. Tổng 1.995 là số hồ sơ thuộc hai nhóm thống kê, không phải quy mô tại một thời điểm hay mẫu số tính tỷ lệ nghỉ việc.
+            1.433 người đang làm việc tại thời điểm 30/11/2026; 562 người nghỉ việc lũy kế 09/2024–11/2026. Tổng 1.995 là số hồ sơ thuộc hai nhóm thống kê, không phải quy mô tại một thời điểm hay mẫu số tính tỷ lệ nghỉ việc.
           </div>
           <div class="method-note">
             <strong>Nguyên tắc đánh giá:</strong> Căn cứ dữ liệu hiện có, phân biệt rõ <em>kết quả thống kê, nhận định và kiến nghị</em>. Các chỉ tiêu trình độ, chuyên ngành, thâm niên và kết quả đào tạo <strong>không thay thế việc đánh giá năng lực thực tế</strong>; các kết luận về nguyên nhân hoặc mức độ đáp ứng công việc chỉ được đưa ra khi có đủ căn cứ.
@@ -621,7 +640,6 @@
             <span class="section-badge badge-overview">Tổng quan</span>
             <h3>Cấu trúc 02 Phân hệ Báo cáo &amp; Định hướng Quản trị năm 2027</h3>
           </div>
-          <div class="section-desc">Bấm vào từng thẻ để chuyển nhanh sang phân hệ chi tiết</div>
         </div>
 
         <div class="pillars-grid-2">
@@ -631,7 +649,6 @@
               <div class="pillar-header">
                 <span class="pillar-tag">Phần 1 • Thực trạng &amp; Kết quả</span>
               </div>
-              <div class="pillar-title">05 mảng thực trạng nhân sự &amp; tiến độ đào tạo (1.433 người)</div>
             </div>
             <ul class="pillar-metrics">
               <li>
@@ -646,13 +663,13 @@
               </li>
               <li>
                 <span>3. Tiền lương &amp; Đối sánh thị trường</span>
-                <strong>Từ lương 17,20 tr • Lương+Thưởng 19,27 tr (+19,79% NVSX+NVCĐ)</strong>
+                <strong>Tiền lương 17,20 tr (cao hơn 19,79% so với NVSX+NVCĐ) • Lương+Thưởng 19,27 tr</strong>
                 <small>Bình quân số học 04 xưởng; gấp ~1,78x thu nhập ước tính Quảng Ngãi (9,64 tr); đối sánh TĐCM 2 đạt 1,24–1,53 lần thị trường.</small>
               </li>
               <li>
                 <span>4. Biến động &amp; Công tác Đào tạo (2026–2027)</span>
                 <strong>Nghỉ việc 11T/2026 giảm 40,76% • NCLK đáp ứng 69,3%</strong>
-                <small>186 ca (quy năm 14,60%); 49.158 lượt đã ĐT (98 lượt NC chờ xét TN), 23 đang học Chuyên sâu &amp; 213 lượt kế hoạch (110 SC + 103 NC).</small>
+                <small>186 người (quy năm 14,60%); 49.158 lượt đã ĐT (98 lượt NC chờ xét TN), 23 đang học Chuyên sâu &amp; 213 lượt kế hoạch (110 SC + 103 NC).</small>
               </li>
             </ul>
           </div>
@@ -663,7 +680,6 @@
               <div class="pillar-header">
                 <span class="pillar-tag">Phần 2 • Định hướng &amp; Lộ trình 2027</span>
               </div>
-              <div class="pillar-title">Mục tiêu &amp; 06 Chỉ tiêu, 05 Nhiệm vụ, Lộ trình 2027 &amp; 03 Kiến nghị</div>
             </div>
             <ul class="pillar-metrics">
               <li>
@@ -714,7 +730,7 @@
                 <tr>
                   <td>2</td>
                   <td><strong>Nền tảng đào tạo đầu vào</strong></td>
-                  <td>Lao động phổ thông 52,55%; Đại học 14,52%; chuyển từ lĩnh vực khác 17,52%.</td>
+                  <td>Lao động phổ thông 753/1.433 người (52,55%); Đại học 208/1.433 người (14,52%); chuyển từ lĩnh vực khác 251/1.433 người (17,52%).</td>
                   <td>Chú trọng đào tạo công nghệ, kèm cặp và đánh giá năng lực thực tế.</td>
                 </tr>
                 <tr>
@@ -790,12 +806,12 @@
         <div class="kpi-card">
           <div class="kpi-label">4. Thu nhập BQ (L+T)</div>
           <div class="kpi-value">19,27 triệu</div>
-          <div class="kpi-note good">Từ lương: 17,20 tr (+19,79% NVSX+NVCĐ)</div>
+          <div class="kpi-note good">Tiền lương: 17,20 tr (cao hơn 19,79% so với NVSX+NVCĐ)</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">5. Nghỉ việc 11T/2026</div>
-          <div class="kpi-value">186 ca (14,60%)</div>
-          <div class="kpi-note good">Giảm 40,76% so với 11T/2025 (314 ca)</div>
+          <div class="kpi-value">186 người (14,60%)</div>
+          <div class="kpi-note good">Giảm 40,76% so với 11T/2025 (314 người)</div>
         </div>
       </div>
 
@@ -809,11 +825,11 @@
       <div class="grid-2">
         <div class="card">
           <div class="card-title">Cơ cấu nhân sự hiện tại theo Nhà máy và Xưởng (1.433 người)</div>
-          <div class="card-subtitle">Lò thổi lớn nhất (41,59%) • Tinh luyện (22,26%) • Đúc vuông (22,05%) • Đúc tấm (14,10%)</div>
+          <div class="card-subtitle">Lò thổi chiếm tỷ trọng cao nhất (41,59%) • Tinh luyện (22,26%) • Đúc vuông (22,05%) • Đúc tấm (14,10%)</div>
           <div class="chart-box"><canvas id="chartWorkshops"></canvas></div>
           <div class="insight-box">
             <ul>
-              <li><strong>Phân bổ quy mô:</strong> Hiện có <strong>1.433 người</strong> đang làm việc tại 30/11/2026 (NM.HRC1 chiếm <strong>69,99%</strong>; NM.HRC2 chiếm <strong>30,01%</strong>). Xưởng <strong>Lò thổi</strong> lớn nhất (<strong>41,59%</strong>), tiếp đến Tinh luyện (22,26%), Đúc phôi vuông (22,05%) và Đúc phôi tấm (14,10%); NM.HRC2 không có Xưởng Đúc phôi vuông.</li>
+              <li><strong>Phân bổ quy mô:</strong> Hiện có <strong>1.433 người</strong> đang làm việc tại 30/11/2026 (NM.HRC1 chiếm <strong>69,99%</strong>; NM.HRC2 chiếm <strong>30,01%</strong>). Xưởng <strong>Lò thổi</strong> chiếm tỷ trọng cao nhất (<strong>41,59%</strong>), tiếp đến Tinh luyện (22,26%), Đúc phôi vuông (22,05%) và Đúc phôi tấm (14,10%); NM.HRC2 không có Xưởng Đúc phôi vuông.</li>
               <li><strong>Đánh giá hợp lý cơ cấu:</strong> Sự khác biệt về quy mô giữa hai nhà máy và các xưởng gắn với phạm vi công việc; số lượng hiện tại cần tiếp tục đối chiếu với định biên và tổ chức ca/kíp để đánh giá mức độ hợp lý.</li>
             </ul>
           </div>
@@ -1146,16 +1162,16 @@
         <div class="domain-line"></div>
       </div>
 
-      <!-- Biểu đồ Nghỉ việc theo tháng 2026 (186 ca) -->
+      <!-- Biểu đồ Nghỉ việc theo tháng 2026 (186 người) -->
       <div class="card" style="margin-bottom:18px;">
         <div class="card-title">Số lượng Nhân sự Nghỉ việc theo Tháng năm 2026 (186 trường hợp — Giảm 40,76% so với cùng kỳ 2025)</div>
-        <div class="card-subtitle">Bình quân 16,9 trường hợp/tháng • Tháng 02–03: 77 ca (41,40%; riêng Lò thổi 45 ca) • Quý I: 79 → Quý II: 52 → Quý III: 37 → T10–11: 18</div>
+        <div class="card-subtitle">Bình quân 16,9 trường hợp/tháng • Tháng 02–03: 77 người (41,40%; riêng Lò thổi 45 người) • Quý I: 79 → Quý II: 52 → Quý III: 37 → T10–11: 18</div>
         <div class="chart-box tall"><canvas id="chartMonthly2026"></canvas></div>
         <div class="insight-box good">
           <ul>
-            <li><strong>Quy mô (01–11/2026):</strong> Ghi nhận <strong>186 trường hợp</strong> (BQ <strong>16,9 ca/tháng</strong>), giảm <strong>40,76%</strong> so với cùng kỳ 2025 (<strong>314 ca</strong>) — Lò thổi 81, Tinh luyện 56, Đúc phôi tấm 26, Đúc phôi vuông 23; cả giai đoạn 09/2024–11/2026 là <strong>562 ca</strong>.</li>
-            <li><strong>Diễn biến giảm theo kỳ:</strong> Tập trung vào T02–03/2026 với <strong>77 ca (41,40%)</strong>, riêng Lò thổi <strong>45 ca</strong>; giảm dần qua các kỳ (<strong>Quý I: 79 → Quý II: 52 → Quý III: 37 → T10–11: 18</strong>) — <em>diễn biến theo thời gian thống kê, chưa đủ căn cứ xác định yếu tố mùa vụ hoặc nguyên nhân nghỉ việc</em>.</li>
-            <li><strong>Biến động riêng theo đơn vị:</strong> Tinh luyện cao nhất tháng 05 (<strong>11 ca</strong>), Đúc phôi vuông cao nhất tháng 08 (<strong>07 ca</strong>); riêng <strong>NM.HRC2 từ T08 đến T11 chỉ phát sinh 05 ca</strong>.</li>
+            <li><strong>Quy mô (01–11/2026):</strong> Ghi nhận <strong>186 trường hợp</strong> (BQ <strong>16,9 người/tháng</strong>), giảm <strong>40,76%</strong> so với cùng kỳ 2025 (<strong>314 người</strong>) — Lò thổi 81, Tinh luyện 56, Đúc phôi tấm 26, Đúc phôi vuông 23; cả giai đoạn 09/2024–11/2026 là <strong>562 người</strong>.</li>
+            <li><strong>Diễn biến giảm theo kỳ:</strong> Tập trung vào T02–03/2026 với <strong>77 người (41,40%)</strong>, riêng Lò thổi <strong>45 người</strong>; giảm dần qua các kỳ (<strong>Quý I: 79 → Quý II: 52 → Quý III: 37 → T10–11: 18</strong>) — <em>diễn biến theo thời gian thống kê, chưa đủ căn cứ xác định yếu tố mùa vụ hoặc nguyên nhân nghỉ việc</em>.</li>
+            <li><strong>Biến động riêng theo đơn vị:</strong> Tinh luyện cao nhất tháng 05 (<strong>11 người</strong>), Đúc phôi vuông cao nhất tháng 08 (<strong>07 người</strong>); riêng <strong>NM.HRC2 từ T08 đến T11 chỉ phát sinh 05 người</strong>.</li>
           </ul>
         </div>
       </div>
@@ -1163,7 +1179,7 @@
       <div class="grid-2">
         <div class="card">
           <div class="card-title">Đối sánh Tỷ lệ nghỉ việc Năm 2025 vs 11 tháng 2026 quy năm (%)</div>
-          <div class="card-subtitle">Cả giai đoạn 09/2024 – 11/2026: 562 ca (HRC1: 356 • HRC2: 206) • Tỷ lệ chung quy năm giảm từ 24,14% xuống 14,60%</div>
+          <div class="card-subtitle">Cả giai đoạn 09/2024 – 11/2026: 562 người (HRC1: 356 • HRC2: 206) • Tỷ lệ chung quy năm giảm từ 24,14% xuống 14,60%</div>
           <div class="chart-box"><canvas id="chartTurnoverRates"></canvas></div>
           <div class="insight-box warn">
             <ul>
@@ -1180,7 +1196,7 @@
           <div class="stat-mini-grid" style="margin-top:12px;">
             <div class="stat-mini">
               <div class="lbl">Nghỉ khi thâm niên ≤ 01 năm</div>
-              <div class="val" style="color:var(--danger-color);">53,91% (303/562 ca)</div>
+              <div class="val" style="color:var(--danger-color);">53,91% (303/562 người)</div>
             </div>
             <div class="stat-mini">
               <div class="lbl">Nghỉ khi thâm niên ≤ 03 năm</div>
@@ -1191,15 +1207,15 @@
               <div class="val">1,53 năm • TV ~07 tháng</div>
             </div>
             <div class="stat-mini">
-              <div class="lbl">Nhóm "không phù hợp" (32 ca)</div>
+              <div class="lbl">Nhóm "không phù hợp" (32 người)</div>
               <div class="val" style="color:var(--doing-color);">Thâm niên BQ 0,34 năm</div>
             </div>
           </div>
           <div class="insight-box warn" style="margin-top:0;">
             <ul>
-              <li><strong>Cơ cấu &amp; phân định kỷ luật:</strong> 03 nhóm đầu (Gia đình/cá nhân <strong>50,53%</strong>, Tự ý nghỉ không phép <strong>24,20%</strong>, Sức khỏe <strong>7,47%</strong>) chiếm <strong>82,21%</strong>. Trong đó có <strong>136 ca</strong> tự ý nghỉ không phép và <strong>16 ca</strong> vi phạm kỷ luật — việc xác định sa thải phải căn cứ hình thức chấm dứt HĐLĐ trong hồ sơ, <strong>không đồng nhất</strong> tự ý nghỉ việc với kỷ luật sa thải.</li>
+              <li><strong>Cơ cấu &amp; phân định kỷ luật:</strong> 03 nhóm đầu (Gia đình/cá nhân <strong>50,53%</strong>, Tự ý nghỉ không phép <strong>24,20%</strong>, Sức khỏe <strong>7,47%</strong>) chiếm <strong>82,21%</strong>. Trong đó có <strong>136 người</strong> tự ý nghỉ không phép và <strong>16 người</strong> vi phạm kỷ luật — việc xác định sa thải phải căn cứ hình thức chấm dứt HĐLĐ trong hồ sơ, <strong>không đồng nhất</strong> tự ý nghỉ việc với kỷ luật sa thải.</li>
               <li><strong>Xác minh nguyên nhân thực chất:</strong> Lý do chủ yếu lấy từ khai báo/hồ sơ (nhóm gia đình/cá nhân phạm vi rộng; tự ý nghỉ chỉ phản ánh tình trạng ghi nhận, không đồng nhất với nguyên nhân). Cần hoàn thiện thu thập, phân loại, xác minh thông tin, kết hợp đối chiếu theo thời gian công tác, vị trí và nguồn tuyển trước khi xác định yếu tố can thiệp.</li>
-              <li><strong>Gắn với thời gian công tác:</strong> Nghỉ việc tập trung giai đoạn đầu (<strong>53,91%</strong> ≤01 năm, <strong>20,46%</strong> trong thử việc, trung vị vị trí ~07 tháng; nhóm "không phù hợp" thâm niên BQ <strong>0,34 năm</strong>). Lưu ý đây là tỷ trọng trong 562 ca nghỉ — cần thiết lập theo dõi tỷ lệ duy trì theo từng đợt tuyển tại các mốc <strong>3, 6 và 12 tháng</strong>.</li>
+              <li><strong>Gắn với thời gian công tác:</strong> Nghỉ việc tập trung giai đoạn đầu (<strong>53,91%</strong> ≤01 năm, <strong>20,46%</strong> trong thử việc, trung vị vị trí ~07 tháng; nhóm "không phù hợp" thâm niên BQ <strong>0,34 năm</strong>). Lưu ý đây là tỷ trọng trong 562 người nghỉ — cần thiết lập theo dõi tỷ lệ duy trì theo từng đợt tuyển tại các mốc <strong>3, 6 và 12 tháng</strong>.</li>
             </ul>
           </div>
         </div>
@@ -1823,7 +1839,7 @@
 
     <!-- Footer -->
     <div class="report-footer">
-      <div><strong>Công ty Cổ phần Thép Hòa Phát Dung Quất</strong> • Phòng Nhân sự</div>
+      <div><strong>Công ty Cổ phần Thép Hòa Phát Dung Quất</strong> • Phòng Nhân sự • Lưu: E-office</div>
       <div>Báo cáo đánh giá thực trạng đội ngũ nhân sự vận hành tại NM.HRC1 và NM.HRC2</div>
     </div>
 
@@ -2183,7 +2199,7 @@
         },
         plugins: {
           stackedTotal: true,
-          refLine: { value: 16.9, label: 'BQ 16,9 ca/tháng', color: '#DC2626' },
+          refLine: { value: 16.9, label: 'BQ 16,9 người/tháng', color: '#DC2626' },
           legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11.2 } } },
           datalabels: {
             color: '#FFFFFF',
