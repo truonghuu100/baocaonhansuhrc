@@ -547,6 +547,71 @@
       .b11-wrap thead th, .b11-wrap tbody td { padding: 3px 4px; }
     }
 
+
+    .donut-title {
+      font-size: 12.2px;
+      font-weight: 800;
+      color: var(--hp-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.25px;
+      text-align: center;
+      margin-bottom: 6px;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.25;
+    }
+    .b62-wrap table { font-size: 12.3px; }
+    .b62-wrap tbody td { padding: 6.5px 9px; }
+    .b62-wrap tr.b62-group td {
+      background: #FFF1F2 !important;
+      color: #9F1239;
+      font-weight: 800;
+      border-top: 1.5px solid #FECDD3;
+    }
+    .b62-wrap tr.b62-group.g-amber td {
+      background: #FFFBEB !important;
+      color: #92400E;
+      border-top: 1.5px solid #FDE68A;
+    }
+    .reason-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 10px 0 14px;
+    }
+    .reason-pill {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 12.6px;
+      line-height: 1.5;
+      text-align: justify;
+      border: 1px solid var(--hp-border);
+    }
+    .reason-pill.p-rose { background: var(--rose-bg); border-color: var(--rose-border); border-left: 4px solid var(--rose-color); color: #881337; }
+    .reason-pill.p-amber { background: var(--warn-bg); border-color: var(--warn-border); border-left: 4px solid var(--warn-color); color: #78350F; }
+    .reason-pill-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+    .donut-subnote {
+      font-size: 11.2px;
+      color: var(--text-light);
+      text-align: center;
+      margin-top: 4px;
+    }
+    @media (max-width: 760px) {
+      .reason-pills { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -633,7 +698,7 @@
         <span class="ov-go">Xem Phần II &rarr;</span>
       </div>
       <div class="ov-card s3" onclick="switchTab('muc-3')">
-        <div><span class="ov-badge">Phần III</span><h3>Đánh giá Kết quả &amp; Hiệu quả (2017–2026)</h3><p>967 lượt tham gia, 878 lượt tốt nghiệp (90,80%), 795 lượt còn làm; xếp loại 06 khóa; duy trì 90,4%, đúng chuyên ngành 74,3%; đáp ứng theo 09 nhà máy (91,7%), cấp ĐVTC và từng xưởng/bộ phận; chi phí 2017–2026.</p></div>
+        <div><span class="ov-badge">Phần III</span><h3>Đánh giá Kết quả &amp; Hiệu quả (2017–2026)</h3><p>967 lượt tham gia, 878 lượt tốt nghiệp (90,80%), 795 lượt còn làm; xếp loại 06 khóa; phân tích nguyên nhân 89 lượt không tốt nghiệp (Bảng 6.2, Biểu đồ 4.2); duy trì 90,4%, đúng chuyên ngành 74,3%; đáp ứng theo 09 nhà máy (91,7%), cấp ĐVTC và từng xưởng/bộ phận; chi phí 2017–2026.</p></div>
         <span class="ov-go">Xem Phần III &rarr;</span>
       </div>
       <div class="ov-card s4" onclick="switchTab('muc-4')">
@@ -986,46 +1051,29 @@
       </div>
     </div>
 
-    <!-- 2.3 Chuyên ngành + 2.5 Không tốt nghiệp -->
-    <div class="grid-2">
-      <div class="card">
-        <div>
-          <div class="card-title">2.3. Biểu đồ 3. Cơ cấu xếp loại tốt nghiệp theo chuyên ngành (06 khóa – 878 lượt)</div>
-          <div class="card-subtitle">Chuyên ngành Gang thép gồm chương trình chuyên ngành Luyện thép và Luyện gang</div>
-          <div class="spec-grid" style="grid-template-columns: repeat(3, 1fr);">
-            <div class="spec-box"><div class="spec-name">Gang thép (419 lượt)</div><div class="spec-metric" style="color:var(--done-color);">38,42%</div><div class="spec-desc"><strong>Giỏi</strong> cao nhất • Khá <strong>55,85%</strong><br>XS: 1,19% &bull; TBK: <strong>4,53%</strong></div></div>
-            <div class="spec-box"><div class="spec-name">Cán thép (292 lượt)</div><div class="spec-metric">53,42%</div><div class="spec-desc">Chủ yếu <strong>Khá</strong> • Giỏi <strong>25,68%</strong><br>XS: 0,68% &bull; TBK: <strong>20,21%</strong></div></div>
-            <div class="spec-box"><div class="spec-name">Đúc thép (167 lượt)</div><div class="spec-metric" style="color:var(--warn-color);">24,55%</div><div class="spec-desc"><strong>TBK</strong> cao nhất • Khá <strong>70,66%</strong><br>XS: 0% &bull; Giỏi: <strong>4,79%</strong></div></div>
-          </div>
-        </div>
-        <div class="insight-box">
-          <strong>2.3.2. Nhận xét chung về xếp loại:</strong>
-          <ul style="margin-top:4px;">
-            <li><strong>a)</strong> Gang thép có tỷ lệ Giỏi cao nhất (38,42%) và Trung bình khá thấp nhất (4,53%); Đúc thép tập trung chủ yếu ở mức Khá (70,66%) nhưng có tỷ lệ Trung bình khá cao nhất (24,55%); Cán thép phân bố rộng hơn (53,42% Khá, 25,68% Giỏi và 20,21% Trung bình khá).</li>
-            <li><strong>b)</strong> Sự khác biệt này phản ánh kết quả học tập theo từng chuyên ngành, chưa đủ căn cứ xác định nguyên nhân hoặc kết luận về năng lực thực tế. Khi xây dựng khóa 2027–2028, cần rà soát nội dung, thời lượng và phương pháp kiểm tra, đánh giá của từng chuyên ngành.</li>
-          </ul>
-        </div>
+    <!-- 2.3 Chuyên ngành (Full Width, đúng thứ tự 2.3 → 2.4 → 2.5) -->
+    <div class="card full">
+      <div class="card-title">2.3. Biểu đồ 3. Cơ cấu xếp loại tốt nghiệp theo chuyên ngành (06 khóa – 878 lượt)</div>
+      <div class="card-subtitle">Chuyên ngành Gang thép gồm chương trình chuyên ngành Luyện thép và Luyện gang</div>
+      <div class="spec-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="spec-box"><div class="spec-name">Gang thép (419 lượt)</div><div class="spec-metric" style="color:var(--done-color);">38,42%</div><div class="spec-desc"><strong>Giỏi</strong> cao nhất • Khá <strong>55,85%</strong><br>XS: 1,19% &bull; TBK: <strong>4,53%</strong></div></div>
+        <div class="spec-box"><div class="spec-name">Cán thép (292 lượt)</div><div class="spec-metric">53,42%</div><div class="spec-desc">Chủ yếu <strong>Khá</strong> • Giỏi <strong>25,68%</strong><br>XS: 0,68% &bull; TBK: <strong>20,21%</strong></div></div>
+        <div class="spec-box"><div class="spec-name">Đúc thép (167 lượt)</div><div class="spec-metric" style="color:var(--warn-color);">24,55%</div><div class="spec-desc"><strong>TBK</strong> cao nhất • Khá <strong>70,66%</strong><br>XS: 0% &bull; Giỏi: <strong>4,79%</strong></div></div>
       </div>
-
-      <div class="card">
-        <div>
-          <div class="card-title">2.5. Tình hình không tốt nghiệp và các yếu tố liên quan</div>
-          <div class="card-subtitle">89/967 lượt không tốt nghiệp (9,20%) • Tập trung ở khóa 12/2024 (37 lượt) và khóa 2023 (26 lượt)</div>
-          <div class="insight-box rose" style="margin-top:0;">
-            <ul>
-              <li><strong>2.5.1. Tình hình không tốt nghiệp:</strong> Có 89/967 lượt học viên không tốt nghiệp (9,20%), tập trung nhiều nhất tại khóa tháng 12/2024 (37 lượt) và khóa năm 2023 (26 lượt). Phòng Nhân sự sẽ phối hợp với đơn vị đào tạo và các nhà máy phân loại nguyên nhân (chuyên cần, kết quả kiểm tra, thực tập, điều kiện học ngoài giờ) để xác định yếu tố ảnh hưởng chính và đề xuất giải pháp cho khóa sau.</li>
-              <li><strong>2.5.2. Những vấn đề cần xem xét và cải thiện:</strong> (a) Rà soát điều kiện đầu vào, mức độ phù hợp giữa chuyên ngành đào tạo với trình độ và yêu cầu công việc; (b) Đánh giá chuyên cần, kết quả kiểm tra và thực tập sản xuất; (c) Xem xét sự phù hợp của lịch học ngoài giờ với chế độ làm việc ca/kíp; (d) Tăng cường theo dõi kết quả học tập trong quá trình đào tạo để kịp thời hỗ trợ các trường hợp có nguy cơ không hoàn thành.</li>
-            </ul>
-          </div>
-        </div>
+      <div class="insight-box">
+        <strong>2.3.2. Nhận xét chung về xếp loại:</strong>
+        <ul style="margin-top:4px;">
+          <li><strong>a)</strong> Gang thép có tỷ lệ Giỏi cao nhất (38,42%) và Trung bình khá thấp nhất (4,53%); Đúc thép tập trung chủ yếu ở mức Khá (70,66%) nhưng có tỷ lệ Trung bình khá cao nhất (24,55%); Cán thép phân bố rộng hơn (53,42% Khá, 25,68% Giỏi và 20,21% Trung bình khá).</li>
+          <li><strong>b)</strong> Sự khác biệt này phản ánh kết quả học tập theo từng chuyên ngành, chưa đủ căn cứ xác định nguyên nhân hoặc kết luận về năng lực thực tế. Khi xây dựng khóa 2027–2028, cần rà soát nội dung, thời lượng và phương pháp kiểm tra, đánh giá của từng chuyên ngành.</li>
+        </ul>
       </div>
     </div>
 
-    <!-- 2.4 Bảng 6 & Biểu đồ 4 theo đơn vị -->
+    <!-- 2.4 Bảng 6.1 & Biểu đồ 4.1 theo đơn vị -->
     <div class="grid-2">
       <div class="card">
         <div>
-          <div class="card-title">2.4. Bảng 6. Kết quả tham gia và tốt nghiệp theo đơn vị</div>
+          <div class="card-title">2.4. Bảng 6.1. Kết quả tham gia và tốt nghiệp theo đơn vị</div>
           <div class="card-subtitle">Đơn vị tính: Lượt học viên • Cập nhật chi tiết tình trạng Còn làm việc / Đã nghỉ việc / Không TN</div>
           <div class="table-wrap">
             <table>
@@ -1050,7 +1098,7 @@
 
       <div class="card">
         <div>
-          <div class="card-title">Biểu đồ 4. Kết quả đào tạo và tình trạng làm việc sau tốt nghiệp theo đơn vị</div>
+          <div class="card-title">Biểu đồ 4.1. Kết quả đào tạo và tình trạng làm việc sau tốt nghiệp theo đơn vị</div>
           <div class="card-subtitle">Tỷ lệ chung: 90,80% • NM.HRC 1 &amp; NM.HRC 2 chiếm 56,77% tổng lượt tham gia</div>
           <div id="chart4-container"></div>
         </div>
@@ -1058,8 +1106,97 @@
           <ul>
             <li><strong>a) Về quy mô tham gia đào tạo:</strong> Tập trung chủ yếu tại NM.HRC1 (293 lượt) và NM.HRC2 (256 lượt), tổng cộng 549 lượt, chiếm 56,77% tổng số lượt tham gia của 06 khóa.</li>
             <li><strong>b) Về kết quả hoàn thành chương trình:</strong> NM.HRC1 đạt 89,76% và NM.HRC2 đạt 83,20% (thấp hơn tỷ lệ chung 90,80%; hai nhà máy có tổng cộng 73 lượt không tốt nghiệp). RAY đạt 70,00% nhưng quy mô chỉ có 10 lượt tham gia (do nhu cầu xác định tại thời điểm ban đầu dự án, hiện đang phối hợp tiếp tục xác lập nhu cầu cho khóa tiếp theo).</li>
+            <li>Phân tích dữ liệu <strong>89 lượt không hoàn thành</strong> cho thấy nguyên nhân chủ yếu đến từ biến động nhân sự nghỉ việc trong thời gian đào tạo (<strong>65 lượt, chiếm 73,03%</strong>), tập trung chủ yếu tại NM.HRC1 và NM.HRC2 do quy mô nhân sự trẻ, mới tiếp nhận cao; phần còn lại là xin thôi học vì lý do gia đình, sức khỏe nhưng vẫn tiếp tục làm việc (<strong>24 lượt, chiếm 26,97%</strong>). Do đó, đối với khóa 2027–2028, các đơn vị cần siết chặt tiêu chí lựa chọn đầu vào về thâm niên, mức độ ổn định công tác và cam kết đào tạo, đặc biệt tại các nhà máy cử học viên với số lượng lớn.</li>
           </ul>
         </div>
+      </div>
+    </div>
+
+    <!-- 2.5 MỚI BỔ SUNG: Tình hình không tốt nghiệp, Bảng 6.2 & Biểu đồ 4.2 -->
+    <div class="card full" style="border-top:4px solid var(--rose-color);">
+      <div class="card-title">2.5. Tình hình không tốt nghiệp và các yếu tố liên quan</div>
+      <div class="card-subtitle">89/967 lượt không tốt nghiệp (9,20%) • Tập trung ở khóa 2023 (26 lượt) và khóa 12/2024 (37 lượt) • 100% dừng tham gia giữa chừng, không phát sinh trường hợp học đầy đủ nhưng không đạt chuyên môn</div>
+
+      <p style="font-size:13px; margin-bottom:6px;">
+        <strong>2.5.1. Tình hình không tốt nghiệp:</strong> Trong tổng số 967 lượt học viên tham gia 06 khóa đào tạo, có <strong>89 lượt không tốt nghiệp (chiếm 9,20%)</strong>, tập trung chủ yếu tại khóa 2023 (26 lượt) và khóa 12/2024 (37 lượt). Kết quả rà soát chi tiết toàn bộ 89 trường hợp cho thấy không phát sinh trường hợp theo học đầy đủ nhưng không đạt yêu cầu chuyên môn, mà toàn bộ đều xuất phát từ việc dừng tham gia giữa chừng theo 02 nhóm đối tượng chính:
+      </p>
+
+      <div class="reason-pills">
+        <div class="reason-pill p-rose">
+          <strong>Nhóm I – Nghỉ việc trong thời gian đào tạo (65 lượt; 73,03%):</strong><br>
+          Đây là nhóm chiếm tỷ trọng lớn nhất, chủ yếu do việc gia đình, cá nhân (36 lượt; 40,45%); chấm dứt thử việc, công việc không phù hợp hoặc thay đổi định hướng nghề nghiệp (10 lượt; 11,24%); lý do sức khỏe (07 lượt; 7,87%); thực hiện nghĩa vụ quân sự (06 lượt; 6,74%) và sa thải do tự ý nghỉ quá số ngày quy định (06 lượt; 6,74%).
+        </div>
+        <div class="reason-pill p-amber">
+          <strong>Nhóm II – Thôi tham gia đào tạo nhưng còn làm việc (24 lượt; 26,97%):</strong><br>
+          Chủ yếu phát sinh do hoàn cảnh gia đình cần chăm sóc người thân (14 lượt; 15,73%), lý do sức khỏe cá nhân (03 lượt; 3,37%), áp lực công việc hiện trường (01 lượt; 1,12%) và các lý do cá nhân khác (06 lượt; 6,74%).<br>
+          <span class="reason-pill-badge">✓ 17/24 lượt (70,8%) đã/sẽ học lại: 08 khóa 12/2024 &bull; 06 khóa 2025 &bull; 03 ĐK khóa 2027</span>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:0; align-items:stretch;">
+        <div style="display:flex; flex-direction:column;">
+          <div style="font-size:13.5px; font-weight:800; color:var(--hp-navy); margin-bottom:2px;">Bảng 6.2. Thống kê các nguyên nhân dẫn đến không hoàn thành đào tạo</div>
+          <div style="font-size:11.8px; color:var(--text-light); margin-bottom:6px;">Đơn vị tính: Lượt học viên (tỷ trọng tính trên tổng 89 lượt không tốt nghiệp)</div>
+          <div class="table-wrap b62-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:28%;">Nhóm đối tượng</th>
+                  <th>Lý do cụ thể</th>
+                  <th style="width:12%;">Số lượt</th>
+                  <th style="width:15%;">Tỷ trọng (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="b62-group">
+                  <td>I. Nghỉ việc trong thời gian đào tạo</td>
+                  <td>Tổng</td>
+                  <td class="num">65</td>
+                  <td class="num">73,03%</td>
+                </tr>
+                <tr><td></td><td>Việc gia đình, việc cá nhân</td><td class="num">36</td><td class="num">40,45%</td></tr>
+                <tr><td></td><td>Chấm dứt thử việc/công việc không phù hợp/chuyển hướng</td><td class="num">10</td><td class="num">11,24%</td></tr>
+                <tr><td></td><td>Lý do sức khỏe/điều trị bệnh</td><td class="num">07</td><td class="num">7,87%</td></tr>
+                <tr><td></td><td>Thực hiện nghĩa vụ quân sự</td><td class="num">06</td><td class="num">6,74%</td></tr>
+                <tr><td></td><td>Sa thải (nghỉ quá số ngày quy định)</td><td class="num">06</td><td class="num">6,74%</td></tr>
+                <tr class="b62-group g-amber">
+                  <td>II. Thôi tham gia đào tạo – còn làm việc</td>
+                  <td>Tổng</td>
+                  <td class="num">24</td>
+                  <td class="num">26,97%</td>
+                </tr>
+                <tr><td></td><td>Việc gia đình, hoàn cảnh cá nhân (chăm sóc người thân...)</td><td class="num">14</td><td class="num">15,73%</td></tr>
+                <tr><td></td><td>Lý do sức khỏe cá nhân</td><td class="num">03</td><td class="num">3,37%</td></tr>
+                <tr><td></td><td>Áp lực công việc hiện trường (Dự án Ray)</td><td class="num">01</td><td class="num">1,12%</td></tr>
+                <tr><td></td><td>Lý do khác</td><td class="num">06</td><td class="num">6,74%</td></tr>
+                <tr class="row-total">
+                  <td colspan="2" class="center">Tổng cộng</td>
+                  <td class="num">89</td>
+                  <td class="num">100%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; justify-content:space-between; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:14px 16px;">
+          <div>
+            <div style="font-size:13.5px; font-weight:800; color:var(--hp-navy); margin-bottom:2px;">Biểu đồ 4.2. Cơ cấu nguyên nhân không tốt nghiệp theo nhóm đối tượng</div>
+            <div style="font-size:11.8px; color:var(--text-light); margin-bottom:8px;">Tỷ trọng % trong từng nhóm đối tượng (di chuột để xem chi tiết số lượt và % trên tổng 89 lượt)</div>
+            <div id="chart42-container"></div>
+          </div>
+          <div class="donut-subnote">Bên trái: Nhóm thôi đào tạo nhưng còn làm việc (24/89 lượt) &bull; Bên phải: Nhóm nghỉ việc trong thời gian đào tạo (65/89 lượt)</div>
+        </div>
+      </div>
+
+      <div class="insight-box rose" style="margin-top:14px;">
+        <strong>2.5.2. Những vấn đề cần xem xét và cải thiện:</strong>
+        <ul style="margin-top:4px;">
+          <li><strong>a) Điều kiện và đối tượng đào tạo:</strong> Đối chiếu trình độ đầu vào, chuyên ngành đăng ký với yêu cầu công việc và khả năng tham gia chương trình của học viên.</li>
+          <li><strong>b) Tổ chức lịch học:</strong> Rà soát sự phù hợp giữa lịch đào tạo ngoài giờ, chế độ làm việc theo ca/kíp và điều kiện tham gia của học viên.</li>
+          <li><strong>c) Quản lý quá trình học tập:</strong> Tăng cường phối hợp giữa Phòng Nhân sự, đơn vị đào tạo và đơn vị sử dụng nhân sự trong theo dõi chuyên cần, kết quả kiểm tra và thực tập sản xuất.</li>
+          <li><strong>d) Hỗ trợ học viên trong quá trình đào tạo:</strong> Kịp thời phát hiện các trường hợp có nguy cơ không hoàn thành chương trình để có biện pháp hỗ trợ phù hợp theo quy định.</li>
+        </ul>
       </div>
     </div>
 
@@ -1921,6 +2058,54 @@
     out += `<text x="${cx}" y="${cy + 15}" text-anchor="middle" font-size="11.5" fill="#475569">${centerBot}</text>`;
     return out;
   }
+
+
+  // BIỂU ĐỒ 4.2: Cơ cấu nguyên nhân không tốt nghiệp theo nhóm đối tượng (Dual Donut: 24 lượt & 65 lượt)
+  (function renderChart42() {
+    const leftSvg = `<svg class="donut-svg" viewBox="0 0 180 170">` +
+      donutSVG(90, 85, 62, 24, [
+        { pct: 58.33, color: '#2563eb', tip: '<strong>Việc gia đình, hoàn cảnh cá nhân</strong><br>14 lượt (58,33% nhóm • 15,73% tổng 89)' },
+        { pct: 25.00, color: '#64748b', tip: '<strong>Lý do khác</strong><br>06 lượt (25,00% nhóm • 6,74% tổng 89)' },
+        { pct: 12.50, color: '#f59e0b', tip: '<strong>Lý do sức khỏe cá nhân</strong><br>03 lượt (12,50% nhóm • 3,37% tổng 89)' },
+        { pct: 4.17,  color: '#10b981', tip: '<strong>Áp lực công việc hiện trường (Dự án Ray)</strong><br>01 lượt (4,17% nhóm • 1,12% tổng 89)' }
+      ], '24', 'Lượt') + `</svg>`;
+
+    const rightSvg = `<svg class="donut-svg" viewBox="0 0 180 170">` +
+      donutSVG(90, 85, 62, 24, [
+        { pct: 55.38, color: '#e11d48', tip: '<strong>Việc gia đình, việc cá nhân</strong><br>36 lượt (55,38% nhóm • 40,45% tổng 89)' },
+        { pct: 15.38, color: '#f97316', tip: '<strong>Chấm dứt thử việc / không phù hợp / chuyển hướng</strong><br>10 lượt (15,38% nhóm • 11,24% tổng 89)' },
+        { pct: 10.77, color: '#f59e0b', tip: '<strong>Lý do sức khỏe / điều trị bệnh</strong><br>07 lượt (10,77% nhóm • 7,87% tổng 89)' },
+        { pct: 9.23,  color: '#4f46e5', tip: '<strong>Thực hiện nghĩa vụ quân sự</strong><br>06 lượt (9,23% nhóm • 6,74% tổng 89)' },
+        { pct: 9.24,  color: '#334155', tip: '<strong>Sa thải (nghỉ quá số ngày quy định)</strong><br>06 lượt (9,23% nhóm • 6,74% tổng 89)' }
+      ], '65', 'Lượt') + `</svg>`;
+
+    const markup = `
+      <div class="donut-pair">
+        <div class="donut-item">
+          <div class="donut-title">Thôi đào tạo –<br>Còn làm việc</div>
+          ${leftSvg}
+          <div class="donut-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#2563eb;"></span>Việc gia đình: 14 (58,33%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#64748b;"></span>Lý do khác: 06 (25,00%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span>Sức khỏe: 03 (12,50%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>CV hiện trường: 01 (4,17%)</span>
+          </div>
+        </div>
+        <div class="donut-item">
+          <div class="donut-title">Nghỉ việc trong<br>thời gian đào tạo</div>
+          ${rightSvg}
+          <div class="donut-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#e11d48;"></span>Việc gia đình: 36 (55,38%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f97316;"></span>Chấm dứt TV/khác: 10 (15,38%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span>Sức khỏe: 07 (10,77%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#4f46e5;"></span>Nghĩa vụ QS: 06 (9,23%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#334155;"></span>Sa thải: 06 (9,23%)</span>
+          </div>
+        </div>
+      </div>`;
+    const el = document.getElementById('chart42-container');
+    if (el) { el.innerHTML = markup; bindTips(el); }
+  })();
 
   // BIỂU ĐỒ 5: Dual Donut (855 Học viên tốt nghiệp & 795 Lượt bố trí) kèm ô chú thích màu sắc
   (function renderChart5() {
