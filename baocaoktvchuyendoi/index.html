@@ -485,6 +485,33 @@
       .fab-group { display: none !important; }
     }
 
+
+    .plant-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .pf-btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11.8px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--hp-border);
+      background: #FFFFFF;
+      color: var(--hp-navy);
+      transition: all 0.16s ease;
+    }
+    .pf-btn:hover { border-color: var(--hp-blue); background: var(--hp-light); }
+    .pf-btn.active { background: var(--hp-navy); color: #FFFFFF; border-color: var(--hp-navy); }
+    .b11-scroll { max-height: 520px; overflow-y: auto; }
+    .b11-scroll thead th { position: sticky; top: 0; z-index: 2; }
+    tr.b11-parent td { background: #EBF4FF !important; font-weight: 800; color: var(--hp-navy); }
+    tr.b11-child.hidden-row { display: none; }
+    tr.b11-parent.hidden-row { display: none; }
+
   </style>
 </head>
 <body>
@@ -505,7 +532,7 @@
       <span class="nrt-main">BÁO CÁO</span>
       <span class="nrt-line2">V/v đánh giá kết quả triển khai Chương trình đào tạo</span>
       <span class="nrt-line3">“Bồi dưỡng, nâng cao kiến thức kỹ thuật – các ngành Luyện kim (Kỹ thuật Vật liệu)”</span>
-      <span class="nrt-period">giai đoạn 2017 – 2026 và kế hoạch triển khai giai đoạn 2027–2028</span>
+      <span class="nrt-period">giai đoạn 2017 – 2026 và kế hoạch triển khai giai đoạn 2027 – 2028</span>
     </div>
   </div>
 </header>
@@ -530,10 +557,10 @@
     <section class="hero">
       <span class="hero-kicker">BÁO CÁO ĐÁNH GIÁ &amp; KẾ HOẠCH TRIỂN KHAI ĐÀO TẠO</span>
       <h2>Chương trình Đào tạo “Bồi dưỡng, nâng cao kiến thức kỹ thuật – các ngành Luyện kim (Kỹ thuật Vật liệu)”</h2>
-      <div class="hero-sub">Đánh giá kết quả triển khai giai đoạn 2017 – 2026 và Kế hoạch triển khai giai đoạn 2027–2028</div>
+      <div class="hero-sub">Đánh giá kết quả triển khai giai đoạn 2017 – 2026 và Kế hoạch triển khai giai đoạn 2027 – 2028</div>
       <div class="hero-bar">
         <div><strong>06 khóa hoàn thành (2017–2026):</strong> 967 lượt tham gia &bull; 878 lượt tốt nghiệp (90,80%)</div>
-        <div><strong>Duy trì &amp; Bố trí:</strong> 86,4% còn làm việc &bull; 68,2% đúng chuyên ngành</div>
+        <div><strong>Duy trì &amp; Bố trí:</strong> 90,4% còn làm việc &bull; 74,3% đúng chuyên ngành</div>
         <div><strong>Đề xuất 2027–2028:</strong> 313 học viên (03 chuyên ngành) &bull; Dự toán 10,48 tỷ đồng</div>
       </div>
     </section>
@@ -542,17 +569,17 @@
       <div class="kpi-card c-blue">
         <div class="kpi-label">1. Quy mô 06 khóa (2017–2026)</div>
         <div class="kpi-value">967 lượt</div>
-        <div class="kpi-sub">878 lượt tốt nghiệp (tỷ lệ <strong>90,80%</strong>)</div>
+        <div class="kpi-sub">878 lượt tốt nghiệp (tỷ lệ <strong>90,80%</strong>) &bull; 795 lượt còn làm</div>
       </div>
       <div class="kpi-card c-teal">
         <div class="kpi-label">2. Duy trì &amp; Bố trí sau ĐT</div>
-        <div class="kpi-value">86,4%</div>
-        <div class="kpi-sub">521/603 còn làm việc &bull; <strong>68,2%</strong> đúng chuyên ngành</div>
+        <div class="kpi-value">90,4%</div>
+        <div class="kpi-sub">773/855 còn làm việc &bull; <strong>74,3%</strong> đúng chuyên ngành</div>
       </div>
       <div class="kpi-card c-amber">
         <div class="kpi-label">3. Đáp ứng nhu cầu vị trí</div>
-        <div class="kpi-value">55,1% &rarr; 71,8%</div>
-        <div class="kpi-sub">614/1.114 hiện tại &bull; Còn 314 nhu cầu sau KH 2027–2028</div>
+        <div class="kpi-value">55,1% &rarr; 83,21%</div>
+        <div class="kpi-sub">614/1.114 hiện tại &bull; Theo nhà máy dự kiến <strong>91,7%</strong></div>
       </div>
       <div class="kpi-card c-indigo">
         <div class="kpi-label">4. Kế hoạch khóa 2027–2028</div>
@@ -563,23 +590,23 @@
 
     <section class="ov-grid">
       <div class="ov-card s1" onclick="switchTab('muc-1')">
-        <div><span class="ov-badge">Phần I</span><h3>Căn cứ, Mục đích và Phạm vi Báo cáo</h3><p>Căn cứ lập báo cáo, 04 mục đích đánh giá, phạm vi phân tích 06 khóa bồi dưỡng chuyên ngành Luyện kim (2017–2026) và nguyên tắc xử lý cơ sở dữ liệu.</p></div>
+        <div><span class="ov-badge">Phần I</span><h3>Căn cứ, Mục đích và Phạm vi Báo cáo</h3><p>Căn cứ lập báo cáo, 04 mục đích đánh giá, phạm vi phân tích 06 khóa bồi dưỡng các ngành Luyện kim (2017–2026) và nguyên tắc xử lý cơ sở dữ liệu.</p></div>
         <span class="ov-go">Xem Phần I &rarr;</span>
       </div>
       <div class="ov-card s2" onclick="switchTab('muc-2')">
-        <div><span class="ov-badge">Phần II</span><h3>Tổng quan về Chương trình Đào tạo</h3><p>Mục tiêu, đặc điểm 04 chuyên ngành (Luyện gang, Luyện thép, Đúc thép, Cán thép), phân nhóm nhu cầu NCLK 1 – NCLK 2 và các đơn vị phối hợp thực hiện.</p></div>
+        <div><span class="ov-badge">Phần II</span><h3>Tổng quan về Chương trình Đào tạo</h3><p>Mục tiêu, đặc điểm các chuyên ngành Kỹ thuật Gang thép, Kỹ thuật Đúc thép, Kỹ thuật Cán thép, phân nhóm nhu cầu NCLK1 – NCLK2 và các đơn vị phối hợp thực hiện (Bảng 1).</p></div>
         <span class="ov-go">Xem Phần II &rarr;</span>
       </div>
       <div class="ov-card s3" onclick="switchTab('muc-3')">
-        <div><span class="ov-badge">Phần III</span><h3>Đánh giá Kết quả &amp; Hiệu quả (2017–2026)</h3><p>967 lượt tham gia, 878 lượt tốt nghiệp (90,80%); xếp loại, kết quả theo đơn vị; duy trì 86,4%, đúng chuyên ngành 68,2%; chi phí 05 khóa 12,60 tỷ đồng và khóa 2025–2026.</p></div>
+        <div><span class="ov-badge">Phần III</span><h3>Đánh giá Kết quả &amp; Hiệu quả (2017–2026)</h3><p>967 lượt tham gia, 878 lượt tốt nghiệp (90,80%), 795 lượt còn làm; xếp loại 06 khóa; duy trì 90,4%, đúng chuyên ngành 74,3%; đáp ứng theo 09 nhà máy (91,7%), cấp ĐVTC và từng xưởng/bộ phận; chi phí 2017–2026.</p></div>
         <span class="ov-go">Xem Phần III &rarr;</span>
       </div>
       <div class="ov-card s4" onclick="switchTab('muc-4')">
-        <div><span class="ov-badge">Phần IV</span><h3>Nhu cầu và Sự cần thiết Tiếp tục Đào tạo</h3><p>Nhu cầu còn lại 314 nhân sự (105 NCLK1, 209 NCLK2); nhu cầu đăng ký khóa 2027–2028 là 313 học viên tại 10 đơn vị; sự cần thiết và nguyên tắc lựa chọn đối tượng.</p></div>
+        <div><span class="ov-badge">Phần IV</span><h3>Nhu cầu và Sự cần thiết Tiếp tục Đào tạo</h3><p>Nhu cầu dự kiến còn lại 187 nhân sự (105 NCLK1, 82 NCLK2); nhu cầu đăng ký khóa 2027–2028 là 313 học viên tại 10 đơn vị (Bảng 15); sự cần thiết và nguyên tắc lựa chọn đối tượng.</p></div>
         <span class="ov-go">Xem Phần IV &rarr;</span>
       </div>
       <div class="ov-card s5" onclick="switchTab('muc-5')">
-        <div><span class="ov-badge">Phần V</span><h3>Đề xuất Phương án Đào tạo 2027–2028</h3><p>Tổ chức đồng thời 03 chuyên ngành (173 Gang thép, 37 Đúc thép, 103 Cán thép); học chung học phần cơ sở giảm 716,47 triệu đồng; tổng dự toán 10.482.812.344 đồng và giải pháp thực hiện.</p></div>
+        <div><span class="ov-badge">Phần V</span><h3>Đề xuất Phương án Đào tạo 2027–2028</h3><p>Tổ chức đồng thời 03 chuyên ngành (173 Gang thép, 37 Đúc thép, 103 Cán thép); học chung học phần cơ sở giảm 716,47 triệu đồng; tổng dự toán 10.482.812.344 đồng (Bảng 16) và giải pháp thực hiện.</p></div>
         <span class="ov-go">Xem Phần V &rarr;</span>
       </div>
       <div class="ov-card s6" onclick="switchTab('muc-6')">
@@ -607,11 +634,11 @@
       <div class="card">
         <div>
           <div class="card-title">1. Căn cứ lập báo cáo</div>
-          <div class="card-subtitle">Cơ sở pháp lý, hồ sơ tổ chức và dữ liệu rà soát giai đoạn 2017–2026</div>
+          <div class="card-subtitle">Cơ sở pháp lý, hồ sơ tổ chức và dữ liệu rà soát giai đoạn 2017 – 2026</div>
           <div class="insight-box" style="margin-top:0;">
             <ul>
               <li><strong>1.1.</strong> Các Tờ trình, phương án tổ chức và dự toán kinh phí đã được phê duyệt đối với Chương trình đào tạo “Bồi dưỡng, nâng cao kiến thức kỹ thuật - các ngành Luyện kim (Kỹ thuật Vật liệu)”.</li>
-              <li><strong>1.2.</strong> Hồ sơ tổ chức, kết quả học tập và tình hình thực hiện kinh phí các khóa đào tạo trong giai đoạn 2017–2026.</li>
+              <li><strong>1.2.</strong> Hồ sơ tổ chức, kết quả học tập và tình hình thực hiện kinh phí các khóa đào tạo trong giai đoạn 2017 – 2026.</li>
               <li><strong>1.3.</strong> Kết quả rà soát tình hình bố trí, sử dụng nhân sự sau đào tạo; nhu cầu đào tạo theo vị trí công việc và định hướng phát triển nguồn nhân lực kỹ thuật của Công ty.</li>
             </ul>
           </div>
@@ -620,13 +647,12 @@
       <div class="card">
         <div>
           <div class="card-title">2. Mục đích báo cáo</div>
-          <div class="card-subtitle">04 mục đích trọng tâm làm cơ sở trình Ban Lãnh đạo xem xét chủ trương</div>
+          <div class="card-subtitle">03 mục đích trọng tâm làm cơ sở trình Ban Giám đốc Công ty xem xét chủ trương</div>
           <div class="insight-box good" style="margin-top:0;">
             <ul>
-              <li><strong>2.1.</strong> Đánh giá kết quả triển khai, chất lượng và hiệu quả các khóa đào tạo đã hoàn thành; xác định những kết quả đạt được, hạn chế, nguyên nhân và bài học kinh nghiệm.</li>
-              <li><strong>2.2.</strong> Đánh giá tình hình sử dụng nhân sự sau đào tạo, mức độ đáp ứng yêu cầu chuyên môn của vị trí công việc và nhu cầu phát triển nguồn nhân lực kỹ thuật tại các đơn vị.</li>
-              <li><strong>2.3.</strong> Phân tích chi phí và hiệu quả sử dụng kinh phí đào tạo, làm cơ sở xem xét phương thức tổ chức phù hợp trong các khóa tiếp theo.</li>
-              <li><strong>2.4.</strong> Xác định nhu cầu, sự cần thiết và định hướng tiếp tục đào tạo, làm cơ sở đề xuất Ban Lãnh đạo xem xét, chấp thuận chủ trương triển khai các khóa tiếp theo.</li>
+              <li><strong>2.1.</strong> Đánh giá kết quả triển khai, chất lượng đào tạo, tình hình bố trí, sử dụng nhân sự sau đào tạo và mức độ đáp ứng nhu cầu theo vị trí công việc.</li>
+              <li><strong>2.2.</strong> Phân tích tình hình sử dụng kinh phí, những kết quả đạt được, hạn chế và vấn đề cần cải thiện trong công tác tổ chức, quản lý và sử dụng nhân sự sau đào tạo.</li>
+              <li><strong>2.3.</strong> Xác định nhu cầu, sự cần thiết và đề xuất phương án tổ chức đào tạo giai đoạn 2027–2028, làm cơ sở trình Ban Giám đốc Công ty xem xét, chấp thuận chủ trương triển khai.</li>
             </ul>
           </div>
         </div>
@@ -638,9 +664,9 @@
       <div class="card">
         <div>
           <div class="card-title">3.1. Phạm vi đánh giá</div>
-          <div class="card-subtitle">Tập trung vào 06 khóa bồi dưỡng chuyên ngành Luyện kim giai đoạn 2017–2026</div>
+          <div class="card-subtitle">Tập trung vào 06 khóa bồi dưỡng các ngành Luyện kim (Kỹ thuật Vật liệu) giai đoạn 2017 – 2026</div>
           <ul>
-            <li><strong>3.1.1.</strong> Kết quả, chất lượng, hiệu quả và chi phí của 06 khóa đào tạo bồi dưỡng chuyên ngành Luyện kim được triển khai trong giai đoạn 2017–2026.</li>
+            <li><strong>3.1.1.</strong> Kết quả, chất lượng, hiệu quả và chi phí của 06 khóa đào tạo bồi dưỡng các ngành Luyện kim (Kỹ thuật Vật liệu) được triển khai trong giai đoạn 2017 – 2026.</li>
             <li><strong>3.1.2.</strong> Tình hình bố trí, sử dụng nhân sự sau đào tạo và mức độ đáp ứng nhu cầu đào tạo theo vị trí công việc tại các đơn vị.</li>
             <li><strong>3.1.3.</strong> Nhu cầu và định hướng tiếp tục tổ chức đào tạo trong giai đoạn tiếp theo.</li>
           </ul>
@@ -651,10 +677,17 @@
         <div>
           <div class="card-title">3.2. Cơ sở dữ liệu &amp; Nguyên tắc phân tích</div>
           <div class="card-subtitle">Bảo đảm tính khách quan, tách bạch số liệu và đối chiếu thực tế</div>
-          <p><strong>3.2.1.</strong> Báo cáo sử dụng hồ sơ đào tạo, kết quả học tập, dữ liệu nhân sự, danh mục vị trí công việc, nhu cầu đào tạo và hồ sơ chi phí do các đơn vị liên quan tổng hợp.</p>
+          <p><strong>3.2.1.</strong> Báo cáo sử dụng hồ sơ đào tạo, kết quả học tập, dữ liệu nhân sự, danh mục vị trí công việc, nhu cầu đào tạo và hồ sơ chi phí đào tạo được tổng hợp.</p>
         </div>
         <div class="insight-box">
-          <strong>3.2.2. Nguyên tắc phân tích:</strong> Báo cáo phân biệt số lượt tham gia với số nhân sự thực tế (loại trừ trùng lặp), phân biệt kết quả học tập với hiệu quả vận dụng kiến thức sau đào tạo, đồng thời đối chiếu kết quả đào tạo với yêu cầu chuyên môn của vị trí công việc. Các nhận định về hiệu quả và nguyên nhân phải có căn cứ từ dữ liệu thực tế; nội dung chưa đủ cơ sở được xác định là vấn đề cần tiếp tục kiểm chứng.
+          <strong>3.2.2. Nguyên tắc thống kê và đánh giá:</strong>
+          <ul style="margin-top:6px;">
+            <li><strong>a) Thống kê theo lượt đào tạo:</strong> Áp dụng đối với quy mô tham gia, kết quả tốt nghiệp, xếp loại và đánh giá bố trí công việc theo từng chuyên ngành. Một nhân sự tham gia nhiều chuyên ngành được tính theo số lượt tương ứng.</li>
+            <li><strong>b) Thống kê theo nhân sự thực tế:</strong> Áp dụng khi đánh giá tình trạng làm việc và mức độ đáp ứng nhu cầu đào tạo theo vị trí; loại trừ trùng lặp theo mã nhân viên trong cùng phạm vi thống kê.</li>
+            <li><strong>c) Phân biệt phạm vi đánh giá:</strong> Kết quả đáp ứng nhu cầu theo danh mục NCLK1/NCLK2 được xác định trên cơ sở yêu cầu chuyên môn của vị trí công việc. Số nhân sự đã qua đào tạo nhưng đang đảm nhiệm vị trí ngoài danh mục được thống kê riêng, không mặc nhiên tính là đã đáp ứng nhu cầu theo danh mục.</li>
+            <li><strong>d) Phân biệt kết quả đào tạo và hiệu quả sử dụng:</strong> Kết quả tốt nghiệp, mức độ phù hợp giữa chuyên ngành đào tạo với vị trí công việc và khả năng vận dụng kiến thức sau đào tạo là những nội dung đánh giá khác nhau; không sử dụng một chỉ tiêu để thay thế kết luận của chỉ tiêu khác.</li>
+            <li><strong>e) Đánh giá trên cơ sở dữ liệu:</strong> Các tỷ lệ được tính theo phạm vi và mẫu số tương ứng; kết quả dự kiến phải nêu rõ giả định, đồng thời phân biệt dữ liệu thực tế với nhận định và kiến nghị.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -682,27 +715,33 @@
           <div class="card-subtitle">Phối hợp Đại học Bách khoa Hà Nội triển khai từ năm 2017</div>
           <p><strong>1.1. Mục tiêu đào tạo:</strong> Chương trình “Bồi dưỡng, nâng cao kiến thức, kỹ thuật - các ngành Luyện kim (Kỹ thuật Vật liệu)” được Công ty phối hợp với Đại học Bách khoa Hà Nội triển khai từ năm 2017 nhằm:</p>
           <ul>
-            <li><strong>1.1.1.</strong> Bổ sung, hệ thống hóa và nâng cao kiến thức chuyên ngành Luyện kim cho nhân sự có chuyên ngành đào tạo ban đầu chưa phù hợp hoặc cần bổ sung kiến thức theo yêu cầu vị trí công việc.</li>
+            <li><strong>1.1.1.</strong> Bổ sung, hệ thống hóa và nâng cao kiến thức các ngành Luyện kim cho nhân sự có chuyên ngành đào tạo ban đầu chưa phù hợp hoặc cần bổ sung kiến thức theo yêu cầu vị trí công việc.</li>
             <li><strong>1.1.2.</strong> Từng bước chuẩn hóa kiến thức chuyên môn cho đội ngũ quản lý, kỹ thuật và vận hành tại các đơn vị sản xuất; hỗ trợ nâng cao khả năng tiếp nhận công nghệ, vận hành thiết bị và xử lý các vấn đề kỹ thuật trong quá trình sản xuất.</li>
             <li><strong>1.1.3.</strong> Phát triển nguồn nhân lực kỹ thuật từ đội ngũ hiện có, đáp ứng nhu cầu bố trí, sử dụng nhân sự và chuẩn bị lực lượng phục vụ các dự án đầu tư, mở rộng sản xuất của Công ty.</li>
           </ul>
         </div>
         <div class="insight-box">
-          <strong>1.2. Đặc điểm chương trình:</strong> Chương trình được tổ chức theo các chuyên ngành Luyện gang, Luyện thép, Đúc thép và Cán thép, phù hợp với đặc điểm công nghệ và yêu cầu chuyên môn của các đơn vị sản xuất; nội dung kết hợp kiến thức cơ sở ngành, kiến thức chuyên ngành và thực tập sản xuất tại nhà máy. Đây là chương trình bồi dưỡng, nâng cao kiến thức chuyên môn, không phải chương trình đào tạo cấp bằng đại học.
+          <strong>1.2. Đặc điểm chương trình:</strong> Chương trình được tổ chức theo các chuyên ngành Kỹ thuật Gang thép (Luyện gang, Luyện thép), Kỹ thuật Đúc thép và Kỹ thuật Cán thép, phù hợp với đặc điểm công nghệ và yêu cầu chuyên môn của các đơn vị sản xuất; nội dung kết hợp kiến thức cơ sở ngành, kiến thức chuyên ngành và thực tập sản xuất tại nhà máy. Đây là chương trình bồi dưỡng, nâng cao kiến thức chuyên môn, không phải chương trình đào tạo cấp bằng đại học.
         </div>
       </div>
 
       <div class="card">
         <div>
           <div class="card-title">2. Đối tượng và cơ sở xác định nhu cầu đào tạo</div>
-          <div class="card-subtitle">Phân loại rõ 02 nhóm nhu cầu NCLK 1 và NCLK 2</div>
-          <p><strong>2.1. Đối tượng tham gia:</strong> Cán bộ quản lý, kỹ sư, kỹ thuật viên và nhân sự vận hành tại các đơn vị có vị trí công việc yêu cầu kiến thức chuyên ngành Luyện kim; nhân sự có nhu cầu bổ sung, hệ thống hóa hoặc nâng cao kiến thức để đáp ứng yêu cầu công việc và định hướng phát triển chuyên môn; các đối tượng khác có công việc liên quan đến công nghệ, kỹ thuật sản xuất Luyện kim, được đơn vị đề xuất và đáp ứng điều kiện tham gia chương trình.</p>
-          <p><strong>2.2. Cơ sở xác định nhu cầu đào tạo:</strong> Nhu cầu đào tạo được xác định trên cơ sở: (i) yêu cầu về trình độ, chuyên ngành, kiến thức và kỹ năng của từng vị trí công việc; (ii) trình độ, chuyên ngành ban đầu và mức độ đáp ứng yêu cầu công việc của nhân sự hiện có; (iii) nhu cầu bố trí, phát triển nhân sự và kế hoạch sản xuất, đầu tư, mở rộng của Công ty; (iv) kết quả các khóa đào tạo trước, nhằm hạn chế đào tạo trùng lặp.</p>
+          <div class="card-subtitle">Phân loại rõ 02 nhóm nhu cầu NCLK1 và NCLK2</div>
+          <p><strong>2.1. Đối tượng tham gia:</strong> Cán bộ quản lý, kỹ sư, kỹ thuật viên và nhân sự vận hành tại các đơn vị có vị trí công việc yêu cầu kiến thức các ngành Luyện kim; nhân sự có nhu cầu bổ sung, hệ thống hóa hoặc nâng cao kiến thức để đáp ứng yêu cầu công việc và định hướng phát triển chuyên môn; các đối tượng khác có công việc liên quan đến công nghệ, kỹ thuật sản xuất Luyện kim, được đơn vị đề xuất và đáp ứng điều kiện tham gia chương trình.</p>
+          <p><strong>2.2. Cơ sở xác định nhu cầu đào tạo:</strong></p>
+          <ul>
+            <li><strong>2.2.1.</strong> Yêu cầu về trình độ, chuyên ngành, kiến thức và kỹ năng của từng vị trí công việc.</li>
+            <li><strong>2.2.2.</strong> Trình độ, chuyên ngành ban đầu và mức độ đáp ứng yêu cầu công việc của nhân sự hiện có.</li>
+            <li><strong>2.2.3.</strong> Nhu cầu bố trí, phát triển nhân sự và kế hoạch sản xuất, đầu tư, mở rộng của Công ty.</li>
+            <li><strong>2.2.4.</strong> Kết quả các khóa đào tạo trước, nhằm hạn chế đào tạo trùng lặp/ căn cứ nhu cầu đào tạo của Công ty.</li>
+          </ul>
         </div>
         <div class="insight-box good">
           <ul>
-            <li><strong>a) Nâng cao Luyện kim 1 (NCLK 1):</strong> Bồi dưỡng, nâng cao kiến thức kỹ thuật các ngành Luyện kim theo yêu cầu công việc, đối với các vị trí có yêu cầu kiến thức chuyên ngành tương ứng.</li>
-            <li><strong>b) Nâng cao Luyện kim 2 (NCLK 2):</strong> Bồi dưỡng, nâng cao kiến thức chuyên môn, nhằm bổ sung và phát triển kiến thức chuyên ngành phục vụ công việc và nhu cầu phát triển nhân sự.</li>
+            <li><strong>a) Nâng cao Luyện kim 1 (NCLK1):</strong> Bồi dưỡng, nâng cao kiến thức kỹ thuật chuyên ngành Luyện kim cho nhân sự đang đảm nhiệm hoặc được bố trí vào các vị trí thuộc danh mục yêu cầu đào tạo, nhằm đáp ứng yêu cầu chuyên môn của vị trí công việc, đặc biệt đối với nhân sự có chuyên ngành đào tạo ban đầu chưa phù hợp.</li>
+            <li><strong>b) Nâng cao Luyện kim 2 (NCLK2):</strong> Bồi dưỡng, nâng cao kiến thức chuyên ngành Luyện kim cho nhân sự không thuộc nhóm NCLK1, nhằm bổ sung, phát triển kiến thức phục vụ công việc và chuẩn bị nguồn nhân lực theo nhu cầu quy hoạch, học việc, tập sự, điều động/điều chuyển hoặc phát triển lên các vị trí có yêu cầu chuyên môn cao hơn.</li>
           </ul>
         </div>
       </div>
@@ -710,8 +749,8 @@
 
     <div class="domain-bar"><span class="domain-num">02</span><h3>Đơn vị thực hiện và phối hợp tổ chức</h3><div class="domain-line"></div></div>
     <div class="card full">
-      <div class="card-title">3. Đơn vị thực hiện theo từng giai đoạn (từ 2017 đến nay)</div>
-      <div class="card-subtitle">Đầu mối đào tạo, liên kết đào tạo và phối hợp tổ chức quản lý</div>
+      <div class="card-title">3. Bảng 1. Các đơn vị phối hợp triển khai chương trình đào tạo</div>
+      <div class="card-subtitle">Đầu mối đào tạo, liên kết đào tạo và phối hợp tổ chức quản lý từ năm 2017 đến nay</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -724,10 +763,10 @@
           </thead>
           <tbody>
             <tr>
-              <td class="center"><strong>Từ năm 2017–2022</strong></td>
+              <td class="center"><strong>Từ năm 2017 – 2022</strong></td>
               <td rowspan="2">Trường Vật liệu, Đại học Bách khoa Hà Nội</td>
               <td>Viện Khoa học và Kỹ thuật Vật liệu, Đại học Bách khoa Hà Nội</td>
-              <td rowspan="2">Phòng Nhân sự phối hợp với đơn vị đào tạo và các đơn vị có học viên tham gia trong công tác tổ chức, quản lý và theo dõi quá trình đào tạo</td>
+              <td rowspan="2">Phòng Nhân sự phối hợp với đơn vị đào tạo và các đơn vị có học viên tham gia và các phòng chức năng trong công tác tổ chức, quản lý và theo dõi quá trình đào tạo</td>
             </tr>
             <tr>
               <td class="center"><strong>Từ năm 2023</strong></td>
@@ -735,6 +774,15 @@
             </tr>
           </tbody>
         </table>
+      </div>
+      <div class="insight-box" style="margin-top:14px;">
+        <strong>3.2. Hình thức tổ chức:</strong>
+        <ul style="margin-top:4px;">
+          <li><strong>3.2.1.</strong> Các khóa được tổ chức theo từng chuyên ngành hoặc kết hợp nhiều chuyên ngành, căn cứ nhu cầu đào tạo và điều kiện triển khai thực tế.</li>
+          <li><strong>3.2.2.</strong> Chương trình kết hợp giảng dạy lý thuyết, kiểm tra, đánh giá kết quả học tập và thực tập sản xuất tại các nhà máy.</li>
+          <li><strong>3.2.3.</strong> Từ năm 2023, Công ty chuyển sang tổ chức đào tạo ngoài giờ làm việc nhằm hạn chế ảnh hưởng đến hoạt động sản xuất.</li>
+          <li><strong>3.2.4.</strong> Phòng Nhân sự phối hợp với đơn vị đào tạo, các đơn vị có học viên tham gia và các phòng chức năng liên quan trong công tác tổ chức, quản lý và theo dõi quá trình đào tạo.</li>
+        </ul>
       </div>
     </div>
 
@@ -758,26 +806,26 @@
     <div class="grid-2">
       <div class="card">
         <div>
-          <div class="card-title">1.1. Tổng quan quy mô hợp tác đào tạo với ĐH Bách khoa Hà Nội</div>
-          <div class="card-subtitle">Bảng 1 • Tổng cộng 16 khóa với 2.133 lượt học viên tham gia (03 loại hình)</div>
+          <div class="card-title">1.1. Bảng 2. Tổng hợp quy mô các chương trình đào tạo phối hợp với Đại học Bách khoa Hà Nội</div>
+          <div class="card-subtitle">Tổng cộng 16 khóa với 2.133 lượt học viên tham gia (03 loại hình)</div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Loại hình/Chương trình đào tạo</th><th style="width:12%;">Số khóa</th><th style="width:16%;">Tham gia</th><th style="width:24%;">Tốt nghiệp</th></tr>
+                <tr><th style="width:7%;">STT</th><th>Loại hình/Chương trình đào tạo</th><th style="width:11%;">Số khóa</th><th style="width:15%;">Tham gia</th><th style="width:20%;">Tốt nghiệp</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>Bồi dưỡng, nâng cao kiến thức, kỹ thuật các ngành Luyện kim</strong></td><td class="center">06</td><td class="num">967</td><td class="num">878</td></tr>
-                <tr><td>Đại học Văn bằng 2 và Liên thông từ cao đẳng lên đại học ngành Kỹ thuật Vật liệu</td><td class="center">01</td><td class="num">112</td><td class="num">88</td></tr>
-                <tr><td>Đào tạo, bồi dưỡng chuyên đề ngắn hạn và Hội thảo kỹ thuật</td><td class="center">9</td><td class="num">1.054</td><td class="center">Không áp dụng (tùy theo chương trình)</td></tr>
-                <tr class="row-total"><td>Tổng cộng</td><td class="center">16</td><td class="num">2.133</td><td class="num">966 (*)</td></tr>
+                <tr><td class="center">1</td><td>Đào tạo Đại học Văn bằng 2 và Liên thông từ cao đẳng lên đại học ngành Kỹ thuật Vật liệu (Kỹ thuật gang thép, Kỹ thuật Đúc thép, Kỹ thuật Cán thép)</td><td class="center">01</td><td class="num">112</td><td class="num">88</td></tr>
+                <tr><td class="center">2</td><td><strong>Đào tạo Bồi dưỡng, nâng cao kiến thức, kỹ thuật các ngành Luyện kim (Kỹ thuật gang thép, Kỹ thuật Đúc thép, Kỹ thuật Cán thép, gọi tắt là Kỹ sư chuyển đổi)</strong></td><td class="center">06</td><td class="num">967</td><td class="num">878</td></tr>
+                <tr><td class="center">3</td><td>Đào tạo Bồi dưỡng chuyên đề ngắn hạn và hội thảo kỹ thuật</td><td class="center">09</td><td class="num">1.054</td><td class="center">Tùy theo chương trình</td></tr>
+                <tr class="row-total"><td colspan="2" class="center">Tổng cộng</td><td class="center">16</td><td class="num">2.133</td><td class="num">966 (*)</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="footnote">Ghi chú: a) Số liệu tính theo lượt tham gia, chưa loại trừ trường hợp một nhân sự tham gia nhiều chương trình. b) (*) Số lượt tốt nghiệp chỉ bao gồm hai loại hình đầu; nhóm đào tạo chuyên đề ngắn hạn và hội thảo kỹ thuật không được cộng vào chỉ tiêu này do hình thức đánh giá, công nhận kết quả khác nhau. c) Chưa bao gồm nhân sự được đào tạo đại học chính quy tại các trường.</div>
+          <div class="footnote">Ghi chú: a) Số liệu tính theo lượt tham gia đào tạo, chưa loại trừ trường hợp một nhân sự tham gia nhiều chương trình (nhiều hơn 01 chuyên ngành trở lên). b) (*) Số lượt tốt nghiệp chỉ bao gồm hai loại hình (STT 1,2); nhóm đào tạo chuyên đề ngắn hạn và hội thảo kỹ thuật không được cộng vào chỉ tiêu này do hình thức đánh giá, công nhận kết quả khác nhau. c) Chưa bao gồm nhân sự được đào tạo Đại học chính quy tại các trường.</div>
         </div>
         <div class="insight-box">
           <ul>
-            <li><strong>a)</strong> Hoạt động hợp tác đào tạo giữa Công ty và Đại học Bách khoa Hà Nội được triển khai dưới ba loại hình, với tổng cộng 2.133 lượt học viên tham gia. Trong đó, chương trình bồi dưỡng chuyên ngành Luyện kim được tổ chức qua 06 khóa, là nội dung trọng tâm của Báo cáo.</li>
+            <li><strong>a)</strong> Hoạt động hợp tác đào tạo giữa Công ty và Đại học Bách khoa Hà Nội được triển khai dưới ba loại hình, với tổng cộng 2.133 lượt học viên tham gia. Trong đó, chương trình Bồi dưỡng chuyên ngành Luyện kim (Kỹ sư chuyển đổi) được tổ chức qua 06 khóa, là nội dung trọng tâm của Báo cáo.</li>
             <li><strong>b)</strong> Chương trình Đại học Văn bằng 2, Liên thông và các chuyên đề ngắn hạn, hội thảo kỹ thuật bổ sung các hình thức phát triển nguồn nhân lực, đáp ứng những mục tiêu đào tạo khác nhau.</li>
             <li><strong>c)</strong> Do khác biệt về mục tiêu, nội dung, thời lượng và phương thức đánh giá, Báo cáo tập trung phân tích kết quả, hiệu quả và chi phí của 06 khóa bồi dưỡng chuyên ngành Luyện kim. Hai loại hình còn lại được thống kê riêng nhằm phản ánh đầy đủ quy mô hợp tác đào tạo.</li>
           </ul>
@@ -786,7 +834,7 @@
 
       <div class="card">
         <div>
-          <div class="card-title">Biểu đồ 1. Quy mô và kết quả 06 khóa bồi dưỡng chuyên ngành (2017–2026)</div>
+          <div class="card-title">Biểu đồ 1. Quy mô và kết quả triển khai các khóa Kỹ sư chuyển đổi (2017–2026)</div>
           <div class="card-subtitle">Tổng 967 lượt tham gia • 878 lượt tốt nghiệp (90,80%) • Thời gian triển khai 136–432 ngày/khóa</div>
           <div id="chart1-container"></div>
           <div class="chart-legend">
@@ -797,16 +845,16 @@
         </div>
         <div class="insight-box good">
           <ul>
-            <li><strong>a) Về quy mô đào tạo:</strong> Quy mô các khóa dao động từ 34 đến 282 lượt học viên. Hai khóa gần nhất (tháng 12/2024 và tháng 10/2025) có quy mô lớn nhất, lần lượt 282 và 268 lượt, gắn với việc triển khai đồng thời ba chuyên ngành Gang thép, Đúc thép, Cán thép. Phòng Nhân sự tiếp tục theo dõi quy mô theo nhu cầu thực tế của từng giai đoạn để xây dựng kế hoạch các khóa sau.</li>
+            <li><strong>a) Về quy mô đào tạo:</strong> Quy mô các khóa dao động từ 34 đến 282 lượt học viên. Hai khóa gần nhất (tháng 12/2024 và tháng 10/2025) có quy mô lớn nhất, lần lượt 282 và 268 lượt, gắn với việc triển khai đồng thời ba chuyên ngành Gang thép, Đúc thép, Cán thép.</li>
             <li><strong>b) Về cơ cấu chuyên ngành:</strong> Các khóa được tổ chức theo từng chuyên ngành hoặc kết hợp nhiều chuyên ngành. Từ tháng 12/2024, Công ty triển khai đồng thời ba chuyên ngành Gang thép, Đúc thép và Cán thép. Việc kết hợp nhiều chuyên ngành tạo điều kiện tổ chức đào tạo tập trung, đồng thời đòi hỏi sự phối hợp trong bố trí chương trình, giảng viên và lịch học phù hợp với từng chuyên ngành.</li>
-            <li><strong>c) Về thời gian triển khai:</strong> Thời gian triển khai tăng rõ rệt sau khi chuyển sang học ngoài giờ: Từ 136 – 179 ngày/khóa (2017, 2022) lên 202 – 432 ngày/khóa (từ 2023), cao nhất là khóa tháng 10/2025 với 432 ngày. Đây là cơ sở để Phòng Nhân sự tính toán lại lịch học, số buổi/tuần và phương thức bố trí chung các học phần cho khóa 2027–2028.</li>
+            <li><strong>c) Về thời gian triển khai:</strong> Thời gian triển khai tăng rõ rệt sau khi chuyển sang học ngoài giờ: Từ 136 – 179 ngày/khóa (2017, 2022) lên 202 – 432 ngày/khóa (từ 2023), cao nhất là khóa tháng 10/2025 với 432 ngày.</li>
           </ul>
         </div>
       </div>
     </div>
 
     <div class="card full">
-      <div class="card-title">Bảng 2. Chi tiết Quy mô, Thời gian triển khai &amp; 1.3. Sự thay đổi trong tổ chức đào tạo</div>
+      <div class="card-title">Bảng 3. Quy mô và kết quả triển khai các khóa Kỹ sư chuyển đổi &amp; 1.3. Sự thay đổi trong tổ chức đào tạo</div>
       <div class="card-subtitle">Ghi chú: Thời gian triển khai được tính bằng chênh lệch giữa ngày kết thúc và ngày bắt đầu, không phải số ngày học thực tế</div>
       <div class="table-wrap">
         <table>
@@ -827,7 +875,7 @@
       <div class="insight-box">
         <ul>
           <li><strong>1.3.1. Về phương án tổ chức:</strong> Công ty đã điều chỉnh phương án tổ chức theo nhu cầu đào tạo và điều kiện thực tế, từ triển khai từng chuyên ngành riêng biệt đến kết hợp nhiều chuyên ngành trong cùng một khóa. Việc tổ chức đồng thời nhiều chuyên ngành đòi hỏi sự phối hợp trong xây dựng chương trình, bố trí giảng viên, lịch học và sử dụng nguồn lực đào tạo.</li>
-          <li><strong>1.3.2. Về hình thức và thời gian học tập:</strong> Từ năm 2023, Công ty chuyển sang tổ chức đào tạo ngoài giờ làm việc nhằm hạn chế ảnh hưởng đến hoạt động sản xuất. Đối với nhân sự làm việc theo ca/kíp, phương thức này đòi hỏi sự phối hợp giữa Phòng Nhân sự, đơn vị đào tạo và các nhà máy trong bố trí lịch học, theo dõi chuyên cần và bảo đảm điều kiện tham gia của học viên.</li>
+          <li><strong>1.3.2. Về hình thức và thời gian học tập:</strong> Từ năm 2023, Công ty chuyển sang tổ chức đào tạo ngoài giờ làm việc nhằm hạn chế ảnh hưởng đến hoạt động sản xuất. Đối với nhân sự làm việc theo ca/kíp, phương thức này đòi hỏi sự phối hợp, quản lý giữa Phòng Nhân sự, đơn vị đào tạo và các nhà máy trong bố trí lịch học, theo dõi chuyên cần và bảo đảm điều kiện tham gia của học viên.</li>
           <li><strong>1.3.3. Về tổ chức thực tập sản xuất:</strong> Chương trình kết hợp đào tạo lý thuyết với thực tập sản xuất tại các nhà máy theo đặc điểm công nghệ của từng chuyên ngành. Từ năm 2023, việc thực tập ngoài giờ làm việc được triển khai phù hợp với điều kiện sản xuất và bố trí nhân sự theo ca/kíp; công tác tổ chức cần tính đến thời gian, địa điểm, nhân sự hướng dẫn và hỗ trợ lưu trú cho học viên khi cần thiết.</li>
         </ul>
       </div>
@@ -835,29 +883,57 @@
 
     <!-- MẢNG 02 -->
     <div class="domain-bar"><span class="domain-num">02</span><h3>Kết quả, Xếp loại Tốt nghiệp &amp; Phân tích theo Đơn vị</h3><div class="domain-line"></div></div>
+
+    <!-- Bảng 4 (mới: có thêm Tốt nghiệp còn làm & Tốt nghiệp đã nghỉ) + Bảng 5 (Xếp loại) -->
     <div class="grid-2">
       <div class="card">
         <div>
-          <div class="card-title">2.1 &amp; 2.2. Kết quả hoàn thành &amp; Cơ cấu xếp loại theo khóa</div>
-          <div class="card-subtitle">Bảng 3 &amp; Bảng 4 • Cả 06 khóa đều đã có dữ liệu xếp loại tốt nghiệp với tổng số 878 lượt học viên tốt nghiệp</div>
+          <div class="card-title">2.1. Bảng 4. Kết quả hoàn thành chương trình theo khóa đào tạo</div>
+          <div class="card-subtitle">Tổng 967 lượt tham gia • 878 lượt tốt nghiệp (795 còn làm – 90,55%; 83 đã nghỉ) • 89 không tốt nghiệp</div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th rowspan="2">Khóa</th><th rowspan="2">Tham gia</th><th rowspan="2">Tốt nghiệp</th><th rowspan="2">Không TN</th><th colspan="4">Xếp loại (Lượt)</th></tr>
-                <tr><th>XS</th><th>Giỏi</th><th>Khá</th><th>TBK</th></tr>
+                <tr><th>Khóa</th><th>Tham gia</th><th>Tốt nghiệp</th><th>TN còn làm</th><th>TN đã nghỉ</th><th>Không TN</th><th>Tỷ lệ TN (%)</th></tr>
               </thead>
               <tbody>
-                <tr><td class="center"><strong>2017</strong></td><td class="num">162</td><td class="num">162</td><td class="num">0</td><td class="num">01</td><td class="num">16</td><td class="num">142</td><td class="num">03</td></tr>
-                <tr><td class="center"><strong>2022</strong></td><td class="num">34</td><td class="num">33</td><td class="num">01</td><td class="num">02</td><td class="num">30</td><td class="num">01</td><td class="num">0</td></tr>
-                <tr><td class="center"><strong>2023</strong></td><td class="num">100</td><td class="num">74</td><td class="num">26</td><td class="num">0</td><td class="num">16</td><td class="num">55</td><td class="num">03</td></tr>
-                <tr><td class="center"><strong>04/2024</strong></td><td class="num">121</td><td class="num">111</td><td class="num">10</td><td class="num">0</td><td class="num">9</td><td class="num">41</td><td class="num">61</td></tr>
-                <tr><td class="center"><strong>12/2024</strong></td><td class="num">282</td><td class="num">245</td><td class="num">37</td><td class="num">1</td><td class="num">41</td><td class="num">186</td><td class="num">17</td></tr>
-                <tr><td class="center"><strong>10/2025</strong></td><td class="num">268</td><td class="num">253</td><td class="num">15</td><td class="num">03</td><td class="num">45</td><td class="num">167</td><td class="num">38</td></tr>
-                <tr class="row-total"><td class="center">Tổng</td><td class="num">967</td><td class="num">878</td><td class="num">89</td><td class="num">07</td><td class="num">157</td><td class="num">592</td><td class="num">122</td></tr>
+                <tr><td class="center"><strong>2017</strong></td><td class="num">162</td><td class="num">162</td><td class="num">127</td><td class="num">35</td><td class="num">0</td><td class="num">100</td></tr>
+                <tr><td class="center"><strong>2022</strong></td><td class="num">34</td><td class="num">33</td><td class="num">20</td><td class="num">13</td><td class="num">01</td><td class="num">97,06</td></tr>
+                <tr><td class="center"><strong>2023</strong></td><td class="num">100</td><td class="num">74</td><td class="num">63</td><td class="num">11</td><td class="num">26</td><td class="num">74,00</td></tr>
+                <tr><td class="center"><strong>04/2024</strong></td><td class="num">121</td><td class="num">111</td><td class="num">97</td><td class="num">14</td><td class="num">10</td><td class="num">91,74</td></tr>
+                <tr><td class="center"><strong>12/2024</strong></td><td class="num">282</td><td class="num">245</td><td class="num">235</td><td class="num">10</td><td class="num">37</td><td class="num">86,88</td></tr>
+                <tr><td class="center"><strong>10/2025</strong></td><td class="num">268</td><td class="num">253</td><td class="num">253</td><td class="num">0</td><td class="num">15</td><td class="num">94,40</td></tr>
+                <tr class="row-total"><td class="center">Tổng</td><td class="num">967</td><td class="num">878</td><td class="num">795</td><td class="num">83</td><td class="num">89</td><td class="num">90,80</td></tr>
               </tbody>
             </table>
           </div>
-          <div id="chart2-container" style="margin-top:12px;"></div>
+        </div>
+        <div class="insight-box warn">
+          <strong>2.1.2. Nhận xét, đánh giá:</strong> Trong 967 lượt tham gia, có 878 lượt tốt nghiệp (90,80%) và 89 lượt không tốt nghiệp (9,20%). Ba khóa đầu có tỷ lệ cao (97,06% đến 100%), riêng khóa 2023 giảm còn 74,00% (26/100 lượt không tốt nghiệp). Từ khóa 04/2024, tỷ lệ phục hồi lên 91,74%, giảm xuống 86,88% ở khóa tháng 12/2024 (37/282 lượt) và đạt 94,40% ở khóa tháng 10/2025. Hai khóa có số lượt không tốt nghiệp lớn nhất (2023 và 12/2024) đều là các khóa có quy mô lớn, mở đầu cho phương thức mới, sẽ tập trung theo dõi nhóm này khi tổ chức khóa 2027–2028. Trong 878 lượt tốt nghiệp, có 795 lượt hiện còn làm việc (90,55%) và 83 lượt đã nghỉ việc, tập trung chủ yếu ở các khóa đầu (2017–2022).
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title">2.2. Bảng 5 &amp; Biểu đồ 2. Cơ cấu xếp loại tốt nghiệp theo khóa (878 lượt)</div>
+          <div class="card-subtitle">Cả 06 khóa đều đã có dữ liệu xếp loại tốt nghiệp (Đơn vị tính: Lượt học viên)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th rowspan="2">Khóa</th><th rowspan="2">Tốt nghiệp</th><th colspan="4">Kết quả xếp loại</th></tr>
+                <tr><th>Xuất sắc</th><th>Giỏi</th><th>Khá</th><th>TB khá</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="center"><strong>2017</strong></td><td class="num">162</td><td class="num">01</td><td class="num">16</td><td class="num">142</td><td class="num">03</td></tr>
+                <tr><td class="center"><strong>2022</strong></td><td class="num">33</td><td class="num">02</td><td class="num">30</td><td class="num">01</td><td class="num">0</td></tr>
+                <tr><td class="center"><strong>2023</strong></td><td class="num">74</td><td class="num">0</td><td class="num">16</td><td class="num">55</td><td class="num">03</td></tr>
+                <tr><td class="center"><strong>04/2024</strong></td><td class="num">111</td><td class="num">0</td><td class="num">9</td><td class="num">41</td><td class="num">61</td></tr>
+                <tr><td class="center"><strong>12/2024</strong></td><td class="num">245</td><td class="num">01</td><td class="num">41</td><td class="num">186</td><td class="num">17</td></tr>
+                <tr><td class="center"><strong>2025</strong></td><td class="num">253</td><td class="num">03</td><td class="num">45</td><td class="num">167</td><td class="num">38</td></tr>
+                <tr class="row-total"><td class="center">Tổng</td><td class="num">878</td><td class="num">07</td><td class="num">157</td><td class="num">592</td><td class="num">122</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="chart2-container" style="margin-top:10px;"></div>
           <div class="chart-legend">
             <span class="legend-item"><span class="legend-swatch" style="background:#4f46e5;"></span>Xuất sắc</span>
             <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Giỏi</span>
@@ -865,57 +941,64 @@
             <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span>Trung bình khá</span>
           </div>
         </div>
-        <div class="insight-box warn">
-          <ul>
-            <li><strong>2.1.2. Kết quả hoàn thành:</strong> Trong 967 lượt tham gia, có 878 lượt tốt nghiệp (90,80%) và 89 lượt không tốt nghiệp (9,20%). Ba khóa đầu có tỷ lệ cao (97,06% đến 100%), riêng khóa 2023 giảm còn 74,00% (26/100 lượt không tốt nghiệp). Từ khóa 04/2024, tỷ lệ phục hồi lên 91,74%, giảm xuống 86,88% ở khóa tháng 12/2024 (37/282 lượt) và đạt 94,40% ở khóa tháng 10/2025. Hai khóa có số lượt không tốt nghiệp lớn nhất (2023 và 12/2024) đều là các khóa có quy mô lớn, mở đầu cho phương thức mới, sẽ tập trung theo dõi nhóm này khi tổ chức khóa 2027–2028.</li>
-            <li><strong>2.2.2. Kết quả xếp loại (878 lượt):</strong> Mức Khá chiếm tỷ trọng chủ yếu (67,43%), tiếp đến là Giỏi (17,88%) và Trung bình khá (13,9%). Khóa năm 2022 có tỷ lệ Giỏi cao nhất (90,91%; 34 lượt, tổ chức cho một chuyên ngành Luyện gang), trong khi khóa tháng 04/2024 có tỷ lệ Trung bình khá cao nhất (54,95%; 121 lượt, đào tạo Đúc thép và Cán thép tấm, tập trung 61/84 lượt Trung bình khá của cả giai đoạn). Xếp loại phản ánh kết quả học tập trong khóa; mức độ vận dụng kiến thức vào công việc được đánh giá riêng tại Mục III.3.</li>
-          </ul>
+        <div class="insight-box">
+          <strong>2.2.2. Nhận xét:</strong> Trong 878 lượt học viên tốt nghiệp, mức Khá chiếm tỷ trọng chủ yếu (67,43%), tiếp đến là Giỏi (17,88%) và Trung bình khá (13,9%). Khóa năm 2022 có tỷ lệ Giỏi cao nhất (90,91%; 34 lượt, tổ chức cho một chuyên ngành Luyện gang), trong khi khóa tháng 04/2024 có tỷ lệ Trung bình khá cao nhất (54,95%; 121 lượt tham gia / 111 lượt tốt nghiệp, đào tạo Đúc thép và Cán thép tấm, chiếm tới 61 trong tổng số 122 lượt Trung bình khá – 50% của cả 06 khóa). Xếp loại phản ánh kết quả học tập trong khóa; mức độ vận dụng kiến thức vào công việc được đánh giá riêng tại Mục III.3.
         </div>
       </div>
+    </div>
 
+    <!-- 2.3 Chuyên ngành + 2.5 Không tốt nghiệp -->
+    <div class="grid-2">
       <div class="card">
         <div>
-          <div class="card-title">2.3. Kết quả xếp loại theo chuyên ngành &amp; 2.5. Tình hình không tốt nghiệp</div>
-          <div class="card-subtitle">Biểu đồ 3 (06 khóa – tổng 878 lượt) &amp; các yếu tố cần cải thiện</div>
+          <div class="card-title">2.3. Biểu đồ 3. Cơ cấu xếp loại tốt nghiệp theo chuyên ngành (06 khóa – 878 lượt)</div>
+          <div class="card-subtitle">Chuyên ngành Gang thép gồm chương trình chuyên ngành Luyện thép và Luyện gang</div>
           <div class="spec-grid" style="grid-template-columns: repeat(3, 1fr);">
             <div class="spec-box"><div class="spec-name">Gang thép (419 lượt)</div><div class="spec-metric" style="color:var(--done-color);">38,42%</div><div class="spec-desc"><strong>Giỏi</strong> cao nhất • Khá <strong>55,85%</strong></div></div>
             <div class="spec-box"><div class="spec-name">Cán thép (292 lượt)</div><div class="spec-metric">53,42%</div><div class="spec-desc">Chủ yếu <strong>Khá</strong> • Giỏi <strong>25,68%</strong></div></div>
             <div class="spec-box"><div class="spec-name">Đúc thép (167 lượt)</div><div class="spec-metric" style="color:var(--warn-color);">24,55%</div><div class="spec-desc"><strong>TBK</strong> cao nhất • Khá <strong>70,66%</strong></div></div>
           </div>
-          <div class="footnote" style="margin-top:4px;">Ghi chú: Chuyên ngành Gang thép bao gồm chương trình đào tạo chuyên ngành Luyện thép và Luyện gang.</div>
-          <div class="insight-box">
-            <strong>2.3.2. Nhận xét chung về xếp loại:</strong> Trong 878 lượt tốt nghiệp của 06 khóa đào tạo, mức Khá chiếm chủ yếu (67,43%), tiếp đến là Giỏi (17,88%), Trung bình khá (13,90%) và Xuất sắc (0,80%). Theo 03 chuyên ngành (Gang thép 419 lượt, Cán thép 292 lượt, Đúc thép 167 lượt), đây là cơ sở để Phòng Nhân sự phối hợp với đơn vị đào tạo cân đối nội dung, thời lượng từng chuyên ngành khi xây dựng khóa 2027–2028.
-          </div>
-          <div class="insight-box rose">
+        </div>
+        <div class="insight-box">
+          <strong>2.3.2. Nhận xét chung về xếp loại:</strong> Trong 878 lượt tốt nghiệp của 06 khóa đào tạo, mức Khá chiếm chủ yếu (67,43%), tiếp đến là Giỏi (17,88%), Trung bình khá (13,90%) và Xuất sắc (0,80%). Theo 03 chuyên ngành (Gang thép 419 lượt, Cán thép 292 lượt, Đúc thép 167 lượt), đây là cơ sở để Phòng Nhân sự phối hợp với đơn vị đào tạo cân đối nội dung, thời lượng từng chuyên ngành khi xây dựng khóa 2027–2028.
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title">2.5. Tình hình không tốt nghiệp và các yếu tố liên quan</div>
+          <div class="card-subtitle">89/967 lượt không tốt nghiệp (9,20%) • Tập trung ở khóa 12/2024 (37 lượt) và khóa 2023 (26 lượt)</div>
+          <div class="insight-box rose" style="margin-top:0;">
             <ul>
-              <li><strong>2.5.1. Không tốt nghiệp (89/967 lượt – 9,20%):</strong> Tập trung nhiều nhất tại khóa 12/2024 (37 lượt) và khóa 2023 (26 lượt). Phòng Nhân sự phối hợp phân loại nguyên nhân (chuyên cần, kết quả kiểm tra, thực tập, điều kiện học ngoài giờ).</li>
-              <li><strong>2.5.2. Cần cải thiện:</strong> (a) Rà soát điều kiện đầu vào và phù hợp công việc; (b) Đánh giá chuyên cần, kiểm tra, thực tập; (c) Xem xét lịch học ngoài giờ với ca/kíp; (d) Tăng cường theo dõi, hỗ trợ sớm học viên có nguy cơ không hoàn thành.</li>
+              <li><strong>2.5.1. Tình hình không tốt nghiệp:</strong> Có 89/967 lượt học viên không tốt nghiệp (9,20%), tập trung nhiều nhất tại khóa tháng 12/2024 (37 lượt) và khóa năm 2023 (26 lượt). Phòng Nhân sự sẽ phối hợp với đơn vị đào tạo và các nhà máy phân loại nguyên nhân (chuyên cần, kết quả kiểm tra, thực tập, điều kiện học ngoài giờ) để xác định yếu tố ảnh hưởng chính và đề xuất giải pháp cho khóa sau.</li>
+              <li><strong>2.5.2. Những vấn đề cần xem xét và cải thiện:</strong> (a) Rà soát điều kiện đầu vào, mức độ phù hợp giữa chuyên ngành đào tạo với trình độ và yêu cầu công việc; (b) Đánh giá chuyên cần, kết quả kiểm tra và thực tập sản xuất; (c) Xem xét sự phù hợp của lịch học ngoài giờ với chế độ làm việc ca/kíp; (d) Tăng cường theo dõi kết quả học tập trong quá trình đào tạo để kịp thời hỗ trợ các trường hợp có nguy cơ không hoàn thành.</li>
             </ul>
           </div>
         </div>
       </div>
     </div>
 
+    <!-- 2.4 Bảng 6 & Biểu đồ 4 theo đơn vị -->
     <div class="grid-2">
       <div class="card">
         <div>
-          <div class="card-title">Bảng 5. Kết quả tham gia và tốt nghiệp theo đơn vị</div>
-          <div class="card-subtitle">Tổng hợp 06 khóa bồi dưỡng chuyên ngành Luyện kim tại 10 nhóm đơn vị</div>
+          <div class="card-title">2.4. Bảng 6. Kết quả tham gia và tốt nghiệp theo đơn vị</div>
+          <div class="card-subtitle">Đơn vị tính: Lượt học viên • Cập nhật chi tiết tình trạng Còn làm việc / Đã nghỉ việc / Không TN</div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th style="width:8%;">STT</th><th>Đơn vị</th><th>Tham gia</th><th>Tốt nghiệp</th><th>Tỷ lệ (%)</th></tr></thead>
+              <thead><tr><th style="width:6%;">STT</th><th>Đơn vị</th><th>Tham gia</th><th>Tốt nghiệp</th><th>TN - Còn làm</th><th>TN - Đã nghỉ</th><th>Không TN</th><th>Tỷ lệ (%)</th></tr></thead>
               <tbody>
-                <tr><td class="center">1</td><td>NM. Nguyên liệu</td><td class="num">36</td><td class="num">33</td><td class="num">91,67</td></tr>
-                <tr><td class="center">2</td><td>NM. Luyện cốc</td><td class="num">29</td><td class="num">28</td><td class="num">96,55</td></tr>
-                <tr><td class="center">3</td><td>NM. Thiêu kết – Vê viên</td><td class="num">78</td><td class="num">75</td><td class="num">96,15</td></tr>
-                <tr><td class="center">4</td><td>NM. Luyện gang 1</td><td class="num">47</td><td class="num">45</td><td class="num">97,87</td></tr>
-                <tr><td class="center">5</td><td>NM. Luyện gang 2</td><td class="num">25</td><td class="num">25</td><td class="num">100</td></tr>
-                <tr><td class="center">6</td><td>NM.HRC 1</td><td class="num">293</td><td class="num">263</td><td class="num">89,76</td></tr>
-                <tr><td class="center">7</td><td>NM. HRC 2</td><td class="num">256</td><td class="num">213</td><td class="num">83,20</td></tr>
-                <tr><td class="center">8</td><td>NM. Cán thép dài</td><td class="num">82</td><td class="num">81</td><td class="num">98,78</td></tr>
-                <tr><td class="center">9</td><td>RAY</td><td class="num">10</td><td class="num">7</td><td class="num">70,00</td></tr>
-                <tr><td class="center">10</td><td>Đơn vị khác</td><td class="num">111</td><td class="num">108</td><td class="num">98,18</td></tr>
-                <tr class="row-total"><td></td><td>Tổng</td><td class="num">967</td><td class="num">878</td><td class="num">90,80</td></tr>
+                <tr><td class="center">1</td><td>NM.NL</td><td class="num">36</td><td class="num">33</td><td class="num">33</td><td class="num">0</td><td class="num">3</td><td class="num">91,67</td></tr>
+                <tr><td class="center">2</td><td>NM.LC</td><td class="num">29</td><td class="num">28</td><td class="num">28</td><td class="num">0</td><td class="num">1</td><td class="num">96,55</td></tr>
+                <tr><td class="center">3</td><td>NM.TKVV</td><td class="num">78</td><td class="num">75</td><td class="num">70</td><td class="num">5</td><td class="num">3</td><td class="num">96,15</td></tr>
+                <tr><td class="center">4</td><td>NM.LG1</td><td class="num">47</td><td class="num">45</td><td class="num">26</td><td class="num">19</td><td class="num">2</td><td class="num">95,74</td></tr>
+                <tr><td class="center">5</td><td>NM.LG2</td><td class="num">25</td><td class="num">25</td><td class="num">22</td><td class="num">3</td><td class="num">0</td><td class="num">100</td></tr>
+                <tr><td class="center">6</td><td>NM.HRC1</td><td class="num">293</td><td class="num">263</td><td class="num">241</td><td class="num">22</td><td class="num">30</td><td class="num">89,76</td></tr>
+                <tr><td class="center">7</td><td>NM. HRC2</td><td class="num">256</td><td class="num">213</td><td class="num">194</td><td class="num">19</td><td class="num">43</td><td class="num">83,20</td></tr>
+                <tr><td class="center">8</td><td>NM.CTD</td><td class="num">82</td><td class="num">81</td><td class="num">70</td><td class="num">11</td><td class="num">1</td><td class="num">98,78</td></tr>
+                <tr><td class="center">9</td><td>RAY</td><td class="num">10</td><td class="num">7</td><td class="num">7</td><td class="num">0</td><td class="num">3</td><td class="num">70,00</td></tr>
+                <tr><td class="center">10</td><td>Đơn vị khác</td><td class="num">111</td><td class="num">108</td><td class="num">104</td><td class="num">4</td><td class="num">3</td><td class="num">97,30</td></tr>
+                <tr class="row-total"><td></td><td>Tổng</td><td class="num">967</td><td class="num">878</td><td class="num">795</td><td class="num">83</td><td class="num">89</td><td class="num">90,80</td></tr>
               </tbody>
             </table>
           </div>
@@ -924,14 +1007,14 @@
 
       <div class="card">
         <div>
-          <div class="card-title">Biểu đồ 4. So sánh tỷ lệ tốt nghiệp giữa các đơn vị</div>
-          <div class="card-subtitle">Tỷ lệ chung toàn Công ty: 90,80% • NM.HRC 1 &amp; NM.HRC 2 chiếm 56,77% quy mô tham gia</div>
+          <div class="card-title">Biểu đồ 4. Kết quả đào tạo và tình trạng làm việc sau tốt nghiệp theo đơn vị</div>
+          <div class="card-subtitle">Tỷ lệ chung: 90,80% • NM.HRC 1 &amp; NM.HRC 2 chiếm 56,77% tổng lượt tham gia</div>
           <div id="chart4-container"></div>
         </div>
         <div class="insight-box">
           <ul>
-            <li><strong>a) Quy mô tham gia:</strong> Tập trung chủ yếu tại NM.HRC 1 (293 lượt) và NM.HRC 2 (256 lượt), tổng 549 lượt (56,77%). Đơn vị khác 111 lượt (11,48%); NM. Thiêu kết – Vê viên 78 lượt; các nhà máy còn lại 10–82 lượt.</li>
-            <li><strong>b) Kết quả hoàn thành:</strong> NM.HRC 1 đạt 89,76%, NM.HRC 2 đạt 83,20% — Phòng Nhân sự phối hợp rà soát các trường hợp không đạt để cải thiện cho khóa sau. RAY đạt 70,00% nhưng chỉ 10 lượt tham gia (3/89 lượt không tốt nghiệp) nên ảnh hưởng không đáng kể.</li>
+            <li><strong>a) Về quy mô tham gia đào tạo:</strong> Quy mô đào tạo tập trung chủ yếu tại NM.HRC 1 (293 lượt) và NM.HRC 2 (256 lượt), tổng cộng 549 lượt, chiếm 56,77% tổng số lượt tham gia. Nhóm đơn vị khác có 111 lượt (11,48%); NM. Thiêu kết – Vê viên có 78 lượt; các nhà máy còn lại từ 10 đến 82 lượt.</li>
+            <li><strong>b) Về kết quả hoàn thành chương trình:</strong> Tỷ lệ tốt nghiệp có sự khác biệt giữa các đơn vị, trong đó NM.HRC 1 đạt 89,76% và NM.HRC 2 đạt 83,20%. Phòng Nhân sự sẽ phối hợp với các nhà máy và đơn vị đào tạo rà soát các trường hợp có kết quả không đạt để có biện pháp cải thiện cho khóa tiếp theo. RAY có tỷ lệ 70,00% nhưng chỉ có 10 lượt tham gia (3/89 lượt không tốt nghiệp) nên ảnh hưởng không đáng kể đến kết quả chung.</li>
           </ul>
         </div>
       </div>
@@ -942,20 +1025,20 @@
     <div class="grid-2">
       <div class="card">
         <div>
-          <div class="card-title">3.1. Tình hình duy trì và bố trí nhân sự sau đào tạo</div>
-          <div class="card-subtitle">Bảng 6 &amp; Biểu đồ 5 • 603 nhân sự tốt nghiệp (không trùng lặp) • 538 lượt đánh giá bố trí</div>
+          <div class="card-title">3.1. Bảng 7 &amp; Biểu đồ 5. Tình hình duy trì và bố trí nhân sự sau đào tạo</div>
+          <div class="card-subtitle">855 nhân sự tốt nghiệp (không trùng lặp) • 795 lượt đánh giá bố trí chuyên ngành</div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Chỉ tiêu</th><th style="width:14%;">ĐVT</th><th style="width:18%;">Số lượng</th><th style="width:16%;">Tỷ lệ</th></tr></thead>
               <tbody>
                 <tr class="row-group"><td colspan="4">I. Tình trạng làm việc của nhân sự đã tốt nghiệp</td></tr>
-                <tr><td><strong>Tổng số nhân sự đã tốt nghiệp</strong></td><td class="center">Người</td><td class="num"><strong>603</strong></td><td class="num"><strong>100%</strong></td></tr>
-                <tr><td>Còn làm việc</td><td class="center">Người</td><td class="num">521</td><td class="num">86,4%</td></tr>
-                <tr><td>Đã nghỉ việc</td><td class="center">Người</td><td class="num">82</td><td class="num">13,6%</td></tr>
-                <tr class="row-group"><td colspan="4">II. Kết quả bố trí công việc theo chuyên ngành đối với nhân sự còn làm việc</td></tr>
-                <tr><td><strong>Tổng số lượt đánh giá</strong></td><td class="center">Lượt</td><td class="num"><strong>538</strong></td><td class="num"><strong>100%</strong></td></tr>
-                <tr><td>Bố trí tại vị trí phù hợp với chuyên ngành đào tạo</td><td class="center">Lượt</td><td class="num">367</td><td class="num">68,2%</td></tr>
-                <tr><td>Đang đảm nhiệm các vị trí khác</td><td class="center">Lượt</td><td class="num">171</td><td class="num">31,8%</td></tr>
+                <tr><td><strong>Tổng số nhân sự đã tốt nghiệp</strong></td><td class="center">Người</td><td class="num"><strong>855</strong></td><td class="num"><strong>100%</strong></td></tr>
+                <tr><td>Còn làm việc</td><td class="center">Người</td><td class="num">773</td><td class="num">90,4%</td></tr>
+                <tr><td>Đã nghỉ việc</td><td class="center">Người</td><td class="num">82</td><td class="num">9,6%</td></tr>
+                <tr class="row-group"><td colspan="4">II. Kết quả bố trí công việc theo chuyên ngành đã đào tạo đối với nhân sự còn làm việc</td></tr>
+                <tr><td><strong>Tổng số lượt bố trí</strong></td><td class="center">Lượt</td><td class="num"><strong>795</strong></td><td class="num"><strong>100%</strong></td></tr>
+                <tr><td>Bố trí vị trí có yêu cầu chuyên môn phù hợp chuyên ngành đào tạo</td><td class="center">Lượt</td><td class="num">591</td><td class="num">74,3%</td></tr>
+                <tr><td>Đang đảm nhiệm các vị trí khác</td><td class="center">Lượt</td><td class="num">204</td><td class="num">25,7%</td></tr>
               </tbody>
             </table>
           </div>
@@ -963,38 +1046,249 @@
         </div>
         <div class="insight-box good">
           <ul>
-            <li><strong>Duy trì (86,4%):</strong> 521/603 nhân sự tốt nghiệp còn làm việc; cần xem xét thêm thời gian sau tốt nghiệp và biến động giữa các khóa để đánh giá đầy đủ.</li>
-            <li><strong>Bố trí (68,2%):</strong> 367/538 lượt đánh giá (gần 7/10 lượt) đang làm đúng chuyên ngành; 171 lượt (31,8%) đảm nhiệm vị trí khác.</li>
+            <li><strong>a) Duy trì nhân sự (90,4%):</strong> Trong tổng số 855 nhân sự đã tốt nghiệp, có 773 người còn làm việc tại Công ty, chiếm 90,4% (82 người đã nghỉ việc, chiếm 9,6%). Trong nhóm còn làm việc, có 06 nhân sự từng nghỉ việc sau đó quay trở lại làm việc tại Công ty (RAY 03 người, NM.LG2 có 01 người và Đơn vị khác 02 người). Kết quả cho thấy phần lớn nhân sự đã qua đào tạo tiếp tục được duy trì, nhưng cần xem xét thêm thời gian sau tốt nghiệp và tình hình biến động nhân sự giữa các khóa để đánh giá đầy đủ.</li>
+            <li><strong>b) Bố trí, sử dụng nhân sự (74,3%):</strong> Trong 795 lượt đánh giá, 591 lượt (74,3%) được bố trí tại vị trí có yêu cầu chuyên môn phù hợp với chuyên ngành đã đào tạo; 204 lượt (25,7%) đang đảm nhiệm vị trí khác. Chỉ tiêu này đo mức độ phù hợp giữa chuyên ngành và vị trí công việc; mức độ vận dụng kiến thức được đánh giá riêng tại Mục III.3.3.</li>
           </ul>
         </div>
       </div>
 
       <div class="card">
         <div>
-          <div class="card-title">3.2. Đáp ứng nhu cầu theo vị trí &amp; 3.3. Vận dụng kiến thức</div>
-          <div class="card-subtitle">Bảng 7 • Tổng nhu cầu định biên 1.114 (NCLK1: 507; NCLK2: 607) • Dự phòng ~5% (56 nhân sự)</div>
+          <div class="card-title">3.2.1. Bảng 8 &amp; Biểu đồ 6. Mức độ đáp ứng nhu cầu đào tạo theo nhóm</div>
+          <div class="card-subtitle">Tổng nhu cầu định biên 1.114 người (NCLK1: 507; NCLK2: 607) • Dự phòng ~5% (~56 nhân sự)</div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th style="width:8%;">STT</th><th>Chỉ tiêu</th><th>NCLK 1</th><th>NCLK 2</th><th>Tổng định biên</th></tr></thead>
+              <thead><tr><th style="width:6%;">STT</th><th>Chỉ tiêu (ĐVT: Người)</th><th>NCLK 1</th><th>NCLK 2</th><th>Tổng ĐB</th><th>Dự phòng 5%</th><th>Tổng</th></tr></thead>
               <tbody>
-                <tr><td class="center">1</td><td>Nhu cầu đào tạo</td><td class="num">507</td><td class="num">607</td><td class="num">1.114</td></tr>
-                <tr><td class="center">2</td><td>Đã đáp ứng</td><td class="num">332</td><td class="num">282</td><td class="num">614</td></tr>
-                <tr><td class="center">3</td><td>Chưa đáp ứng</td><td class="num">175</td><td class="num">325</td><td class="num">500</td></tr>
-                <tr><td class="center">4</td><td>Dự kiến đào tạo - đúng chuyên ngành</td><td class="num">70</td><td class="num">116</td><td class="num">186</td></tr>
-                <tr><td class="center">5</td><td>Nhu cầu dự kiến còn lại</td><td class="num">105</td><td class="num">209</td><td class="num">314</td></tr>
-                <tr class="row-total"><td colspan="2">Tỷ lệ đáp ứng hiện tại</td><td class="num">65,5%</td><td class="num">46,5%</td><td class="num">55,1%</td></tr>
-                <tr class="row-total"><td colspan="2">Tỷ lệ đáp ứng dự kiến sau kế hoạch</td><td class="num">79,3%</td><td class="num">65,6%</td><td class="num">71,8%</td></tr>
+                <tr><td class="center">1</td><td>Nhu cầu đào tạo (*)</td><td class="num">507</td><td class="num">607</td><td class="num">1.114</td><td class="num">56</td><td class="num">1.170</td></tr>
+                <tr><td class="center">2</td><td>Đã đáp ứng</td><td class="num">332</td><td class="num">282</td><td class="num">614</td><td class="center">–</td><td class="num">614</td></tr>
+                <tr><td class="center">3</td><td>Chưa đáp ứng</td><td class="num">175</td><td class="num">325</td><td class="num">500</td><td class="center">–</td><td class="num">500</td></tr>
+                <tr><td class="center">4</td><td>Dự kiến đào tạo</td><td class="num">70</td><td class="num">243</td><td class="num">313</td><td class="center">–</td><td class="num">313</td></tr>
+                <tr><td class="center">5</td><td>Nhu cầu dự kiến còn lại</td><td class="num">105</td><td class="num">82</td><td class="num">187</td><td class="center">–</td><td class="num">187</td></tr>
+                <tr class="row-total"><td colspan="2">Tỷ lệ đáp ứng hiện tại</td><td class="num">65,5%</td><td class="num">46,45%</td><td class="num">55,1%</td><td class="center">–</td><td class="num">52,48%</td></tr>
+                <tr class="row-total"><td colspan="2">Tỷ lệ đáp ứng dự kiến sau KH</td><td class="num">79,3%</td><td class="num">86,49%</td><td class="num">83,21%</td><td class="center">–</td><td class="num">79,23%</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="footnote">Ghi chú: NCLK1 và NCLK2 không trùng lặp theo nhân sự. 186 nhân sự dự kiến đào tạo chưa tính vào tỷ lệ hiện tại. Nhu cầu dự phòng ~5% (~56 nhân sự) thống kê riêng với nhóm ngoài định biên.</div>
+          <div id="chart6-nclk-container" style="margin-top:12px;"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Đã đáp ứng</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#2563eb;"></span>Dự kiến ĐT - đúng CN</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span>Nhu cầu dự kiến còn lại</span>
+          </div>
         </div>
         <div class="insight-box">
           <ul>
-            <li><strong>Đáp ứng nhu cầu:</strong> Hiện đạt 614/1.114 (55,1%; NCLK1 65,5% cao hơn NCLK2 46,5%), còn 500 chưa đáp ứng. Nếu 186 nhân sự dự kiến đạt yêu cầu, tỷ lệ tăng lên 71,8%, còn lại 314 trường hợp.</li>
-            <li><strong>3.3. Vận dụng kiến thức:</strong> Kết quả tốt nghiệp và bố trí đúng vị trí mới là cơ sở ban đầu; cần đối chiếu nội dung chương trình với yêu cầu công việc và kết quả ứng dụng thực tế tại các đơn vị để đánh giá thực chất.</li>
+            <li><strong>Đáp ứng danh mục vị trí (Bảng 8):</strong> Hiện đạt 614/1.114 (55,1%; NCLK1 65,5% cao hơn NCLK2 46,45%), còn thiếu 500 người. Với kế hoạch đào tạo 313 học viên khóa 2027–2028 (70 NCLK1, 243 NCLK2), tỷ lệ đáp ứng dự kiến tăng lên <strong>83,21%</strong> theo định biên (<strong>79,23%</strong> khi tính cả 5% dự phòng), nhu cầu còn lại <strong>187 người</strong> (105 NCLK1, 82 NCLK2).</li>
+            <li><strong>3.3. Vận dụng kiến thức:</strong> Kết quả tốt nghiệp và bố trí đúng vị trí mới là cơ sở ban đầu, chưa phản ánh đầy đủ mức độ vận dụng kiến thức. Để đánh giá thực chất, cần đối chiếu nội dung chương trình với yêu cầu công việc và kết quả ứng dụng tại các đơn vị.</li>
           </ul>
         </div>
+      </div>
+    </div>
+
+    <!-- MỚI: 3.2.2 Bảng 9 & Biểu đồ 7 - Đáp ứng theo từng nhà máy -->
+    <div class="grid-2">
+      <div class="card">
+        <div>
+          <div class="card-title">3.2.2. Bảng 9. Nhu cầu và mức độ đáp ứng đào tạo theo từng nhà máy</div>
+          <div class="card-subtitle">Đơn vị tính: Người • Đã bao gồm nhu cầu theo định biên và nhu cầu dự phòng (~5% tổng NCLK1+NCLK2)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Đơn vị</th><th>Nhu cầu</th><th>Đã ĐT</th><th>Còn lại</th><th>Dự kiến ĐT</th><th>Còn thiếu sau ĐT</th><th>Dự phòng</th><th>Đáp ứng DK (*)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>NM.NL</strong></td><td class="num">96</td><td class="num">34</td><td class="num">62</td><td class="num">38</td><td class="num">24</td><td class="center">–</td><td class="num">75,0%</td></tr>
+                <tr><td><strong>NM.LC</strong></td><td class="num">83</td><td class="num">28</td><td class="num">55</td><td class="num">29</td><td class="num">26</td><td class="center">–</td><td class="num">68,7%</td></tr>
+                <tr><td><strong>NM.TKVV</strong></td><td class="num">145</td><td class="num">81</td><td class="num">64</td><td class="num">36</td><td class="num">28</td><td class="center">–</td><td class="num">80,7%</td></tr>
+                <tr><td><strong>NM.LG1</strong></td><td class="num">53</td><td class="num">43</td><td class="num">10</td><td class="num">19</td><td class="center">–</td><td class="num">9</td><td class="num">100%</td></tr>
+                <tr><td><strong>NM.LG2</strong></td><td class="num">35</td><td class="num">34</td><td class="num">1</td><td class="num">6</td><td class="center">–</td><td class="num">5</td><td class="num">100%</td></tr>
+                <tr><td><strong>NM.HRC1</strong></td><td class="num">315</td><td class="num">262</td><td class="num">53</td><td class="num">56</td><td class="center">–</td><td class="num">3</td><td class="num">100%</td></tr>
+                <tr><td><strong>NM.HRC2</strong></td><td class="num">259</td><td class="num">222</td><td class="num">37</td><td class="num">47</td><td class="center">–</td><td class="num">10</td><td class="num">100%</td></tr>
+                <tr><td><strong>NM.CTD</strong></td><td class="num">112</td><td class="num">75</td><td class="num">37</td><td class="num">18</td><td class="num">19</td><td class="center">–</td><td class="num">83,0%</td></tr>
+                <tr><td><strong>RAY</strong></td><td class="num">72</td><td class="num">35</td><td class="num">37</td><td class="num">39</td><td class="center">–</td><td class="num">2</td><td class="num">100%</td></tr>
+                <tr class="row-total"><td>Tổng 09 Nhà máy</td><td class="num">1.170</td><td class="num">814</td><td class="num">356</td><td class="num">288</td><td class="num">97</td><td class="num">29</td><td class="num">91,71%</td></tr>
+                <tr><td><em>P.QLCL (tham chiếu)</em></td><td class="center">–</td><td class="center">–</td><td class="center">–</td><td class="num">25</td><td class="center">–</td><td class="center">–</td><td class="center">–</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footnote">Ghi chú: a) Nhu cầu trên đã bao gồm Nhu cầu theo định biên và Nhu cầu dự phòng (~5% tổng nhu cầu NCLK1 và NCLK2, thống kê riêng với nhóm ngoài định biên, dự phòng khoảng 56 nhân sự). b) Phần vượt mốc 100% là nhu cầu đào tạo dự phòng, không tính vào tỷ lệ đáp ứng nhu cầu định biên chung. c) Số liệu “Đã đào tạo” tại Bảng 9 (814 người/851 lượt) phản ánh nhân sự đã qua đào tạo Luyện kim hiện làm việc tại 09 nhà máy (gồm NCLK, liên thông – VB2, chính quy và 04 nhân sự quay lại làm việc). Khối chức năng, hỗ trợ (92 người đã ĐT và 25 HV P.QLCL đăng ký khóa tới, nâng quy mô lên 313 HV) thống kê riêng.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title">Biểu đồ 7. Tiến độ đáp ứng nhu cầu đào tạo theo nhà máy</div>
+          <div class="card-subtitle">Tỷ lệ chung dự kiến: 91,7% • Thanh biểu thị tỷ lệ so với nhu cầu định biên của từng đơn vị</div>
+          <div id="chart7-plant-container"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Đã đào tạo</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#2563eb;"></span>Dự kiến ĐT (trong định biên)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#e2e8f0;"></span>Còn thiếu sau ĐT</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#8b5cf6;"></span>Dự phòng (vượt 100%)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- MỚI THÊM: 3.2.3 Bảng 10 & Biểu đồ 8 (Cấp ĐVTC) -->
+    <div class="grid-2">
+      <div class="card">
+        <div>
+          <div class="card-title">3.2.3. Bảng 10. Tình hình đáp ứng nhu cầu đào tạo theo Cấp đơn vị tổ chức (ĐVTC)</div>
+          <div class="card-subtitle">Đơn vị tính: Người (không trùng mã nhân viên) • Tổng 09 nhà máy và khối Khác (tham chiếu)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cấp ĐVTC</th><th>NCLK1</th><th>NCLK2</th><th>Tổng NC</th><th>NC có DP 5%</th>
+                  <th>Đã ĐT còn làm</th><th>Nghỉ quay lại</th><th>Nghỉ chưa QL</th><th>Dự kiến 27–28</th><th>Còn lại</th><th>Hiện tại</th><th>Sau ĐT</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>C6</strong></td><td class="num">49</td><td class="num">0</td><td class="num">49</td><td class="num">51</td><td class="num">35</td><td class="num">0</td><td class="num">2</td><td class="num">7</td><td class="num">9</td><td class="num">68,6%</td><td class="num">82,4%</td></tr>
+                <tr><td><strong>C7</strong></td><td class="num">256</td><td class="num">0</td><td class="num">256</td><td class="num">269</td><td class="num">179</td><td class="num">0</td><td class="num">5</td><td class="num">28</td><td class="num">62</td><td class="num">66,5%</td><td class="num">77,0%</td></tr>
+                <tr><td><strong>Kỹ sư / CV</strong></td><td class="num">199</td><td class="num">9</td><td class="num">208</td><td class="num">218</td><td class="num">165</td><td class="num">1</td><td class="num">24</td><td class="num">37</td><td class="num">15</td><td class="num">76,1%</td><td class="num">93,1%</td></tr>
+                <tr><td><strong>Còn lại</strong></td><td class="num">3</td><td class="num">598</td><td class="num">601</td><td class="num">631</td><td class="num">431</td><td class="num">3</td><td class="num">55</td><td class="num">216</td><td class="num">-19</td><td class="num">68,8%</td><td class="num">103,0%</td></tr>
+                <tr class="row-total"><td>Tổng 09 NM</td><td class="num">507</td><td class="num">607</td><td class="num">1.114</td><td class="num">1.169*</td><td class="num">810</td><td class="num">4</td><td class="num">86</td><td class="num">288</td><td class="num">67</td><td class="num">69,6%</td><td class="num">94,3%</td></tr>
+                <tr><td><em>Khối khác (TC)</em></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">90</td><td class="num">2</td><td class="num">4</td><td class="num">25</td><td class="center">–</td><td class="center">–</td><td class="center">–</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footnote">Ghi chú: a) Tổng NC có DP 5% là 1.169 người khi làm tròn theo 04 nhóm cấp ĐVTC (chênh 01 người so với Bảng 9 do làm tròn theo phân xưởng). b) Khối chức năng, hỗ trợ (92 người/95 lượt đã ĐT, 25 HV dự kiến) thống kê riêng. c) Nhóm “Nghỉ việc chưa quay lại” theo dõi riêng, không tính vào tỷ lệ đáp ứng.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title">Biểu đồ 8. Tiến độ đáp ứng nhu cầu đào tạo theo Cấp đơn vị tổ chức</div>
+          <div class="card-subtitle">So sánh tỷ lệ đáp ứng hiện tại (69,6%) và dự kiến sau khóa 2027–2028 (94,3%) tại 09 nhà máy</div>
+          <div id="chart8-dvtc-container"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Tỷ lệ đáp ứng hiện tại (%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#2563eb;"></span>Tỷ lệ đáp ứng dự kiến sau ĐT (%)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MỚI THÊM: 3.2.4 Bảng 11 (Chi tiết theo Xưởng/Bộ phận + Bộ lọc theo Nhà máy) -->
+    <div class="card full">
+      <div class="card-title">3.2.4. Bảng 11. Mức độ đáp ứng nhu cầu đào tạo chi tiết theo Xưởng / Bộ phận</div>
+      <div class="card-subtitle">Chọn nhà máy bên dưới để lọc nhanh hoặc xem toàn bộ • Tổng 09 Nhà máy: Hiện tại 69,6% &rarr; Sau khóa 2027–2028: 94,2% (Khối khác thống kê tham chiếu riêng)</div>
+      <div class="plant-filter" id="b11-filter">
+        <button type="button" class="pf-btn active" onclick="filterB11('ALL', this)">Tất cả (10)</button>
+        <button type="button" class="pf-btn" onclick="filterB11('NM.NL', this)">NM.NL</button>
+        <button type="button" class="pf-btn" onclick="filterB11('NM.LC', this)">NM.LC</button>
+        <button type="button" class="pf-btn" onclick="filterB11('NM.TKVV', this)">NM.TKVV</button>
+        <button type="button" class="pf-btn" onclick="filterB11('NM.LG1', this)">NM.LG1</button>
+        <button type="button" class="pf-btn" onclick="filterB11('NM.LG2', this)">NM.LG2</button>
+        <button type="button" class="pf-btn" onclick="filterB11('NM.HRC1', this)">NM.HRC1</button>
+        <button type="button" class="pf-btn" onclick="filterB11('NM.HRC2', this)">NM.HRC2</button>
+        <button type="button" class="pf-btn" onclick="filterB11('NM.CTD', this)">NM.CTD</button>
+        <button type="button" class="pf-btn" onclick="filterB11('RAY', this)">RAY</button>
+        <button type="button" class="pf-btn" onclick="filterB11('Khác', this)">Khác</button>
+      </div>
+      <div class="table-wrap b11-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2">STT</th><th rowspan="2">Tên đơn vị / Xưởng</th>
+              <th colspan="4">Nhu cầu</th><th colspan="3">Đã đào tạo</th>
+              <th rowspan="2">Sắp ĐT</th><th rowspan="2">Còn lại</th>
+              <th colspan="2">Tỷ lệ đáp ứng</th><th rowspan="2">Ghi chú</th>
+            </tr>
+            <tr>
+              <th>NCLK1</th><th>NCLK2</th><th>Tổng NC</th><th>DP 5%</th>
+              <th>Còn làm</th><th>Nghỉ QL</th><th>Chưa QL</th>
+              <th>Hiện tại</th><th>Sau 27–28</th>
+            </tr>
+          </thead>
+          <tbody id="b11-tbody">
+<tr class="b11-parent" data-plant="NM.NL"><td class="center">1</td><td>NM.NL</td><td class="num">52</td><td class="num">39</td><td class="num">91</td><td class="num">96</td><td class="num">34</td><td class="num">0</td><td class="num">0</td><td class="num">38</td><td class="num">24</td><td class="num">35,4%</td><td class="num">75,0%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.NL"><td class="center">1.1</td><td style="padding-left:20px;">X. Bãi liệu 1</td><td class="num">10</td><td class="num">9</td><td class="num">19</td><td class="num">20</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">10</td><td class="num">2</td><td class="num">40,0%</td><td class="num">90,0%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.NL"><td class="center">1.2</td><td style="padding-left:20px;">X. Chế biến nguyên liệu</td><td class="num">11</td><td class="num">6</td><td class="num">17</td><td class="num">18</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">8</td><td class="num">2</td><td class="num">44,4%</td><td class="num">88,9%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.NL"><td class="center">1.3</td><td style="padding-left:20px;">X. Chế biến xỉ</td><td class="num">10</td><td class="num">12</td><td class="num">22</td><td class="num">23</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">6</td><td class="num">9</td><td class="num">34,8%</td><td class="num">60,9%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.NL"><td class="center">1.4</td><td style="padding-left:20px;">X. Bãi liệu 2</td><td class="num">11</td><td class="num">12</td><td class="num">23</td><td class="num">24</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">8</td><td class="num">8</td><td class="num">33,3%</td><td class="num">66,7%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.NL"><td class="center">1.5</td><td style="padding-left:20px;">Chung</td><td class="num">10</td><td class="num">0</td><td class="num">10</td><td class="num">11</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">6</td><td class="num">3</td><td class="num">18,2%</td><td class="num">72,7%</td><td class="center"></td></tr>
+<tr class="b11-parent" data-plant="NM.LC"><td class="center">2</td><td>NM.LC</td><td class="num">43</td><td class="num">36</td><td class="num">79</td><td class="num">83</td><td class="num">28</td><td class="num">0</td><td class="num">0</td><td class="num">29</td><td class="num">26</td><td class="num">33,7%</td><td class="num">68,7%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.LC"><td class="center">2.1</td><td style="padding-left:20px;">X. Nguyên liệu, thành phẩm 1</td><td class="num">10</td><td class="num">21</td><td class="num">31</td><td class="num">33</td><td class="num">9</td><td class="num">0</td><td class="num">0</td><td class="num">14</td><td class="num">10</td><td class="num">27,3%</td><td class="num">69,7%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.LC"><td class="center">2.2</td><td style="padding-left:20px;">X. Cốc 1</td><td class="num">10</td><td class="num">0</td><td class="num">10</td><td class="num">11</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">5</td><td class="num">2</td><td class="num">36,4%</td><td class="num">81,8%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.LC"><td class="center">2.3</td><td style="padding-left:20px;">X. Cốc 2</td><td class="num">10</td><td class="num">0</td><td class="num">10</td><td class="num">11</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">3</td><td class="num">36,4%</td><td class="num">72,7%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.LC"><td class="center">2.4</td><td style="padding-left:20px;">X. Nguyên liệu, thành phẩm 2</td><td class="num">10</td><td class="num">15</td><td class="num">25</td><td class="num">26</td><td class="num">11</td><td class="num">0</td><td class="num">0</td><td class="num">6</td><td class="num">9</td><td class="num">42,3%</td><td class="num">65,4%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.LC"><td class="center">2.5</td><td style="padding-left:20px;">Chung</td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">0,0%</td><td class="num">0,0%</td><td class="center"></td></tr>
+<tr class="b11-parent" data-plant="NM.TKVV"><td class="center">3</td><td>NM.TKVV</td><td class="num">48</td><td class="num">90</td><td class="num">138</td><td class="num">145</td><td class="num">81</td><td class="num">0</td><td class="num">6</td><td class="num">36</td><td class="num">28</td><td class="num">55,9%</td><td class="num">80,7%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.TKVV"><td class="center">3.1</td><td style="padding-left:20px;">X. Thiêu kết 1</td><td class="num">9</td><td class="num">15</td><td class="num">24</td><td class="num">25</td><td class="num">17</td><td class="num">0</td><td class="num">0</td><td class="num">7</td><td class="num">1</td><td class="num">68,0%</td><td class="num">96,0%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.TKVV"><td class="center">3.2</td><td style="padding-left:20px;">X. Vê Viên</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">-</td><td class="num">-</td><td class="center">Định biên cũ</td></tr>
+<tr class="b11-child" data-plant="NM.TKVV"><td class="center">3.3</td><td style="padding-left:20px;">X. Vê Viên 1</td><td class="num">6</td><td class="num">6</td><td class="num">12</td><td class="num">13</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">2</td><td class="num">61,5%</td><td class="num">84,6%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.TKVV"><td class="center">3.4</td><td style="padding-left:20px;">X. Lò vôi 1</td><td class="num">6</td><td class="num">18</td><td class="num">24</td><td class="num">25</td><td class="num">15</td><td class="num">0</td><td class="num">0</td><td class="num">7</td><td class="num">3</td><td class="num">60,0%</td><td class="num">88,0%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.TKVV"><td class="center">3.5</td><td style="padding-left:20px;">X. Thiêu kết 2</td><td class="num">9</td><td class="num">12</td><td class="num">21</td><td class="num">22</td><td class="num">12</td><td class="num">0</td><td class="num">0</td><td class="num">8</td><td class="num">2</td><td class="num">54,5%</td><td class="num">90,9%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.TKVV"><td class="center">3.6</td><td style="padding-left:20px;">X. Vê viên 2</td><td class="num">3</td><td class="num">12</td><td class="num">15</td><td class="num">16</td><td class="num">9</td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">5</td><td class="num">56,3%</td><td class="num">68,8%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.TKVV"><td class="center">3.7</td><td style="padding-left:20px;">X. Lò vôi 2</td><td class="num">3</td><td class="num">15</td><td class="num">18</td><td class="num">19</td><td class="num">4</td><td class="num">0</td><td class="num">1</td><td class="num">4</td><td class="num">11</td><td class="num">21,1%</td><td class="num">42,1%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.TKVV"><td class="center">3.8</td><td style="padding-left:20px;">X. Lò quay đáy</td><td class="num">3</td><td class="num">12</td><td class="num">15</td><td class="num">16</td><td class="num">5</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">11</td><td class="num">31,3%</td><td class="num">31,3%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.TKVV"><td class="center">3.9</td><td style="padding-left:20px;">X. Phụ trợ 1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">7</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-7</td><td class="num">-</td><td class="num">-</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.TKVV"><td class="center">3.10</td><td style="padding-left:20px;">X. Phụ trợ 2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-4</td><td class="num">-</td><td class="num">-</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.TKVV"><td class="center">3.11</td><td style="padding-left:20px;">X. Chế biến xỉ thép</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">-</td><td class="num">-</td><td class="center">Định biên cũ</td></tr>
+<tr class="b11-child" data-plant="NM.TKVV"><td class="center">3.12</td><td style="padding-left:20px;">Chung</td><td class="num">9</td><td class="num">0</td><td class="num">9</td><td class="num">9</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">5</td><td class="num">4</td><td class="num">0,0%</td><td class="num">55,6%</td><td class="center"></td></tr>
+<tr class="b11-parent" data-plant="NM.LG1"><td class="center">4</td><td>NM.LG1</td><td class="num">50</td><td class="num">0</td><td class="num">50</td><td class="num">53</td><td class="num">43</td><td class="num">0</td><td class="num">22</td><td class="num">19</td><td class="num">-9</td><td class="num">81,1%</td><td class="num">117,0%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.LG1"><td class="center">4.1</td><td style="padding-left:20px;">X. Lò cao 1</td><td class="num">6</td><td class="num">0</td><td class="num">6</td><td class="num">6</td><td class="num">9</td><td class="num">0</td><td class="num">4</td><td class="num">7</td><td class="num">-10</td><td class="num">150,0%</td><td class="num">266,7%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.LG1"><td class="center">4.2</td><td style="padding-left:20px;">X. Lò cao 2</td><td class="num">11</td><td class="num">0</td><td class="num">11</td><td class="num">12</td><td class="num">10</td><td class="num">0</td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">83,3%</td><td class="num">83,3%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.LG1"><td class="center">4.3</td><td style="padding-left:20px;">X. Lò cao 3</td><td class="num">11</td><td class="num">0</td><td class="num">11</td><td class="num">12</td><td class="num">11</td><td class="num">0</td><td class="num">4</td><td class="num">0</td><td class="num">1</td><td class="num">91,7%</td><td class="num">91,7%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.LG1"><td class="center">4.4</td><td style="padding-left:20px;">X. Lò cao 4</td><td class="num">11</td><td class="num">0</td><td class="num">11</td><td class="num">12</td><td class="num">9</td><td class="num">0</td><td class="num">3</td><td class="num">7</td><td class="num">-4</td><td class="num">75,0%</td><td class="num">133,3%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.LG1"><td class="center">4.5</td><td style="padding-left:20px;">Chung</td><td class="num">11</td><td class="num">0</td><td class="num">11</td><td class="num">12</td><td class="num">4</td><td class="num">0</td><td class="num">9</td><td class="num">5</td><td class="num">3</td><td class="num">33,3%</td><td class="num">75,0%</td><td class="center"></td></tr>
+<tr class="b11-parent" data-plant="NM.LG2"><td class="center">5</td><td>NM.LG2</td><td class="num">33</td><td class="num">0</td><td class="num">33</td><td class="num">35</td><td class="num">33</td><td class="num">1</td><td class="num">3</td><td class="num">6</td><td class="num">-5</td><td class="num">97,1%</td><td class="num">114,3%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.LG2"><td class="center">5.1</td><td style="padding-left:20px;">X. Lò cao 5</td><td class="num">14</td><td class="num">0</td><td class="num">14</td><td class="num">15</td><td class="num">13</td><td class="num">0</td><td class="num">1</td><td class="num">3</td><td class="num">-1</td><td class="num">86,7%</td><td class="num">106,7%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.LG2"><td class="center">5.2</td><td style="padding-left:20px;">X. Lò cao 6</td><td class="num">14</td><td class="num">0</td><td class="num">14</td><td class="num">15</td><td class="num">16</td><td class="num">0</td><td class="num">2</td><td class="num">1</td><td class="num">-2</td><td class="num">106,7%</td><td class="num">113,3%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.LG2"><td class="center">5.3</td><td style="padding-left:20px;">Chung</td><td class="num">5</td><td class="num">0</td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num">1</td><td class="num">0</td><td class="num">2</td><td class="num">-2</td><td class="num">100,0%</td><td class="num">140,0%</td><td class="center"></td></tr>
+<tr class="b11-parent" data-plant="NM.HRC1"><td class="center">6</td><td>NM.HRC1</td><td class="num">138</td><td class="num">162</td><td class="num">300</td><td class="num">315</td><td class="num">262</td><td class="num">0</td><td class="num">26</td><td class="num">56</td><td class="num">-3</td><td class="num">83,2%</td><td class="num">101,0%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.HRC1"><td class="center">6.1</td><td style="padding-left:20px;">X. CBSX</td><td class="num">17</td><td class="num">0</td><td class="num">17</td><td class="num">18</td><td class="num">16</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">88,9%</td><td class="num">94,4%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.HRC1"><td class="center">6.2</td><td style="padding-left:20px;">Luyện thép</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">-</td><td class="num">-</td><td class="center">Định biên cũ</td></tr>
+<tr class="b11-child" data-plant="NM.HRC1"><td class="center">6.3</td><td style="padding-left:20px;">X. Lò thổi</td><td class="num">23</td><td class="num">0</td><td class="num">23</td><td class="num">24</td><td class="num">19</td><td class="num">0</td><td class="num">6</td><td class="num">0</td><td class="num">5</td><td class="num">79,2%</td><td class="num">79,2%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.HRC1"><td class="center">6.4</td><td style="padding-left:20px;">X. Tinh luyện</td><td class="num">17</td><td class="num">69</td><td class="num">86</td><td class="num">90</td><td class="num">65</td><td class="num">0</td><td class="num">5</td><td class="num">27</td><td class="num">-2</td><td class="num">72,2%</td><td class="num">102,2%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.HRC1"><td class="center">6.5</td><td style="padding-left:20px;">X. Ủ xỉ</td><td class="num">4</td><td class="num">0</td><td class="num">4</td><td class="num">4</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">25,0%</td><td class="num">25,0%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.HRC1"><td class="center">6.6</td><td style="padding-left:20px;">X. Đúc phôi tấm</td><td class="num">11</td><td class="num">15</td><td class="num">26</td><td class="num">27</td><td class="num">25</td><td class="num">0</td><td class="num">3</td><td class="num">3</td><td class="num">-1</td><td class="num">92,6%</td><td class="num">103,7%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.HRC1"><td class="center">6.7</td><td style="padding-left:20px;">X. Cán thép tấm</td><td class="num">12</td><td class="num">21</td><td class="num">33</td><td class="num">35</td><td class="num">37</td><td class="num">0</td><td class="num">3</td><td class="num">6</td><td class="num">-8</td><td class="num">105,7%</td><td class="num">122,9%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.HRC1"><td class="center">6.8</td><td style="padding-left:20px;">X. Đúc phôi vuông</td><td class="num">18</td><td class="num">57</td><td class="num">75</td><td class="num">79</td><td class="num">63</td><td class="num">0</td><td class="num">1</td><td class="num">11</td><td class="num">5</td><td class="num">79,7%</td><td class="num">93,7%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.HRC1"><td class="center">6.9</td><td style="padding-left:20px;">Cơ khí</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">-</td><td class="num">-</td><td class="center">Định biên cũ</td></tr>
+<tr class="b11-child" data-plant="NM.HRC1"><td class="center">6.10</td><td style="padding-left:20px;">Chung</td><td class="num">36</td><td class="num">0</td><td class="num">36</td><td class="num">38</td><td class="num">36</td><td class="num">0</td><td class="num">4</td><td class="num">8</td><td class="num">-6</td><td class="num">94,7%</td><td class="num">115,8%</td><td class="center"></td></tr>
+<tr class="b11-parent" data-plant="NM.HRC2"><td class="center">7</td><td>NM.HRC2</td><td class="num">79</td><td class="num">168</td><td class="num">247</td><td class="num">259</td><td class="num">222</td><td class="num">0</td><td class="num">19</td><td class="num">47</td><td class="num">-10</td><td class="num">85,7%</td><td class="num">103,9%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.HRC2"><td class="center">7.1</td><td style="padding-left:20px;">X. Lò thổi</td><td class="num">11</td><td class="num">30</td><td class="num">41</td><td class="num">43</td><td class="num">33</td><td class="num">0</td><td class="num">3</td><td class="num">7</td><td class="num">3</td><td class="num">76,7%</td><td class="num">93,0%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.HRC2"><td class="center">7.2</td><td style="padding-left:20px;">X. Tinh luyện</td><td class="num">10</td><td class="num">21</td><td class="num">31</td><td class="num">33</td><td class="num">28</td><td class="num">0</td><td class="num">3</td><td class="num">4</td><td class="num">1</td><td class="num">84,8%</td><td class="num">97,0%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.HRC2"><td class="center">7.3</td><td style="padding-left:20px;">X. Ủ xỉ, phụ trợ luyện thép</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">7</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-7</td><td class="num">-</td><td class="num">-</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.HRC2"><td class="center">7.4</td><td style="padding-left:20px;">X. Đúc phôi tấm</td><td class="num">13</td><td class="num">21</td><td class="num">34</td><td class="num">36</td><td class="num">44</td><td class="num">0</td><td class="num">8</td><td class="num">3</td><td class="num">-11</td><td class="num">122,2%</td><td class="num">130,6%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.HRC2"><td class="center">7.5</td><td style="padding-left:20px;">X. Cán thép tấm</td><td class="num">25</td><td class="num">96</td><td class="num">121</td><td class="num">127</td><td class="num">95</td><td class="num">0</td><td class="num">4</td><td class="num">29</td><td class="num">3</td><td class="num">74,8%</td><td class="num">97,6%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.HRC2"><td class="center">7.6</td><td style="padding-left:20px;">Chung</td><td class="num">20</td><td class="num">0</td><td class="num">20</td><td class="num">21</td><td class="num">15</td><td class="num">0</td><td class="num">1</td><td class="num">4</td><td class="num">2</td><td class="num">71,4%</td><td class="num">90,5%</td><td class="center"></td></tr>
+<tr class="b11-parent" data-plant="NM.CTD"><td class="center">8</td><td>NM.CTD</td><td class="num">45</td><td class="num">62</td><td class="num">107</td><td class="num">112</td><td class="num">75</td><td class="num">0</td><td class="num">10</td><td class="num">18</td><td class="num">19</td><td class="num">67,0%</td><td class="num">83,0%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.CTD"><td class="center">8.1</td><td style="padding-left:20px;">X. CBSX</td><td class="num">8</td><td class="num">11</td><td class="num">19</td><td class="num">20</td><td class="num">15</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">5</td><td class="num">75,0%</td><td class="num">75,0%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.CTD"><td class="center">8.2</td><td style="padding-left:20px;">X. Cán thép 1</td><td class="num">8</td><td class="num">12</td><td class="num">20</td><td class="num">21</td><td class="num">16</td><td class="num">0</td><td class="num">4</td><td class="num">3</td><td class="num">2</td><td class="num">76,2%</td><td class="num">90,5%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.CTD"><td class="center">8.3</td><td style="padding-left:20px;">X. Cán thép 2</td><td class="num">8</td><td class="num">12</td><td class="num">20</td><td class="num">21</td><td class="num">15</td><td class="num">0</td><td class="num">1</td><td class="num">3</td><td class="num">3</td><td class="num">71,4%</td><td class="num">85,7%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.CTD"><td class="center">8.4</td><td style="padding-left:20px;">X. Cán thép 3</td><td class="num">8</td><td class="num">15</td><td class="num">23</td><td class="num">24</td><td class="num">12</td><td class="num">0</td><td class="num">1</td><td class="num">3</td><td class="num">9</td><td class="num">50,0%</td><td class="num">62,5%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.CTD"><td class="center">8.5</td><td style="padding-left:20px;">X. Cán thép 4</td><td class="num">9</td><td class="num">12</td><td class="num">21</td><td class="num">22</td><td class="num">13</td><td class="num">0</td><td class="num">0</td><td class="num">9</td><td class="num">0</td><td class="num">59,1%</td><td class="num">100,0%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="NM.CTD"><td class="center">8.6</td><td style="padding-left:20px;">Chung</td><td class="num">4</td><td class="num">0</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">0</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">100,0%</td><td class="num">100,0%</td><td class="center"></td></tr>
+<tr class="b11-parent" data-plant="RAY"><td class="center">9</td><td>RAY</td><td class="num">19</td><td class="num">50</td><td class="num">69</td><td class="num">72</td><td class="num">32</td><td class="num">3</td><td class="num">0</td><td class="num">39</td><td class="num">-2</td><td class="num">48,6%</td><td class="num">102,8%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="RAY"><td class="center">9.1</td><td style="padding-left:20px;">BP.QLCL</td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num">3</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num">5</td><td class="num">-7</td><td class="num">166,7%</td><td class="num">333,3%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="RAY"><td class="center">9.2</td><td style="padding-left:20px;">BP.CN</td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num">3</td><td class="num">3</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">-1</td><td class="num">133,3%</td><td class="num">133,3%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="RAY"><td class="center">9.3</td><td style="padding-left:20px;">X. CBSX</td><td class="num">5</td><td class="num">2</td><td class="num">7</td><td class="num">7</td><td class="num">6</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">85,7%</td><td class="num">85,7%</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="RAY"><td class="center">9.4</td><td style="padding-left:20px;">X. Cơ điện</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-2</td><td class="num">-</td><td class="num">-</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="RAY"><td class="center">9.5</td><td style="padding-left:20px;">BP. Thiết bị</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-1</td><td class="num">-</td><td class="num">-</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="RAY"><td class="center">9.6</td><td style="padding-left:20px;">BDA Cán thép tấm Plate Mill</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-4</td><td class="num">-</td><td class="num">-</td><td class="center"></td></tr>
+<tr class="b11-child" data-plant="RAY"><td class="center">9.7</td><td style="padding-left:20px;">X. Sản xuất</td><td class="num">8</td><td class="num">48</td><td class="num">56</td><td class="num">59</td><td class="num">11</td><td class="num">2</td><td class="num">0</td><td class="num">34</td><td class="num">12</td><td class="num">22,0%</td><td class="num">79,7%</td><td class="center"></td></tr>
+<tr class="row-total"><td colspan="2" class="center">Tổng 09 Nhà máy</td><td class="num">507</td><td class="num">607</td><td class="num">1.114</td><td class="num">1.170</td><td class="num">810</td><td class="num">4</td><td class="num">86</td><td class="num">288</td><td class="num">68</td><td class="num">69,6%</td><td class="num">94,2%</td><td></td></tr>
+<tr class="b11-parent" data-plant="Khác"><td class="center">10</td><td>Khối đơn vị khác (tham chiếu)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">90</td><td class="num">2</td><td class="num">4</td><td class="num">25</td><td class="center">–</td><td class="center">–</td><td class="center">–</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="footnote">Ghi chú: a) Thống kê theo nhân sự thực tế, không trùng mã NV (814 người/851 lượt tại 09 NM; khối chức năng 92 người/95 lượt và 25 HV dự kiến thống kê riêng). b) Nhân sự nghỉ việc quay lại làm việc (04 tại 09 NM, 02 khối khác) được tính vào nguồn hiện có; nhóm “Chưa quay trở lại” theo dõi riêng. c) “Định biên cũ” phản ánh tên xưởng tại thời điểm nhân sự nghỉ việc, hiện không còn phát sinh nhu cầu.</div>
+
+      <div class="insight-box warn">
+        <strong>3.2.5. Nhận xét, đánh giá tổng hợp mức độ đáp ứng (Bảng 8, 9, 10, 11):</strong>
+        <ul style="margin-top:6px;">
+          <li><strong>a) Theo danh mục vị trí (Bảng 8):</strong> Hiện đạt 614/1.114 (55,1%), còn thiếu 500 người. Với kế hoạch 313 HV khóa 2027–2028 (70 NCLK1, 243 NCLK2), tỷ lệ đáp ứng dự kiến tăng lên 83,21% theo định biên (79,23% tính cả 5% dự phòng), còn lại 187 người (105 NCLK1, 82 NCLK2).</li>
+          <li><strong>b) Theo nhà máy và cấp ĐVTC (Bảng 9, 10):</strong> Tại 09 nhà máy, hiện có 814 nhân sự đã đào tạo; bổ sung 288 người khóa 2027–2028 đưa tỷ lệ đáp ứng lên 91,7%, còn thiếu 97 người (tập trung tại NM.LC 26, NM.NL 24, NM.TKVV 28, NM.CTD 19) và 29 người vượt định biên cục bộ; 05 đơn vị dự kiến đạt từ 100% (NM.LG1, NM.LG2, NM.HRC1, NM.HRC2, RAY). Theo cấp ĐVTC, nhóm quản lý C7 (77,0%, thiếu 62) và C6 (82,4%, thiếu 09) thấp nhất; Kỹ sư/CV đạt 93,1%; Còn lại đạt 103,0%.</li>
+          <li><strong>c) Chênh lệch tại cấp Xưởng/Bộ phận (Bảng 11):</strong> Một số xưởng dự kiến vẫn dưới 70% như X. Ủ xỉ – NM.HRC1 (25,0%), X. Lò quay đáy – NM.TKVV (31,3%), X. Lò vôi 2 – NM.TKVV (42,1%), X. Chế biến xỉ – NM.NL (60,9%), bộ phận Chung – NM.LC (0%). Ngược lại, một số nơi vượt 120% như BP.QLCL – RAY (333,3%), X. Lò cao 1 – NM.LG1 (266,7%), X. Đúc phôi tấm – NM.HRC2 (130,6%).</li>
+          <li><strong>Đánh giá chung:</strong> Cần rà soát danh sách đăng ký, ưu tiên 04 nhà máy còn thiếu, nhóm quản lý C6–C7 và các xưởng có tỷ lệ phủ thấp; đối chiếu đúng vị trí, chuyên ngành trước khi chốt danh sách và tiếp tục triển khai mở thêm một khóa đào tạo tiếp theo sau giai đoạn 2028 để đáp ứng nhu cầu tại các đơn vị.</li>
+        </ul>
       </div>
     </div>
 
@@ -1003,9 +1297,9 @@
     <div class="grid-2">
       <div class="card">
         <div>
-          <div class="card-title">4.1. Chi phí thực hiện 05 khóa giai đoạn 2017–2024</div>
+          <div class="card-title">4.1. Bảng 12 &amp; Biểu đồ 9. Cơ cấu chi phí 05 khóa giai đoạn 2017–2024</div>
           <div class="card-subtitle">Tổng 12,60 tỷ đồng • Bình quân 18,02 tr/lượt tham gia &amp; 20,15 tr/lượt tốt nghiệp</div>
-          <div id="chart6-container"></div>
+          <div id="chart8-cost-container"></div>
           <div class="table-wrap" style="margin-top:10px;">
             <table>
               <thead><tr><th>Khoản mục</th><th>Mức chi phí (đồng)</th><th>Tỷ trọng</th></tr></thead>
@@ -1019,30 +1313,35 @@
           </div>
         </div>
         <div class="insight-box">
-          Trợ cấp đào tạo ngoài giờ phát sinh từ khóa 2023 (căn cứ Quy chế đào tạo và lương tối thiểu vùng). Bình quân lượt tốt nghiệp (20,15 tr) cao hơn lượt tham gia (18,02 tr) vì tính trên cả lượt không tốt nghiệp. Khi lập dự toán 2027–2028, cần so sánh theo quy mô học viên và thời lượng từng khóa.
+          Chi phí trợ cấp đào tạo ngoài giờ bắt đầu phát sinh từ khóa năm 2023, khi Công ty chuyển sang học ngoài giờ (theo Quy chế đào tạo và lương tối thiểu vùng). Bình quân mỗi lượt tốt nghiệp (20,15 triệu đồng) cao hơn mỗi lượt tham gia (18,02 triệu đồng) vì tính trên cả những lượt không tốt nghiệp. Khi lập dự toán khóa 2027–2028, Phòng Nhân sự so sánh chi phí theo quy mô học viên và thời lượng từng khóa, không chỉ theo tổng kinh phí.
         </div>
       </div>
 
       <div class="card">
         <div>
-          <div class="card-title">4.2. Chi phí khóa đào tạo 2025–2026 &amp; 4.3. Đánh giá chung</div>
+          <div class="card-title">4.2. Bảng 13, Bảng 14 &amp; Biểu đồ 10. Chi phí khóa đào tạo 2025–2026</div>
           <div class="card-subtitle">Quy mô 268 học viên • Dự toán 9,91 tỷ đồng • Theo dõi thực hiện 8,65 tỷ đồng (-12,67%)</div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Khoản mục</th><th>Dự toán (đồng)</th><th>Theo dõi thực hiện</th><th>Chênh lệch</th></tr></thead>
+              <thead><tr><th>Khoản mục (Tỷ trọng dự toán)</th><th>Dự toán (đồng)</th><th>Theo dõi thực hiện</th><th>Chênh lệch</th></tr></thead>
               <tbody>
                 <tr><td>1. Chi trả đơn vị đào tạo (48,84%)</td><td class="num">4.838.051.000</td><td class="num">4.824.362.000</td><td class="num">-13.689.000</td></tr>
                 <tr><td>2. Dịch vụ, quản lý và hậu cần (24,11%)</td><td class="num">2.388.338.400</td><td class="num">2.033.483.800</td><td class="num">-354.854.600</td></tr>
                 <tr><td>3. Lưu trú và trợ cấp học viên (27,05%)</td><td class="num">2.680.257.254</td><td class="num">1.794.100.980</td><td class="num">-886.156.274</td></tr>
-                <tr class="row-total"><td>Tổng cộng</td><td class="num">9.906.646.654</td><td class="num">8.651.946.780</td><td class="num">-1.254.699.874</td></tr>
+                <tr class="row-total"><td>Tổng cộng (100%)</td><td class="num">9.906.646.654</td><td class="num">8.651.946.780</td><td class="num">-1.254.699.874</td></tr>
               </tbody>
             </table>
+          </div>
+          <div id="chart9-cost25-container" style="margin-top:10px;"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#2563eb;"></span>Dự toán (tỷ đồng)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Theo dõi thực hiện (tỷ đồng)</span>
           </div>
         </div>
         <div class="insight-box warn">
           <ul>
-            <li><strong>Khóa 2025–2026:</strong> Thấp hơn dự toán 1,25 tỷ đồng (-12,67%), tập trung ở Lưu trú &amp; trợ cấp (-33,06%) và Hậu cần (-14,86%); Chi trả đơn vị đào tạo gần sát dự toán (-0,28%). Chưa phải quyết toán cuối cùng nên chưa kết luận là tiết kiệm chính thức.</li>
-            <li><strong>4.3. Lưu ý lập kế hoạch:</strong> Xác định quy mô sát nhu cầu thực tế; rà soát học phần học chung giữa các chuyên ngành; tối ưu lịch giảng dạy, đi lại, lưu trú giảng viên; dự toán trợ cấp sát thời lượng thực tế và đối chiếu dự toán – quyết toán.</li>
+            <li><strong>4.2.3. Nhận xét khóa 2025–2026:</strong> Thấp hơn dự toán 1.254.699.874 đồng (12,67%), tập trung ở Lưu trú &amp; trợ cấp (-33,06%) và Dịch vụ, quản lý, hậu cần (-14,86%); Chi trả đơn vị đào tạo gần sát dự toán (-0,28%). Chưa phải số liệu quyết toán cuối cùng nên chưa kết luận là tiết kiệm chính thức.</li>
+            <li><strong>4.3. Đánh giá chung:</strong> Cần chú trọng xác định quy mô sát nhu cầu thực tế; rà soát học phần tổ chức chung giữa các chuyên ngành; tối ưu lịch giảng dạy, đi lại, lưu trú giảng viên; dự toán trợ cấp sát thời lượng thực tế và đối chiếu dự toán – quyết toán.</li>
           </ul>
         </div>
       </div>
@@ -1067,8 +1366,8 @@
     <div class="grid-2">
       <div class="card">
         <div>
-          <div class="card-title">Bảng 9. Nhu cầu đăng ký theo đơn vị và chuyên ngành</div>
-          <div class="card-subtitle">Nhu cầu còn lại sau KH 2027–2028: 314 nhân sự (105 NCLK1, 209 NCLK2) • Tổng đăng ký dự kiến: 313 học viên</div>
+          <div class="card-title">Bảng 15. Nhu cầu đăng ký đào tạo giai đoạn 2027–2028 theo đơn vị và chuyên ngành</div>
+          <div class="card-subtitle">Nhu cầu dự kiến còn lại sau KH 2027–2028: 187 nhân sự (105 NCLK1, 82 NCLK2) • Tổng đăng ký dự kiến: 313 học viên</div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -1090,15 +1389,15 @@
               </tbody>
             </table>
           </div>
-          <div class="footnote">Lưu ý: Quy mô 313 học viên là tổng đăng ký dự kiến của các đơn vị (gồm dự phòng và ngoài danh mục); không phải là 314 nhân sự còn thiếu theo danh mục NCLK1/NCLK2. Danh sách chính thức sẽ rà soát cụ thể trước khi mở lớp.</div>
+          <div class="footnote">Lưu ý: Quy mô 313 học viên là tổng số đăng ký dự kiến của các đơn vị (bao gồm nhân sự dự phòng và ngoài danh mục) trong đợt đào tạo sắp tới; không phải là 314 nhân sự còn thiếu theo danh mục NCLK1/NCLK2. Danh sách chính thức sẽ được rà soát, đối chiếu cụ thể theo từng vị trí trước khi gửi Nhà trường làm thủ tục mở lớp.</div>
         </div>
       </div>
 
       <div class="card">
         <div>
-          <div class="card-title">Cơ cấu đăng ký theo đơn vị &amp; 03 chuyên ngành (313 học viên)</div>
+          <div class="card-title">Biểu đồ 11. Nhu cầu đăng ký đào tạo giai đoạn 2027–2028 theo đơn vị và chuyên ngành</div>
           <div class="card-subtitle">Gang thép: 173 HV (55,3%) • Cán thép: 103 HV (32,9%) • Đúc thép: 37 HV (11,8%)</div>
-          <div id="chart7-container"></div>
+          <div id="chart10-reg-container"></div>
           <div class="chart-legend">
             <span class="legend-item"><span class="legend-swatch" style="background:#2563eb;"></span>Gang thép (55,3%)</span>
             <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Cán thép (32,9%)</span>
@@ -1211,22 +1510,27 @@
     <div class="grid-2">
       <div class="card">
         <div>
-          <div class="card-title">3. Bảng 10. So sánh dự toán kinh phí 2025–2026 và 2027–2028</div>
+          <div class="card-title">3. Bảng 16 &amp; Biểu đồ 12. So sánh dự toán kinh phí 2025–2026 và 2027–2028</div>
           <div class="card-subtitle">Tổng dự toán 2027–2028: 10.482.812.344 đồng (+5,82%) khi quy mô tăng 16,79%</div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Nội dung</th><th>Khóa 2025-2026</th><th>Khóa 2027-2028</th><th>Chênh lệch</th></tr></thead>
               <tbody>
                 <tr class="row-group"><td>Số lượng học viên theo kế hoạch</td><td class="num">268</td><td class="num">313</td><td class="num">+16,79%</td></tr>
-                <tr><td><strong>1. Chi trả đơn vị đào tạo (đồng)</strong></td><td class="num"><strong>4.838.051.000</strong></td><td class="num"><strong>4.759.708.000</strong></td><td class="num">- 1,35%</td></tr>
+                <tr><td><strong>1. Chi trả đơn vị đào tạo (đồng)</strong></td><td class="num"><strong>4.838.051.000</strong></td><td class="num"><strong>4.759.708.000</strong></td><td class="num">- 1,62%</td></tr>
                 <tr><td style="padding-left:22px;">1.1. Chi phí học phí</td><td class="num">3.628.800.000</td><td class="num">3.536.400.000</td><td class="num">- 2,55%</td></tr>
                 <tr><td style="padding-left:22px;">1.2. Chi phí khác</td><td class="num">1.209.251.000</td><td class="num">1.223.308.000</td><td class="num">+ 1,16%</td></tr>
-                <tr><td><strong>2. Chi phí hậu cần (đồng)</strong></td><td class="num"><strong>2.388.388.400</strong></td><td class="num"><strong>2.370.161.400</strong></td><td class="num">- 0,76%</td></tr>
+                <tr><td><strong>2. Chi phí hậu cần (đồng)</strong></td><td class="num"><strong>2.388.338.400</strong></td><td class="num"><strong>2.370.161.400</strong></td><td class="num">- 0,76%</td></tr>
                 <tr><td><strong>3. Chi phí lưu trú, trợ cấp học viên</strong></td><td class="num"><strong>2.680.257.254</strong></td><td class="num"><strong>3.352.942.944</strong></td><td class="num">+ 25,10%</td></tr>
                 <tr class="row-total"><td>Tổng cộng</td><td class="num">9.906.646.654</td><td class="num">10.482.812.344</td><td class="num">+ 5,82%</td></tr>
                 <tr class="row-group"><td>Học phí bình quân (đồng/HV)</td><td class="num">13.540.298</td><td class="num">11.298.403</td><td class="num">- 16,56%</td></tr>
               </tbody>
             </table>
+          </div>
+          <div id="chart11-budget-container" style="margin-top:10px;"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#64748b;"></span>Khóa 2025–2026 (tỷ đồng)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#4f46e5;"></span>Khóa 2027–2028 (tỷ đồng)</span>
           </div>
           <div class="footnote">Ghi chú: Học phần chung giữa Đúc thép &amp; Cán thép chỉ tính một lần. Lưu trú, trợ cấp tạm tính theo quy mô và thời lượng; dự toán là cơ sở đề xuất, chưa phải quyết toán.</div>
         </div>
@@ -1320,13 +1624,13 @@
       <div class="card" style="border-top:4px solid #2563EB;">
         <div>
           <div class="card-title">1.1. Kết quả 06 khóa đã hoàn thành</div>
-          <p>Từ năm 2017 đến tháng 12/2026, Công ty đã tổ chức 06 khóa bồi dưỡng, nâng cao kiến thức kỹ thuật chuyên ngành Luyện kim (Kỹ thuật Vật liệu), với <strong>967 lượt học viên tham gia, 878 lượt tốt nghiệp, đạt tỷ lệ 90,99%</strong>. Chương trình đã góp phần bổ sung kiến thức chuyên ngành, phát triển nguồn nhân lực phục vụ yêu cầu bố trí, sử dụng nhân sự tại các đơn vị sản xuất.</p>
+          <p>Từ năm 2017 đến tháng 12/2026, Công ty đã tổ chức 06 khóa bồi dưỡng, nâng cao kiến thức kỹ thuật chuyên ngành Luyện kim (Kỹ thuật Vật liệu), với <strong>967 lượt học viên tham gia, 878 lượt tốt nghiệp, đạt tỷ lệ 90,80%</strong>. Chương trình đã góp phần bổ sung kiến thức chuyên ngành, phát triển nguồn nhân lực phục vụ yêu cầu bố trí, sử dụng nhân sự tại các đơn vị sản xuất.</p>
         </div>
       </div>
       <div class="card" style="border-top:4px solid #059669;">
         <div>
           <div class="card-title">1.2. Mức độ đáp ứng &amp; Nhu cầu tiếp tục</div>
-          <p>Qua rà soát, tỷ lệ đáp ứng nhu cầu đào tạo theo danh mục vị trí hiện đạt <strong>55,1%</strong>; dự kiến tăng lên <strong>71,8%</strong> sau khi hoàn thành kế hoạch đào tạo giai đoạn 2027–2028, với điều kiện các học viên liên quan tốt nghiệp đạt yêu cầu và tiếp tục đảm nhiệm vị trí phù hợp. Nhu cầu đào tạo còn lại, cùng yêu cầu chuẩn bị nhân lực kế cận, dự phòng và phát triển sản xuất là cơ sở tiếp tục tổ chức đào tạo giai đoạn 2027–2028.</p>
+          <p>Qua rà soát, tỷ lệ đáp ứng nhu cầu đào tạo theo danh mục vị trí hiện đạt <strong>55,1%</strong> trong định biên (<strong>52,48%</strong> nếu tính cả 5% dự phòng); dự kiến tăng lên <strong>83,21%</strong> trong định biên (<strong>79,23%</strong> tổng nhu cầu) sau khi hoàn thành kế hoạch đào tạo giai đoạn 2027–2028 với 313 học viên, với điều kiện các học viên tốt nghiệp đạt yêu cầu và tiếp tục đảm nhiệm vị trí phù hợp. Nhu cầu đào tạo còn lại (<strong>187 nhân sự</strong>), cùng yêu cầu chuẩn bị nhân lực kế cận, dự phòng và phát triển sản xuất là cơ sở tiếp tục tổ chức chương trình đào tạo giai đoạn 2027–2028.</p>
         </div>
       </div>
       <div class="card" style="border-top:4px solid #4F46E5;">
@@ -1347,7 +1651,7 @@
           <tbody>
             <tr><td class="center">1</td><td><strong>Chủ trương và quy mô</strong></td><td>Chấp thuận chủ trương tổ chức 01 khóa đào tạo "Bồi dưỡng, nâng cao kiến thức kỹ thuật - các ngành Luyện kim (Kỹ thuật Vật liệu)" giai đoạn 2027–2028, đồng thời 03 chuyên ngành Gang thép, Đúc thép, Cán thép; quy mô dự kiến 313 học viên; tổng dự toán 10.482.812.344 đồng.</td></tr>
             <tr><td class="center">2</td><td><strong>Đối tượng và điều kiện</strong></td><td>Thống nhất đối tượng, điều kiện tham gia, nguyên tắc lựa chọn học viên và xác định chuyên ngành theo Mục V, làm cơ sở hoàn thiện danh sách học viên chính thức.</td></tr>
-            <tr><td class="center">3</td><td><strong>Tổ chức thực hiện</strong></td><td>Giao Phòng Nhân sự chủ trì, phối hợp với đơn vị đào tạo và các đơn vị liên quan hoàn thiện chương trình, kế hoạch tổ chức, danh sách học viên và dự toán sau thương thảo; trình cấp có thẩm quyền phê duyệt trước khi triển khai.</td></tr>
+            <tr><td class="center">3</td><td><strong>Tổ chức thực hiện</strong></td><td>– Giao Phòng Nhân sự chủ trì, phối hợp với các đơn vị liên quan hoàn thiện chương trình, kế hoạch tổ chức, danh sách học viên và dự toán kinh phí.<br>– Làm việc với Trường Vật liệu – Đại học Bách khoa Hà Nội về Chương trình đào tạo, kế hoạch tổ chức và chi phí đào tạo để lên dự toán chính thức trước khi trình phê duyệt Tờ trình.</td></tr>
             <tr><td class="center">4</td><td><strong>Trách nhiệm của các đơn vị</strong></td><td>Các đơn vị rà soát, lựa chọn đối tượng phù hợp nhu cầu sử dụng nhân sự; phối hợp tổ chức, quản lý học viên; theo dõi bố trí, sử dụng nhân sự sau đào tạo.</td></tr>
           </tbody>
         </table>
@@ -1394,7 +1698,7 @@
     });
   }
 
-  // CHART 1: Quy mô và kết quả các khóa đào tạo
+  // BIỂU ĐỒ 1: Quy mô và kết quả các khóa Kỹ sư chuyển đổi
   (function renderChart1() {
     const data = [
       { label: '2017', join: 162, grad: 162, rate: 100.00 },
@@ -1411,13 +1715,11 @@
     const barW = 28;
 
     let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">`;
-    // Grid lines
     for (let v = 0; v <= 320; v += 80) {
       const y = padT + plotH - (v / maxVal) * plotH;
       svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
       svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${v}</text>`;
     }
-    // Right axis labels (0-100%)
     [0, 25, 50, 75, 100].forEach(p => {
       const y = padT + plotH - (p / 100) * plotH;
       svg += `<text x="${W - padR + 8}" y="${y + 4}" text-anchor="start" font-size="11" fill="#f59e0b">${p}%</text>`;
@@ -1457,7 +1759,7 @@
     bindTips(el);
   })();
 
-  // CHART 2: Cơ cấu xếp loại tốt nghiệp theo khóa (100% stacked horizontal bar)
+  // BIỂU ĐỒ 2: Cơ cấu xếp loại tốt nghiệp theo khóa (06 khóa - 878 lượt)
   (function renderChart2() {
     const data = [
       { label: '2017 (162)', xs: 1, g: 16, k: 142, tbk: 3 },
@@ -1467,7 +1769,7 @@
       { label: '12/2024 (245)', xs: 1, g: 41, k: 186, tbk: 17 },
       { label: '2025 (253)', xs: 3, g: 45, k: 167, tbk: 38 }
     ];
-    const W = 820, H = 264, padL = 115, padR = 25, padT = 16, padB = 24;
+    const W = 820, H = 250, padL = 115, padR = 25, padT = 12, padB = 18;
     const plotW = W - padL - padR;
     const rowH = 36;
     const colors = { xs: '#4f46e5', g: '#10b981', k: '#2563eb', tbk: '#f59e0b' };
@@ -1498,21 +1800,21 @@
     bindTips(el);
   })();
 
-  // CHART 4: So sánh tỷ lệ tốt nghiệp giữa các đơn vị
+  // BIỂU ĐỒ 4: Kết quả đào tạo và tình trạng làm việc sau tốt nghiệp theo đơn vị
   (function renderChart4() {
     const data = [
-      { name: 'NM. Luyện gang 2', join: 25, grad: 25, rate: 100.00 },
-      { name: 'NM. Cán thép dài', join: 82, grad: 81, rate: 98.78 },
-      { name: 'Đơn vị khác',      join: 111, grad: 108, rate: 98.18 },
-      { name: 'NM. Luyện gang 1', join: 47, grad: 45, rate: 97.87 },
-      { name: 'NM. Luyện cốc',    join: 29, grad: 28, rate: 96.55 },
-      { name: 'NM. Thiêu kết – Vê viên', join: 78, grad: 75, rate: 96.15 },
-      { name: 'NM. Nguyên liệu',  join: 36, grad: 33, rate: 91.67 },
-      { name: 'NM.HRC 1',         join: 293, grad: 263, rate: 89.76 },
-      { name: 'NM. HRC 2',        join: 256, grad: 213, rate: 83.20 },
-      { name: 'RAY',              join: 10, grad: 7, rate: 70.00 }
+      { name: 'NM.LG2',     join: 25,  grad: 25,  stay: 22,  left: 3,  fail: 0,  rate: 100.00 },
+      { name: 'NM.CTD',     join: 82,  grad: 81,  stay: 70,  left: 11, fail: 1,  rate: 98.78 },
+      { name: 'Đơn vị khác',join: 111, grad: 108, stay: 104, left: 4,  fail: 3,  rate: 97.30 },
+      { name: 'NM.LC',      join: 29,  grad: 28,  stay: 28,  left: 0,  fail: 1,  rate: 96.55 },
+      { name: 'NM.TKVV',    join: 78,  grad: 75,  stay: 70,  left: 5,  fail: 3,  rate: 96.15 },
+      { name: 'NM.LG1',     join: 47,  grad: 45,  stay: 26,  left: 19, fail: 2,  rate: 95.74 },
+      { name: 'NM.NL',      join: 36,  grad: 33,  stay: 33,  left: 0,  fail: 3,  rate: 91.67 },
+      { name: 'NM.HRC1',    join: 293, grad: 263, stay: 241, left: 22, fail: 30, rate: 89.76 },
+      { name: 'NM. HRC2',   join: 256, grad: 213, stay: 194, left: 19, fail: 43, rate: 83.20 },
+      { name: 'RAY',        join: 10,  grad: 7,   stay: 7,   left: 0,  fail: 3,  rate: 70.00 }
     ];
-    const W = 820, H = 330, padL = 175, padR = 70, padT = 22, padB = 26;
+    const W = 820, H = 330, padL = 135, padR = 70, padT = 22, padB = 26;
     const plotW = W - padL - padR;
     const rowH = 28;
     const avgX = padL + (90.80 / 100) * plotW;
@@ -1522,13 +1824,12 @@
       const y = padT + i * rowH;
       const w = (d.rate / 100) * plotW;
       const color = d.rate >= 95 ? '#10b981' : (d.rate >= 90.80 ? '#2563eb' : '#f97316');
-      const tip = `<strong>${d.name}</strong><br>Tham gia: ${d.join} lượt<br>Tốt nghiệp: ${d.grad} lượt<br>Tỷ lệ: ${d.rate.toFixed(2).replace('.', ',')}%`;
+      const tip = `<strong>${d.name}</strong><br>Tham gia: ${d.join} | Tốt nghiệp: ${d.grad} (${d.rate.toFixed(2).replace('.', ',')}%)<br>Còn làm: ${d.stay} | Đã nghỉ: ${d.left} | Không TN: ${d.fail}`;
       svg += `<text x="${padL - 10}" y="${y + 15}" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">${d.name}</text>`;
       svg += `<rect x="${padL}" y="${y + 3}" width="${plotW}" height="18" rx="3" fill="#f1f5f9"/>`;
       svg += `<rect class="bar-hover" x="${padL}" y="${y + 3}" width="${w}" height="18" rx="3" fill="${color}" data-tip="${tip}"/>`;
       svg += `<text x="${padL + w + 6}" y="${y + 16}" text-anchor="start" font-size="11.5" font-weight="700" fill="${color}">${d.rate.toFixed(2).replace('.', ',')}%</text>`;
     });
-    // Reference line 90.80%
     svg += `<line x1="${avgX}" y1="${padT - 6}" x2="${avgX}" y2="${padT + data.length * rowH}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,4"/>`;
     svg += `<text x="${avgX}" y="${padT - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Tỷ lệ chung: 90,80%</text>`;
     svg += `</svg>`;
@@ -1552,31 +1853,134 @@
     return out;
   }
 
-  // CHART 5: Dual Donut (Duy trì & Bố trí nhân sự)
+  // BIỂU ĐỒ 5: Dual Donut (855 Học viên tốt nghiệp & 795 Lượt đánh giá)
   (function renderChart5() {
     const W = 820, H = 225;
     let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">`;
-    // Left donut: 603
-    svg += donutSVG(180, 108, 66, 24, [
-      { pct: 86.4, color: '#10b981', tip: '<strong>Còn làm việc</strong><br>521 người (86,4%)' },
-      { pct: 13.6, color: '#f43f5e', tip: '<strong>Đã nghỉ việc</strong><br>82 người (13,6%)' }
-    ], '603', 'Nhân sự tốt nghiệp');
-    svg += `<text x="180" y="205" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Còn làm việc: 521 (86,4%) &bull; Nghỉ việc: 82 (13,6%)</text>`;
+    svg += donutSVG(190, 108, 66, 24, [
+      { pct: 90.4, color: '#10b981', tip: '<strong>Còn làm việc</strong><br>773 người (90,4%)' },
+      { pct: 9.6,  color: '#f43f5e', tip: '<strong>Đã nghỉ việc</strong><br>82 người (9,6%)' }
+    ], '855', 'Học viên tốt nghiệp');
+    svg += `<text x="190" y="205" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Còn làm việc: 773 (90,4%) &bull; Nghỉ việc: 82 (9,6%)</text>`;
 
-    // Right donut: 538
     svg += donutSVG(610, 108, 66, 24, [
-      { pct: 68.2, color: '#2563eb', tip: '<strong>Phù hợp chuyên ngành</strong><br>367 lượt (68,2%)' },
-      { pct: 31.8, color: '#f59e0b', tip: '<strong>Vị trí khác</strong><br>171 lượt (31,8%)' }
-    ], '538', 'Lượt đánh giá');
-    svg += `<text x="610" y="205" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Đúng chuyên ngành: 367 (68,2%) &bull; Vị trí khác: 171 (31,8%)</text>`;
+      { pct: 74.3, color: '#2563eb', tip: '<strong>Phù hợp chuyên ngành</strong><br>591 lượt (74,3%)' },
+      { pct: 25.7, color: '#f59e0b', tip: '<strong>Vị trí khác</strong><br>204 lượt (25,7%)' }
+    ], '795', 'Lượt bố trí');
+    svg += `<text x="610" y="205" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Đúng chuyên ngành: 591 (74,3%) &bull; Vị trí khác: 204 (25,7%)</text>`;
     svg += `</svg>`;
     const el = document.getElementById('chart5-container');
     el.innerHTML = svg;
     bindTips(el);
   })();
 
-  // CHART 6: Cơ cấu chi phí 2017-2024
-  (function renderChart6() {
+  // BIỂU ĐỒ 6: Mức độ đáp ứng nhu cầu đào tạo theo nhóm (NCLK1, NCLK2, Tổng)
+  (function renderChart6NCLK() {
+    const data = [
+      { label: 'NCLK 1 (507)', done: 332, plan: 70,  rem: 105 },
+      { label: 'NCLK 2 (607)', done: 282, plan: 243, rem: 82 },
+      { label: 'Tổng (1.114)', done: 614, plan: 313, rem: 187 }
+    ];
+    const W = 820, H = 135, padL = 115, padR = 25, padT = 10, padB = 12;
+    const plotW = W - padL - padR;
+    const rowH = 38;
+    let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">`;
+    data.forEach((d, i) => {
+      const tot = d.done + d.plan + d.rem;
+      const y = padT + i * rowH;
+      svg += `<text x="${padL - 10}" y="${y + 18}" text-anchor="end" font-size="12" font-weight="700" fill="#1e293b">${d.label}</text>`;
+      let x = padL;
+      [
+        { k: 'Đã đáp ứng', v: d.done, c: '#10b981' },
+        { k: 'Dự kiến ĐT - đúng CN', v: d.plan, c: '#2563eb' },
+        { k: 'Nhu cầu dự kiến còn lại', v: d.rem, c: '#f59e0b' }
+      ].forEach(p => {
+        const pct = (p.v / tot) * 100;
+        const w = (p.v / tot) * plotW;
+        const tip = `<strong>${d.label}</strong><br>${p.k}: ${p.v} người (${pct.toFixed(1).replace('.', ',')}%)`;
+        svg += `<rect class="bar-hover" x="${x}" y="${y + 2}" width="${w}" height="24" fill="${p.c}" data-tip="${tip}"/>`;
+        if (pct >= 9) {
+          svg += `<text x="${x + w/2}" y="${y + 18}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${p.v} (${pct.toFixed(1).replace('.', ',')}%)</text>`;
+        }
+        x += w;
+      });
+    });
+    svg += `</svg>`;
+    const el = document.getElementById('chart6-nclk-container');
+    el.innerHTML = svg;
+    bindTips(el);
+  })();
+
+  // BIỂU ĐỒ 7: Tiến độ đáp ứng nhu cầu đào tạo theo nhà máy (Bảng 9)
+  (function renderChart7Plant() {
+    const data = [
+      { name: 'NM.LG1',  need: 53,  done: 43,  planIn: 10, miss: 0,  res: 9,  rate: 100.0 },
+      { name: 'NM.LG2',  need: 35,  done: 34,  planIn: 1,  miss: 0,  res: 5,  rate: 100.0 },
+      { name: 'NM.HRC1', need: 315, done: 262, planIn: 53, miss: 0,  res: 3,  rate: 100.0 },
+      { name: 'NM.HRC2', need: 259, done: 222, planIn: 37, miss: 0,  res: 10, rate: 100.0 },
+      { name: 'RAY',     need: 72,  done: 35,  planIn: 37, miss: 0,  res: 2,  rate: 100.0 },
+      { name: 'NM.CTD',  need: 112, done: 75,  planIn: 18, miss: 19, res: 0,  rate: 83.0 },
+      { name: 'NM.TKVV', need: 145, done: 81,  planIn: 36, miss: 28, res: 0,  rate: 80.7 },
+      { name: 'NM.NL',   need: 96,  done: 34,  planIn: 38, miss: 24, res: 0,  rate: 75.0 },
+      { name: 'NM.LC',   need: 83,  done: 28,  planIn: 29, miss: 26, res: 0,  rate: 68.7 }
+    ];
+    const W = 820, H = 330, padL = 90, padR = 75, padT = 26, padB = 22;
+    const plotW = W - padL - padR;
+    const maxPct = 122;
+    const rowH = 31;
+    const x100 = padL + (100 / maxPct) * plotW;
+    const xAvg = padL + (91.7 / maxPct) * plotW;
+
+    let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">`;
+    data.forEach((d, i) => {
+      const y = padT + i * rowH;
+      const pctDone = (d.done / d.need) * 100;
+      const pctPlan = (d.planIn / d.need) * 100;
+      const pctMiss = (d.miss / d.need) * 100;
+      const pctRes  = (d.res / d.need) * 100;
+
+      const wDone = (pctDone / maxPct) * plotW;
+      const wPlan = (pctPlan / maxPct) * plotW;
+      const wMiss = (pctMiss / maxPct) * plotW;
+      const wRes  = (pctRes  / maxPct) * plotW;
+
+      const tip = `<strong>${d.name}</strong> (Nhu cầu: ${d.need})<br>Đã ĐT: ${d.done} | Dự kiến ĐT: ${d.planIn + d.res}<br>Còn thiếu: ${d.miss} | Dự phòng: ${d.res}<br>Đáp ứng dự kiến: ${d.rate.toFixed(1).replace('.', ',')}%`;
+      svg += `<text x="${padL - 8}" y="${y + 15}" text-anchor="end" font-size="12" font-weight="700" fill="#1e293b">${d.name}</text>`;
+
+      let x = padL;
+      svg += `<rect class="bar-hover" x="${x}" y="${y + 2}" width="${wDone}" height="20" fill="#10b981" data-tip="${tip}"/>`;
+      if (wDone > 28) svg += `<text x="${x + wDone/2}" y="${y + 15}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${d.done}</text>`;
+      x += wDone;
+
+      if (wPlan > 0) {
+        svg += `<rect class="bar-hover" x="${x}" y="${y + 2}" width="${wPlan}" height="20" fill="#2563eb" data-tip="${tip}"/>`;
+        if (wPlan > 22) svg += `<text x="${x + wPlan/2}" y="${y + 15}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${d.planIn}</text>`;
+        x += wPlan;
+      }
+      if (wMiss > 0) {
+        svg += `<rect class="bar-hover" x="${x}" y="${y + 2}" width="${wMiss}" height="20" fill="#e2e8f0" data-tip="${tip}"/>`;
+        if (wMiss > 22) svg += `<text x="${x + wMiss/2}" y="${y + 15}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${d.miss}</text>`;
+        x += wMiss;
+      }
+      if (wRes > 0) {
+        svg += `<rect class="bar-hover" x="${x}" y="${y + 2}" width="${wRes}" height="20" fill="#8b5cf6" data-tip="${tip}"/>`;
+        if (wRes > 18) svg += `<text x="${x + wRes/2}" y="${y + 15}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">+${d.res}</text>`;
+        x += wRes;
+      }
+      svg += `<text x="${x + 6}" y="${y + 16}" text-anchor="start" font-size="11.5" font-weight="700" fill="#002b5c">${d.rate.toFixed(1).replace('.', ',')}%</text>`;
+    });
+
+    svg += `<line x1="${xAvg}" y1="${padT - 8}" x2="${xAvg}" y2="${padT + data.length * rowH}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,4"/>`;
+    svg += `<text x="${xAvg}" y="${padT - 12}" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Tỷ lệ chung: 91,7%</text>`;
+    svg += `<line x1="${x100}" y1="${padT - 4}" x2="${x100}" y2="${padT + data.length * rowH}" stroke="#475569" stroke-width="1.2" stroke-dasharray="2,3"/>`;
+    svg += `</svg>`;
+    const el = document.getElementById('chart7-plant-container');
+    el.innerHTML = svg;
+    bindTips(el);
+  })();
+
+  // BIỂU ĐỒ 8: Cơ cấu chi phí 2017–2024
+  (function renderChart8Cost() {
     const W = 820, H = 200;
     let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">`;
     svg += donutSVG(160, 100, 64, 24, [
@@ -1597,13 +2001,49 @@
       svg += `<text x="314" y="${y + 30}" font-size="12.5" fill="#475569">${it.val} &nbsp;(<tspan font-weight="700" fill="${it.color}">${it.pct}</tspan>)</text>`;
     });
     svg += `</svg>`;
-    const el = document.getElementById('chart6-container');
+    const el = document.getElementById('chart8-cost-container');
     el.innerHTML = svg;
     bindTips(el);
   })();
 
-  // CHART 7: Nhu cầu đăng ký 2027–2028 theo đơn vị
-  (function renderChart7() {
+  // BIỂU ĐỒ 9: So sánh dự toán và theo dõi thực hiện khóa 2025–2026
+  (function renderChart9Cost25() {
+    const data = [
+      { label: 'Chi trả ĐV đào tạo', est: 4.838, act: 4.824, diff: '-0,28%' },
+      { label: 'Dịch vụ, QL & HC',   est: 2.388, act: 2.033, diff: '-14,86%' },
+      { label: 'Lưu trú & trợ cấp',  est: 2.680, act: 1.794, diff: '-33,06%' }
+    ];
+    const W = 820, H = 210, padL = 48, padR = 20, padT = 24, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const maxVal = 5.6;
+    const step = plotW / data.length;
+    const barW = 46;
+
+    let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">`;
+    for (let v = 0; v <= 5; v += 1) {
+      const y = padT + plotH - (v / maxVal) * plotH;
+      svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+      svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${v} tỷ</text>`;
+    }
+    data.forEach((d, i) => {
+      const cx = padL + step * i + step / 2;
+      const hE = (d.est / maxVal) * plotH, hA = (d.act / maxVal) * plotH;
+      const yE = padT + plotH - hE, yA = padT + plotH - hA;
+      const tip = `<strong>${d.label}</strong><br>Dự toán: ${d.est.toFixed(3).replace('.', ',')} tỷ đ<br>Thực hiện: ${d.act.toFixed(3).replace('.', ',')} tỷ đ (${d.diff})`;
+      svg += `<rect class="bar-hover" x="${cx - barW - 3}" y="${yE}" width="${barW}" height="${hE}" rx="4" fill="#2563eb" data-tip="${tip}"/>`;
+      svg += `<text x="${cx - barW/2 - 3}" y="${yE - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">${d.est.toFixed(2).replace('.', ',')}</text>`;
+      svg += `<rect class="bar-hover" x="${cx + 3}" y="${yA}" width="${barW}" height="${hA}" rx="4" fill="#10b981" data-tip="${tip}"/>`;
+      svg += `<text x="${cx + barW/2 + 3}" y="${yA - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">${d.act.toFixed(2).replace('.', ',')}</text>`;
+      svg += `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${d.label}</text>`;
+    });
+    svg += `</svg>`;
+    const el = document.getElementById('chart9-cost25-container');
+    el.innerHTML = svg;
+    bindTips(el);
+  })();
+
+  // BIỂU ĐỒ 10: Nhu cầu đăng ký 2027–2028 theo đơn vị và chuyên ngành
+  (function renderChart10Reg() {
     const data = [
       { name: 'NM.HRC1', gt: 29, dt: 18, ct: 9 },
       { name: 'NM.HRC2', gt: 11, dt: 5,  ct: 31 },
@@ -1627,12 +2067,11 @@
       const tot = d.gt + d.dt + d.ct;
       svg += `<text x="${padL - 10}" y="${y + 15}" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">${d.name}</text>`;
       let x = padL;
-      const parts = [
+      [
         { k: 'Gang thép', v: d.gt, c: '#2563eb' },
         { k: 'Cán thép',  v: d.ct, c: '#10b981' },
         { k: 'Đúc thép',  v: d.dt, c: '#f59e0b' }
-      ];
-      parts.forEach(p => {
+      ].forEach(p => {
         if (p.v <= 0) return;
         const w = (p.v / maxVal) * plotW;
         const tip = `<strong>${d.name}</strong><br>${p.k}: ${p.v} học viên<br>Tổng đơn vị: ${tot} học viên`;
@@ -1645,13 +2084,105 @@
       svg += `<text x="${x + 6}" y="${y + 16}" text-anchor="start" font-size="11.5" font-weight="700" fill="#003366">${tot}</text>`;
     });
     svg += `</svg>`;
-    const el = document.getElementById('chart7-container');
+    const el = document.getElementById('chart10-reg-container');
     el.innerHTML = svg;
     bindTips(el);
   })();
 
+  // BIỂU ĐỒ 11: So sánh dự toán kinh phí khóa 2025–2026 và 2027–2028
+  (function renderChart11Budget() {
+    const data = [
+      { label: 'Chi trả ĐV ĐT', v25: 4.838, v27: 4.760, diff: '-1,35%' },
+      { label: 'Hậu cần',       v25: 2.388, v27: 2.370, diff: '-0,76%' },
+      { label: 'Lưu trú & TC',  v25: 2.680, v27: 3.353, diff: '+25,10%' },
+      { label: 'Tổng cộng',     v25: 9.907, v27: 10.483, diff: '+5,82%' }
+    ];
+    const W = 820, H = 220, padL = 52, padR = 20, padT = 26, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const maxVal = 12;
+    const step = plotW / data.length;
+    const barW = 38;
+
+    let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">`;
+    for (let v = 0; v <= 12; v += 3) {
+      const y = padT + plotH - (v / maxVal) * plotH;
+      svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+      svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${v} tỷ</text>`;
+    }
+    data.forEach((d, i) => {
+      const cx = padL + step * i + step / 2;
+      const h1 = (d.v25 / maxVal) * plotH, h2 = (d.v27 / maxVal) * plotH;
+      const y1 = padT + plotH - h1, y2 = padT + plotH - h2;
+      const tip = `<strong>${d.label}</strong><br>Khóa 2025–2026: ${d.v25.toFixed(2).replace('.', ',')} tỷ đ<br>Khóa 2027–2028: ${d.v27.toFixed(2).replace('.', ',')} tỷ đ (${d.diff})`;
+      svg += `<rect class="bar-hover" x="${cx - barW - 3}" y="${y1}" width="${barW}" height="${h1}" rx="4" fill="#64748b" data-tip="${tip}"/>`;
+      svg += `<text x="${cx - barW/2 - 3}" y="${y1 - 5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${d.v25.toFixed(2).replace('.', ',')}</text>`;
+      svg += `<rect class="bar-hover" x="${cx + 3}" y="${y2}" width="${barW}" height="${h2}" rx="4" fill="#4f46e5" data-tip="${tip}"/>`;
+      svg += `<text x="${cx + barW/2 + 3}" y="${y2 - 5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4f46e5">${d.v27.toFixed(2).replace('.', ',')}</text>`;
+      svg += `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${d.label}</text>`;
+    });
+    svg += `</svg>`;
+    const el = document.getElementById('chart11-budget-container');
+    el.innerHTML = svg;
+    bindTips(el);
+  })();
+
+
+  // BIỂU ĐỒ 8: Tiến độ đáp ứng theo Cấp ĐVTC (Bảng 10)
+  (function renderChart8DVTC() {
+    const data = [
+      { label: 'C6 (51)',         now: 68.6, aft: 82.4 },
+      { label: 'C7 (269)',        now: 66.5, aft: 77.0 },
+      { label: 'Kỹ sư/CV (218)',  now: 76.1, aft: 93.1 },
+      { label: 'Còn lại (631)',   now: 68.8, aft: 103.0 },
+      { label: 'Tổng 09 NM',      now: 69.6, aft: 94.3 }
+    ];
+    const W = 820, H = 230, padL = 48, padR = 20, padT = 26, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const maxVal = 115;
+    const step = plotW / data.length;
+    const barW = 30;
+
+    let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">`;
+    [0, 25, 50, 75, 100].forEach(v => {
+      const y = padT + plotH - (v / maxVal) * plotH;
+      svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+      svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${v}%</text>`;
+    });
+    data.forEach((d, i) => {
+      const cx = padL + step * i + step / 2;
+      const h1 = (d.now / maxVal) * plotH, h2 = (d.aft / maxVal) * plotH;
+      const y1 = padT + plotH - h1, y2 = padT + plotH - h2;
+      const tip = `<strong>${d.label}</strong><br>Hiện tại: ${d.now.toFixed(1).replace('.', ',')}%<br>Sau ĐT 2027–2028: ${d.aft.toFixed(1).replace('.', ',')}%`;
+      svg += `<rect class="bar-hover" x="${cx - barW - 2}" y="${y1}" width="${barW}" height="${h1}" rx="4" fill="#10b981" data-tip="${tip}"/>`;
+      svg += `<text x="${cx - barW/2 - 2}" y="${y1 - 5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">${d.now.toFixed(1).replace('.', ',')}%</text>`;
+      svg += `<rect class="bar-hover" x="${cx + 2}" y="${y2}" width="${barW}" height="${h2}" rx="4" fill="#2563eb" data-tip="${tip}"/>`;
+      svg += `<text x="${cx + barW/2 + 2}" y="${y2 - 5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">${d.aft.toFixed(1).replace('.', ',')}%</text>`;
+      svg += `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${d.label}</text>`;
+    });
+    svg += `</svg>`;
+    const el = document.getElementById('chart8-dvtc-container');
+    if (el) { el.innerHTML = svg; bindTips(el); }
+  })();
+
+  // Filter function for Bảng 11 (Xưởng/Bộ phận)
+  window.filterB11 = function(plant, btn) {
+    document.querySelectorAll('#b11-filter .pf-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('#b11-tbody tr[data-plant]').forEach(tr => {
+      const show = (plant === 'ALL' || tr.getAttribute('data-plant') === plant);
+      tr.classList.toggle('hidden-row', !show);
+    });
+  };
+
   // Tab Switching Logic (Per-Section View)
   const navReportTitle = document.getElementById('nav-report-title');
+  const navbarEl = document.querySelector('.navbar');
+  const tocBarEl = document.querySelector('.toc-bar');
+  function syncTocTop() {
+    if (navbarEl && tocBarEl) {
+      tocBarEl.style.top = navbarEl.offsetHeight + 'px';
+    }
+  }
   window.switchTab = function(tabId) {
     const targetId = tabId === 'overview' ? 'tab-overview' : tabId;
     document.querySelectorAll('.tab-pane').forEach(pane => {
@@ -1663,26 +2194,11 @@
     if (navReportTitle) {
       navReportTitle.classList.toggle('show', tabId !== 'overview');
     }
+    syncTocTop();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
-  // Sync sticky TOC top offset with actual navbar height
-  const navbarEl = document.querySelector('.navbar');
-  const tocBarEl = document.querySelector('.toc-bar');
-  function syncTocTop() {
-    if (navbarEl && tocBarEl) {
-      tocBarEl.style.top = navbarEl.offsetHeight + 'px';
-    }
-  }
   window.addEventListener('resize', syncTocTop);
   syncTocTop();
-
-  // Wrap switchTab to re-sync height after title toggles
-  const _origSwitchTab = window.switchTab;
-  window.switchTab = function(tabId) {
-    _origSwitchTab(tabId);
-    syncTocTop();
-  };
 
   // Back-to-top button visibility
   const btnTop = document.getElementById('btn-top');
