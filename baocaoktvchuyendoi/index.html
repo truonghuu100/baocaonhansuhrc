@@ -276,7 +276,31 @@
       margin-top: 8px; font-size: 12px; color: #334155; font-weight: 600;
     }
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
-    .legend-swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .legend-swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+    .donut-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+      margin-top: 6px;
+    }
+    .donut-item { display: flex; flex-direction: column; align-items: center; }
+    .donut-svg { width: 100%; max-width: 176px; height: auto; display: block; overflow: visible; }
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.35;
+    }
+    .donut-legend .legend-item { gap: 7px; }
+    @media (max-width: 520px) {
+      .donut-pair { grid-template-columns: 1fr; gap: 18px; }
+    }
     svg.chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
     .bar-hover { transition: opacity 0.15s ease; cursor: pointer; }
     .bar-hover:hover { opacity: 0.84; }
@@ -379,7 +403,7 @@
       .navbar, .toc-bar, .stage-nav, .ov-grid, #btn-top { display: none !important; }
       .tab-pane { display: block !important; animation: none !important; }
       .card { break-inside: avoid; box-shadow: none; }
-      .hero, thead th, .domain-num, .part-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .hero, thead th, .domain-num, .part-badge, .legend-swatch { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
 
     .nav-report-title {
@@ -1853,24 +1877,39 @@
     return out;
   }
 
-  // BIỂU ĐỒ 5: Dual Donut (855 Học viên tốt nghiệp & 795 Lượt đánh giá)
+  // BIỂU ĐỒ 5: Dual Donut (855 Học viên tốt nghiệp & 795 Lượt bố trí) kèm ô chú thích màu sắc
   (function renderChart5() {
-    const W = 820, H = 225;
-    let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">`;
-    svg += donutSVG(190, 108, 66, 24, [
-      { pct: 90.4, color: '#10b981', tip: '<strong>Còn làm việc</strong><br>773 người (90,4%)' },
-      { pct: 9.6,  color: '#f43f5e', tip: '<strong>Đã nghỉ việc</strong><br>82 người (9,6%)' }
-    ], '855', 'Học viên tốt nghiệp');
-    svg += `<text x="190" y="205" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Còn làm việc: 773 (90,4%) &bull; Nghỉ việc: 82 (9,6%)</text>`;
+    const leftSvg = `<svg class="donut-svg" viewBox="0 0 180 170">` +
+      donutSVG(90, 85, 66, 24, [
+        { pct: 90.4, color: '#10b981', tip: '<strong>Còn làm việc</strong><br>773 người (90,4%)' },
+        { pct: 9.6,  color: '#f43f5e', tip: '<strong>Đã nghỉ việc</strong><br>82 người (9,6%)' }
+      ], '855', 'Học viên tốt nghiệp') + `</svg>`;
 
-    svg += donutSVG(610, 108, 66, 24, [
-      { pct: 74.3, color: '#2563eb', tip: '<strong>Phù hợp chuyên ngành</strong><br>591 lượt (74,3%)' },
-      { pct: 25.7, color: '#f59e0b', tip: '<strong>Vị trí khác</strong><br>204 lượt (25,7%)' }
-    ], '795', 'Lượt bố trí');
-    svg += `<text x="610" y="205" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Đúng chuyên ngành: 591 (74,3%) &bull; Vị trí khác: 204 (25,7%)</text>`;
-    svg += `</svg>`;
+    const rightSvg = `<svg class="donut-svg" viewBox="0 0 180 170">` +
+      donutSVG(90, 85, 66, 24, [
+        { pct: 74.3, color: '#2563eb', tip: '<strong>Phù hợp chuyên ngành</strong><br>591 lượt (74,3%)' },
+        { pct: 25.7, color: '#f59e0b', tip: '<strong>Vị trí khác</strong><br>204 lượt (25,7%)' }
+      ], '795', 'Lượt bố trí') + `</svg>`;
+
+    const markup = `
+      <div class="donut-pair">
+        <div class="donut-item">
+          ${leftSvg}
+          <div class="donut-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Còn làm việc: 773 (90,4%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f43f5e;"></span>Nghỉ việc: 82 (9,6%)</span>
+          </div>
+        </div>
+        <div class="donut-item">
+          ${rightSvg}
+          <div class="donut-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#2563eb;"></span>Đúng chuyên ngành: 591 (74,3%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span>Vị trí khác: 204 (25,7%)</span>
+          </div>
+        </div>
+      </div>`;
     const el = document.getElementById('chart5-container');
-    el.innerHTML = svg;
+    el.innerHTML = markup;
     bindTips(el);
   })();
 
